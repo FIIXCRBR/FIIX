@@ -1,0 +1,33 @@
+title:
+  sk: 'Podmienky: rýchly tréning'
+  uk: 'Умовні речення: швидке тренування'
+source: Materiál 1, unit 38–41 (vlastné príklady)
+level: B1
+parts:
+- id: a
+  kind: choice
+  prompt: If you heat ice, it ___.
+  options:
+  - melts
+  - would melt
+  - melted
+  - would have melted
+  answer: melts
+- id: b
+  kind: choice
+  prompt: If I ___ you, I would accept the offer.
+  options:
+  - am
+  - were
+  - would be
+  - had been
+  answer: were
+- id: c
+  kind: choice
+  prompt: If they had left earlier, they ___ the train.
+  options:
+  - would catch
+  - would have caught
+  - had caught
+  - caught
+  answer: would have caught

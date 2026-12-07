@@ -1,0 +1,28 @@
+title:
+  sk: 'Pasív: rýchly tréning'
+  uk: 'Пасив: швидке тренування'
+source: Materiál 1, unit 42–46 (vlastné príklady)
+level: B1
+parts:
+- id: a
+  kind: text
+  prompt: English ___ (speak) in many countries.
+  answer:
+  - is spoken
+- id: b
+  kind: text
+  prompt: The results ___ (publish) last month.
+  answer:
+  - were published
+- id: c
+  kind: text
+  prompt: Wait a moment, your order ___ (prepare) right now.
+  answer:
+  - is being prepared
+- id: d
+  kind: text
+  prompt: All the tickets ___ already ___ (sell). (present perfect) — napíšte celý tvar
+  answer:
+  - have been sold
+  - have already been sold
+  example: have ... ...

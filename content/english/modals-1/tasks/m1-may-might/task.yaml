@@ -1,0 +1,42 @@
+title:
+  sk: May a might
+  uk: May і might
+source: Materiál 1, unit 29–30 (vlastné príklady)
+level: B1
+parts:
+- id: a
+  kind: choice
+  prompt: If they paid me more, I ___ stay in this job.
+  options:
+  - might
+  - may
+  - must
+  - can
+  answer: might
+- id: b
+  kind: choice
+  prompt: The last bus has gone. We ___ walk home.
+  options:
+  - might as well
+  - must have
+  - may not
+  - could have
+  answer: might as well
+- id: c
+  kind: choice
+  prompt: Why didn't Eva come? – She ___ been ill.
+  options:
+  - might
+  - might have
+  - may be
+  - must
+  answer: might have
+- id: d
+  kind: choice
+  prompt: Don't phone me at 7. I ___ having dinner.
+  options:
+  - might be
+  - might
+  - may have
+  - can be
+  answer: might be

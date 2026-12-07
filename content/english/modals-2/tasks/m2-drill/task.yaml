@@ -1,0 +1,33 @@
+title:
+  sk: 'Modals II: rýchly tréning'
+  uk: 'Modals II: швидке тренування'
+source: Materiál 1, unit 31–34 (vlastné príklady)
+level: B1
+parts:
+- id: a
+  kind: choice
+  prompt: Last year I ___ work every weekend.
+  options:
+  - must
+  - had to
+  - have to
+  - must have
+  answer: had to
+- id: b
+  kind: choice
+  prompt: You ___ come if you don't want to.
+  options:
+  - mustn't
+  - don't have to
+  - shouldn't have
+  - can't
+  answer: don't have to
+- id: c
+  kind: choice
+  prompt: You look tired. You ___ go to bed early.
+  options:
+  - should
+  - should have
+  - needn't
+  - mustn't
+  answer: should

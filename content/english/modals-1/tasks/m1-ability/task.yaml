@@ -1,0 +1,60 @@
+title:
+  sk: Can, could, be able to, managed to
+  uk: Can, could, be able to, managed to
+source: Materiál 1, unit 26 (vlastné príklady)
+level: B1
+parts:
+- id: a
+  kind: choice
+  prompt: My grandmother ___ speak four languages when she was young.
+  options:
+  - could
+  - managed to
+  - can
+  - has been able to
+  answer: could
+- id: b
+  kind: choice
+  prompt: The fire spread fast, but all the students ___ get out.
+  options:
+  - could
+  - were able to
+  - can
+  - might
+  answer: were able to
+- id: c
+  kind: choice
+  prompt: I'd like ___ play the guitar.
+  options:
+  - can
+  - could
+  - to be able to
+  - being able
+  answer: to be able to
+- id: d
+  kind: choice
+  prompt: I looked everywhere, but I ___ find my keys.
+  options:
+  - couldn't
+  - wasn't managed to
+  - can't have
+  - mustn't
+  answer: couldn't
+- id: e
+  kind: choice
+  prompt: When I opened the door, I ___ smell smoke.
+  options:
+  - could
+  - managed to
+  - was able
+  - can
+  answer: could
+- id: f
+  kind: choice
+  prompt: Applicants ___ work in a team.
+  options:
+  - must can
+  - must be able to
+  - must could
+  - can be able
+  answer: must be able to

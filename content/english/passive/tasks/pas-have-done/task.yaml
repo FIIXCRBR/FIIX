@@ -1,0 +1,32 @@
+title:
+  sk: Have something done
+  uk: Have something done
+source: Materiál 1, unit 46 (vlastné príklady)
+level: B1
+parts:
+- id: a
+  kind: text
+  prompt: A mechanic serviced my car last week. → I ___ last week.
+  answer:
+  - had my car serviced
+  - got my car serviced
+- id: b
+  kind: text
+  prompt: A photographer is going to take our photos tomorrow. → We are going to ___ tomorrow.
+  answer:
+  - have our photos taken
+  - get our photos taken
+- id: c
+  kind: text
+  prompt: Someone stole Tom's wallet on the train. → Tom ___ on the train.
+  answer:
+  - had his wallet stolen
+- id: d
+  kind: choice
+  prompt: Your hair looks great! Where ___?
+  options:
+  - did you cut your hair
+  - did you have your hair cut
+  - did you have cut your hair
+  - have you cut your hair by
+  answer: did you have your hair cut

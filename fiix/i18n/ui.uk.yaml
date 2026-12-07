@@ -40,6 +40,17 @@ quiz.check: Перевірити
 quiz.correct: Правильно.
 quiz.wrong: Неправильно, спробуйте ще раз.
 
+cards.label: "Картки"
+cards.flip: "Натисніть на картку або пробіл: вона перевернеться."
+cards.know: "Знаю"
+cards.again: "Ще раз"
+cards.shuffle: "Перемішати"
+cards.reverse: "Змінити напрям"
+cards.restart: "Спочатку"
+cards.done: "Готово: усі картки опрацьовано. Перемішайте й спробуйте ще раз."
+cards.front: "Поняття"
+cards.back: "Значення"
+
 task.kicker: Задача
 task.answer: Відповідь
 task.example: напр.

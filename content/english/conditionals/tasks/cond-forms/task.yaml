@@ -1,0 +1,47 @@
+title:
+  sk: Doplňte správny tvar
+  uk: Вставте правильну форму
+source: Materiál 1, unit 38–41 (vlastné príklady)
+level: B1
+parts:
+- id: a
+  kind: text
+  prompt: If I see Mark tomorrow, I ___ (tell) him the news.
+  answer:
+  - will tell
+  - '''ll tell'
+- id: b
+  kind: text
+  prompt: If I ___ (have) more free time, I would learn to cook.
+  answer:
+  - had
+- id: c
+  kind: text
+  prompt: What would you do if you ___ (lose) your passport abroad?
+  answer:
+  - lost
+- id: d
+  kind: text
+  prompt: If we had booked earlier, the tickets ___ (be) cheaper.
+  answer:
+  - would have been
+  - '''d have been'
+- id: e
+  kind: text
+  prompt: If she ___ (not / forget) her laptop, she could have finished the project.
+  answer:
+  - hadn't forgotten
+  - had not forgotten
+- id: f
+  kind: text
+  prompt: I'd be surprised if Tom ___ (fail) the exam.
+  answer:
+  - failed
+- id: g
+  kind: text
+  prompt: If I had taken the job, I ___ (live) in London now.
+  answer:
+  - would live
+  - '''d live'
+  - would be living
+  - '''d be living'

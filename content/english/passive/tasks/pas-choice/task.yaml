@@ -1,0 +1,60 @@
+title:
+  sk: 'Pasív: vyberte správny tvar'
+  uk: 'Пасив: оберіть правильну форму'
+source: Materiál 1, unit 42–46 (vlastné príklady)
+level: B1
+parts:
+- id: a
+  kind: choice
+  prompt: Where ___ you born?
+  options:
+  - are
+  - were
+  - did
+  - have
+  answer: were
+- id: b
+  kind: choice
+  prompt: I was ___ a job in Vienna, but I refused it.
+  options:
+  - offering
+  - offered
+  - offer
+  - to offer
+  answer: offered
+- id: c
+  kind: choice
+  prompt: I don't like ___ what to do.
+  options:
+  - telling
+  - being told
+  - be told
+  - to tell
+  answer: being told
+- id: d
+  kind: choice
+  prompt: Nobody ___ hurt in the accident.
+  options:
+  - got
+  - had
+  - did
+  - made
+  answer: got
+- id: e
+  kind: choice
+  prompt: Our teacher is respected ___ all the students.
+  options:
+  - from
+  - with
+  - by
+  - of
+  answer: by
+- id: f
+  kind: choice
+  prompt: The museum ___ at the moment, so it's closed.
+  options:
+  - is renovating
+  - is being renovated
+  - renovates
+  - has renovated
+  answer: is being renovated

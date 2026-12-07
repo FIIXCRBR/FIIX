@@ -41,6 +41,17 @@ quiz.check: Overiť
 quiz.correct: Správne.
 quiz.wrong: Nesprávne, skúste znova.
 
+cards.label: "Kartičky"
+cards.flip: "Kliknite na kartu alebo stlačte medzerník: otočí sa."
+cards.know: "Viem"
+cards.again: "Ešte raz"
+cards.shuffle: "Zamiešať"
+cards.reverse: "Otočiť smer"
+cards.restart: "Odznova"
+cards.done: "Hotovo: všetky karty ste zvládli. Zamiešajte a skúste znova."
+cards.front: "Pojem"
+cards.back: "Význam"
+
 task.kicker: Úloha
 task.answer: Odpoveď
 task.example: napr.

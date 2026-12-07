@@ -1,0 +1,48 @@
+title:
+  sk: Active → passive
+  uk: Active → passive
+source: Materiál 1, unit 42–46 (vlastné príklady)
+level: B1
+parts:
+- id: a
+  kind: text
+  prompt: Somebody stole my bike yesterday. → My bike ___ yesterday.
+  answer:
+  - was stolen
+- id: b
+  kind: text
+  prompt: They will announce the winners on Friday. → The winners ___ on Friday.
+  answer:
+  - will be announced
+- id: c
+  kind: text
+  prompt: Somebody has changed the password. → The password ___.
+  answer:
+  - has been changed
+- id: d
+  kind: text
+  prompt: They were repairing the road when we arrived. → The road ___ when we arrived.
+  answer:
+  - was being repaired
+- id: e
+  kind: text
+  prompt: You must submit the form by Monday. → The form ___ by Monday.
+  answer:
+  - must be submitted
+- id: f
+  kind: text
+  prompt: They should have tested the app earlier. → The app ___ earlier.
+  answer:
+  - should have been tested
+- id: g
+  kind: text
+  prompt: When I got there, somebody had already taken the last seat. → The last seat ___ already ___. (celý tvar)
+  answer:
+  - had already been taken
+  - had been taken
+  example: had ...
+- id: h
+  kind: text
+  prompt: They are going to build a new library. → A new library ___.
+  answer:
+  - is going to be built
