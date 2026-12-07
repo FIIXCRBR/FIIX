@@ -1,5 +1,5 @@
 ---
-translated_from: 2291bacb033b
+translated_from: b09ee57b8cb2
 ---
 Симуляція контрольної з таких тем: **Passive voice, Modals I, Modals II, Conditionals** та лексика
 **U26 Statistics, U27 Graphs and diagrams, U24 Facts, evidence and data, U6 Phrasal verbs**.
@@ -15,3 +15,19 @@ translated_from: 2291bacb033b
 ::: tip
 Після симуляції повторіть слова в картках в уроках U24, U26, U27 і U6.
 :::
+
+::: task ft-a-passive
+
+::: task ft-b-modals1
+
+::: task ft-c-modals2
+
+::: task ft-d-conditionals
+
+::: task ft-e-statistics
+
+::: task ft-f-graphs
+
+::: task ft-g-facts
+
+::: task ft-h-phrasal

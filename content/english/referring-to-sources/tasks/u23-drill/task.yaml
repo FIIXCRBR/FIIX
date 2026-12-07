@@ -1,0 +1,42 @@
+title:
+  sk: Zdroje
+  uk: Джерела
+source: Materiál 2, unit 23 (vlastné príklady)
+level: B2
+parts:
+- id: a
+  kind: choice
+  prompt: An original document, e.g. a census record, is a ___ source.
+  options:
+  - primary
+  - secondary
+  - seminal
+  - main
+  answer: primary
+- id: b
+  kind: choice
+  prompt: Her ___ work laid the foundations for modern genetics.
+  options:
+  - seminal
+  - secondary
+  - catalogued
+  - present
+  answer: seminal
+- id: c
+  kind: choice
+  prompt: This thesis draws ___ on interviews with engineers.
+  options:
+  - primarily
+  - elsewhere
+  - respectively
+  - extensively of
+  answer: primarily
+- id: d
+  kind: choice
+  prompt: I shall make ___ to this report throughout the essay.
+  options:
+  - reference
+  - cite
+  - survey
+  - review
+  answer: reference

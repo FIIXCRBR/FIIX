@@ -1,0 +1,60 @@
+title:
+  sk: Minulé časy
+  uk: Минулі часи
+source: Materiál 1, unit 5–6, 15–16, 18 (vlastné príklady)
+level: B1
+parts:
+- id: a
+  kind: choice
+  prompt: While I ___ home, I met an old friend.
+  options:
+  - walked
+  - was walking
+  - had walked
+  - walk
+  answer: was walking
+- id: b
+  kind: choice
+  prompt: She ___ the email and then switched off the computer.
+  options:
+  - sent
+  - was sending
+  - had been sending
+  - sends
+  answer: sent
+- id: c
+  kind: choice
+  prompt: I didn't recognise him. He ___ a lot.
+  options:
+  - changed
+  - had changed
+  - was changing
+  - has changed
+  answer: had changed
+- id: d
+  kind: choice
+  prompt: They were tired because they ___ all day.
+  options:
+  - had been working
+  - have worked
+  - were work
+  - worked
+  answer: had been working
+- id: e
+  kind: choice
+  prompt: I ___ live in Lviv, but now I live in Bratislava.
+  options:
+  - used to
+  - use to
+  - was used to
+  - am used to
+  answer: used to
+- id: f
+  kind: choice
+  prompt: Did you ___ play any sport at school?
+  options:
+  - use to
+  - used to
+  - using to
+  - be used to
+  answer: use to

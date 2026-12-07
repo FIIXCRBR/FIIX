@@ -1,0 +1,51 @@
+title:
+  sk: Budúcnosť
+  uk: Майбутнє
+source: Materiál 1, unit 20–24 (vlastné príklady)
+level: B1
+parts:
+- id: a
+  kind: choice
+  prompt: I've decided. I ___ study abroad next year.
+  options:
+  - '''m going to'
+  - '''ll'
+  - will be
+  - am
+  answer: '''m going to'
+- id: b
+  kind: choice
+  prompt: Look at that car! It ___ crash!
+  options:
+  - is going to
+  - will
+  - is crashing to
+  - crashes
+  answer: is going to
+- id: c
+  kind: choice
+  prompt: “This bag is heavy.” – “I ___ carry it for you.”
+  options:
+  - '''ll'
+  - '''m going to'
+  - am
+  - will be
+  answer: '''ll'
+- id: d
+  kind: choice
+  prompt: Don't call at 8. I ___ dinner then.
+  options:
+  - '''ll be having'
+  - '''ll have had'
+  - have
+  - '''m going have'
+  answer: '''ll be having'
+- id: e
+  kind: choice
+  prompt: By the end of the year, we ___ the project.
+  options:
+  - will have finished
+  - will be finishing
+  - finish
+  - are finishing
+  answer: will have finished

@@ -1,0 +1,42 @@
+title:
+  sk: Argument
+  uk: Аргумент
+source: Materiál 2, unit 38 (vlastné príklady)
+level: B2
+parts:
+- id: a
+  kind: choice
+  prompt: Economic questions are beyond the ___ of this essay.
+  options:
+  - scope
+  - purpose
+  - sense
+  - extent
+  answer: scope
+- id: b
+  kind: choice
+  prompt: We will discuss the theories of Smith and Marx, ___.
+  options:
+  - respectively
+  - albeit
+  - provided that
+  - moreover
+  answer: respectively
+- id: c
+  kind: choice
+  prompt: The plan worked, ___ more slowly than expected.
+  options:
+  - albeit
+  - despite
+  - moreover
+  - respectively
+  answer: albeit
+- id: d
+  kind: choice
+  prompt: In academic style, ___ is more common than *furthermore*.
+  options:
+  - moreover
+  - on top of
+  - having said that
+  - and so forth
+  answer: moreover

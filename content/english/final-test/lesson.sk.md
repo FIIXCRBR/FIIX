@@ -12,3 +12,19 @@ Všetky úlohy sú testové: výber jednej možnosti. Prihlásenému používate
 ::: tip
 Po simulácii si zopakujte slovíčka v kartičkách v lekciách U24, U26, U27 a U6.
 :::
+
+::: task ft-a-passive
+
+::: task ft-b-modals1
+
+::: task ft-c-modals2
+
+::: task ft-d-conditionals
+
+::: task ft-e-statistics
+
+::: task ft-f-graphs
+
+::: task ft-g-facts
+
+::: task ft-h-phrasal
