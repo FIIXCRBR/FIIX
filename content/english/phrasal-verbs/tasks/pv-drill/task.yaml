@@ -1,0 +1,31 @@
+title:
+  sk: 'Frázové slovesá: synonymá'
+  uk: 'Фразові дієслова: синоніми'
+source: Materiál 2, unit 6 (vlastné príklady)
+level: B2
+parts:
+- id: a
+  kind: text
+  prompt: carry out = ___
+  answer:
+  - conduct
+- id: b
+  kind: text
+  prompt: put forward = ___
+  answer:
+  - present
+- id: c
+  kind: text
+  prompt: point up = ___
+  answer:
+  - highlight
+- id: d
+  kind: text
+  prompt: make up = ___
+  answer:
+  - constitute
+- id: e
+  kind: text
+  prompt: go through = ___
+  answer:
+  - check

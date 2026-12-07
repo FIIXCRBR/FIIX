@@ -1,0 +1,33 @@
+title:
+  sk: 'Fakty a dôkazy: rýchly tréning'
+  uk: 'Факти й докази: швидке тренування'
+source: Materiál 2, unit 24 (vlastné príklady)
+level: B2
+parts:
+- id: a
+  kind: choice
+  prompt: The police found an important ___.
+  options:
+  - evidence
+  - piece of evidence
+  - evidences
+  - an evidence
+  answer: piece of evidence
+- id: b
+  kind: choice
+  prompt: New evidence has ___ to light.
+  options:
+  - come
+  - brought
+  - gone
+  - made
+  answer: come
+- id: c
+  kind: choice
+  prompt: The results ___ out our original hypothesis.
+  options:
+  - bear
+  - point
+  - draw
+  - stem
+  answer: bear

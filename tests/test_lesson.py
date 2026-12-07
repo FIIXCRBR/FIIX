@@ -44,3 +44,17 @@ def test_errors():
         render_markdown("::: quiz\nQ\n- [ ] a\n:::\n", t)
     with pytest.raises(LessonError):
         render_markdown("::: bogus\nx\n:::\n", t)
+
+
+def test_cards():
+    html = render_markdown("::: cards Slovíčka\nlift | elevator\n*flat* | apartment\n:::\n", t)
+    assert "data-cards" in html and "Slovíčka" in html
+    assert html.count('<span class="card-front">') == 2
+    assert "<em>flat</em>" in html and "elevator" in html
+
+
+def test_cards_errors():
+    with pytest.raises(LessonError):
+        render_markdown("::: cards\nno separator\n:::\n", t)
+    with pytest.raises(LessonError):
+        render_markdown("::: cards\n:::\n", t)

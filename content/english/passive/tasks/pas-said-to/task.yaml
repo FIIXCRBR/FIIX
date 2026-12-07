@@ -1,0 +1,41 @@
+title:
+  sk: It is said that… → He is said to…
+  uk: It is said that… → He is said to…
+source: Materiál 1, unit 45 (vlastné príklady)
+level: B2
+parts:
+- id: a
+  kind: text
+  prompt: It is said that the castle is 700 years old. → The castle is said ___ 700 years old.
+  answer:
+  - to be
+- id: b
+  kind: text
+  prompt: It is believed that the company is planning job cuts. → The company is believed ___ job cuts.
+  answer:
+  - to be planning
+- id: c
+  kind: text
+  prompt: It is reported that the minister resigned yesterday. → The minister is reported ___ yesterday.
+  answer:
+  - to have resigned
+- id: d
+  kind: text
+  prompt: It is expected that the new model will cost more. → The new model is expected ___ more.
+  answer:
+  - to cost
+- id: e
+  kind: text
+  prompt: It is said that there is a secret room in the library. → There is said ___ a secret room in the library.
+  answer:
+  - to be
+- id: f
+  kind: choice
+  prompt:
+    sk: „We were supposed to meet at 10, but she didn't come.“ Čo znamená *supposed to*?
+    uk: «We were supposed to meet at 10, but she didn't come.» Що означає *supposed to*?
+  options:
+  - people say
+  - it was planned / arranged
+  - it is not allowed
+  answer: it was planned / arranged

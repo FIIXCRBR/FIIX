@@ -1,0 +1,60 @@
+title:
+  sk: H. U6 Phrasal verbs
+  uk: H. U6 Phrasal verbs
+source: Materiál 2, unit 6 (vlastné úlohy)
+level: B2
+parts:
+- id: '1'
+  kind: choice
+  prompt: The scientists ___ a new theory about the origin of the virus.
+  options:
+  - put forward
+  - went into
+  - made up
+  - went through
+  answer: put forward
+- id: '2'
+  kind: choice
+  prompt: We plan to ___ a series of experiments next semester.
+  options:
+  - carry out
+  - point up
+  - go against
+  - write up
+  answer: carry out
+- id: '3'
+  kind: choice
+  prompt: The book ___ the causes of the war in great detail.
+  options:
+  - goes into
+  - goes on to
+  - sets up
+  - makes up
+  answer: goes into
+- id: '4'
+  kind: choice
+  prompt: Please ___ your calculations carefully before you submit them.
+  options:
+  - go through
+  - go on to
+  - put forward
+  - set out
+  answer: go through
+- id: '5'
+  kind: choice
+  prompt: Children under 15 ___ almost a third of the population.
+  options:
+  - make up
+  - are made up of
+  - set up
+  - point out
+  answer: make up
+- id: '6'
+  kind: choice
+  prompt: The formal synonym of *point up* is ___.
+  options:
+  - highlight
+  - observe
+  - describe
+  - aim
+  answer: highlight

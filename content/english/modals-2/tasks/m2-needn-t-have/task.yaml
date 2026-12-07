@@ -1,0 +1,33 @@
+title:
+  sk: Needn't have done / didn't need to
+  uk: Needn't have done / didn't need to
+source: Materiál 1, unit 32 (vlastné príklady)
+level: B2
+parts:
+- id: a
+  kind: text
+  prompt: I bought a lot of food, but only two guests came. I ___ (buy) so much.
+  answer:
+  - needn't have bought
+  - need not have bought
+- id: b
+  kind: text
+  prompt: We booked a table, but the restaurant was empty. We ___ (book) a table.
+  answer:
+  - needn't have booked
+  - need not have booked
+- id: c
+  kind: text
+  prompt: You ___ (worry). Everything went fine.
+  answer:
+  - needn't have worried
+  - need not have worried
+- id: d
+  kind: choice
+  prompt:
+    sk: „He didn't need to get up early, but he did.“ Je veta správna?
+    uk: «He didn't need to get up early, but he did.» Чи правильне речення?
+  options:
+  - 'yes'
+  - 'no'
+  answer: 'yes'

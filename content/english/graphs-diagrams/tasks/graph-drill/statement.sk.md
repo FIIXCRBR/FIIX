@@ -1,0 +1,1 @@
+Napíšte **opačné** sloveso.

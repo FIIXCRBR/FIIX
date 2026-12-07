@@ -1,0 +1,42 @@
+title:
+  sk: Per cent alebo percentage?
+  uk: Per cent чи percentage?
+source: Materiál 2, unit 26 (vlastné príklady)
+level: B1
+parts:
+- id: a
+  kind: choice
+  prompt: About 30 ___ of the students live in dormitories.
+  options:
+  - per cent
+  - percentage
+  - percentages
+  - the per cent
+  answer: per cent
+- id: b
+  kind: choice
+  prompt: The ___ of students who drop out has fallen.
+  options:
+  - per cent
+  - percentage
+  - percent of
+  - proportion of per cent
+  answer: percentage
+- id: c
+  kind: choice
+  prompt: The heights of the children ___ only slightly from the norm.
+  options:
+  - deviate
+  - correlate
+  - indicate
+  - range
+  answer: deviate
+- id: d
+  kind: choice
+  prompt: The scores ranged from 12 to 98, so these were the two ___.
+  options:
+  - extremes
+  - modes
+  - samples
+  - variables
+  answer: extremes

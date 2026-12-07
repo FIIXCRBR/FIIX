@@ -1,0 +1,78 @@
+title:
+  sk: Spojenia s fact, evidence, data
+  uk: Сполучення з fact, evidence, data
+source: Materiál 2, unit 24 (vlastné príklady)
+level: B2
+parts:
+- id: a
+  kind: choice
+  prompt: It is difficult to ___ for the fact that the results changed so suddenly.
+  options:
+  - account
+  - stem
+  - bear
+  - draw
+  answer: account
+- id: b
+  kind: choice
+  prompt: The problem ___ from the fact that the two departments never communicate.
+  options:
+  - stems
+  - accounts
+  - points
+  - comes
+  answer: stems
+- id: c
+  kind: choice
+  prompt: In her talk, she ___ attention to the fact that costs had doubled.
+  options:
+  - drew
+  - made
+  - pointed
+  - took
+  answer: drew
+- id: d
+  kind: choice
+  prompt: Some politicians ___ the facts to win votes.
+  options:
+  - distort
+  - establish
+  - bear
+  - obtain
+  answer: distort
+- id: e
+  kind: choice
+  prompt: There is ___ evidence that regular exercise improves memory.
+  options:
+  - growing
+  - flimsy
+  - little-known
+  - accurate
+  answer: growing
+- id: f
+  kind: choice
+  prompt: 'The two studies produced ___ evidence: one supports the theory, the other doesn''t.'
+  options:
+  - conflicting
+  - abundant
+  - hard
+  - comprehensive
+  answer: conflicting
+- id: g
+  kind: choice
+  prompt: We need to ___ more data before we can draw conclusions.
+  options:
+  - obtain
+  - bear
+  - distort
+  - stem
+  answer: obtain
+- id: h
+  kind: choice
+  prompt: The data ___ that most users prefer the mobile version.
+  options:
+  - indicates
+  - accounts
+  - stems
+  - draws
+  answer: indicates

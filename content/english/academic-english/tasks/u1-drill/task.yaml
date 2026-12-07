@@ -1,0 +1,42 @@
+title:
+  sk: Formálnejší výraz
+  uk: Формальніший вираз
+source: Materiál 2, unit 1 (vlastné príklady)
+level: B2
+parts:
+- id: a
+  kind: choice
+  prompt: 'More formal than *try*:'
+  options:
+  - attempt
+  - have a shot
+  - go for
+  - test
+  answer: attempt
+- id: b
+  kind: choice
+  prompt: 'More formal than *almost*:'
+  options:
+  - virtually
+  - basically
+  - kind of
+  - more or less
+  answer: virtually
+- id: c
+  kind: choice
+  prompt: 'More formal than *mainly*:'
+  options:
+  - primarily
+  - mostly
+  - basically
+  - solidly
+  answer: primarily
+- id: d
+  kind: choice
+  prompt: Genetics is a relatively young scientific ___.
+  options:
+  - discipline
+  - underline
+  - solid
+  - concern
+  answer: discipline

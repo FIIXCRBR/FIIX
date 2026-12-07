@@ -1,0 +1,78 @@
+title:
+  sk: B. Modals I
+  uk: B. Modals I
+source: Materiál 1, unit 26–30 (vlastné úlohy)
+level: B2
+parts:
+- id: '1'
+  kind: choice
+  prompt: Although the road was icy, we ___ get home safely.
+  options:
+  - could
+  - managed to
+  - can
+  - might
+  answer: managed to
+- id: '2'
+  kind: choice
+  prompt: I haven't ___ sleep well since I started this job.
+  options:
+  - could
+  - been able to
+  - can
+  - be able
+  answer: been able to
+- id: '3'
+  kind: choice
+  prompt: Why did you buy a new one? You ___ borrowed mine.
+  options:
+  - could have
+  - can have
+  - must have
+  - should
+  answer: could have
+- id: '4'
+  kind: choice
+  prompt: She's been driving for ten hours. She ___ be exhausted.
+  options:
+  - can't
+  - must
+  - might not
+  - mustn't
+  answer: must
+- id: '5'
+  kind: choice
+  prompt: He ___ have written this essay himself – it's far too good.
+  options:
+  - must
+  - can't
+  - might
+  - should
+  answer: can't
+- id: '6'
+  kind: choice
+  prompt: I'm not sure, but the shop ___ be closed on Sundays.
+  options:
+  - might
+  - must
+  - can't
+  - could have
+  answer: might
+- id: '7'
+  kind: choice
+  prompt: Maria isn't answering. She ___ have forgotten her phone at home.
+  options:
+  - may
+  - must to
+  - can
+  - may be
+  answer: may
+- id: '8'
+  kind: choice
+  prompt: There's nothing on TV. We ___ as well go to bed.
+  options:
+  - might
+  - must
+  - should
+  - could have
+  answer: might

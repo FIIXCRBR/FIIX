@@ -1,0 +1,42 @@
+title:
+  sk: Suggest, insist, It's essential that…
+  uk: Suggest, insist, It's essential that…
+source: Materiál 1, unit 34 (vlastné príklady)
+level: B2
+parts:
+- id: a
+  kind: choice
+  prompt: My tutor suggested ___ the introduction.
+  options:
+  - me to rewrite
+  - that I rewrite
+  - me rewriting to
+  - to me rewrite
+  answer: that I rewrite
+- id: b
+  kind: choice
+  prompt: It's essential that every student ___ the safety rules.
+  options:
+  - know
+  - knows to
+  - to know
+  - knowing
+  answer: know
+- id: c
+  kind: choice
+  prompt: ___ you have any questions, please contact the office.
+  options:
+  - Should
+  - Would
+  - Must
+  - Shall
+  answer: Should
+- id: d
+  kind: choice
+  prompt: It's typical of him that he ___ forget my birthday.
+  options:
+  - should
+  - must
+  - ought
+  - needn't
+  answer: should

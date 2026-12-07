@@ -3,6 +3,7 @@
     ::: tip / ::: note        выделенный абзац
     ::: solution              раскрывающееся решение
     ::: quiz                  вопрос, варианты `- [ ]` / `- [x]`, объяснение строками `> `
+    ::: cards [название]      тренажёр-карточки: строки `лицевая сторона | обратная сторона`
     ::: task <id>             встроенная задача (одна строка, без закрывающего :::)
     ::: audio <файл>          аудиоплеер для файла из папки media/ (одна строка)
 
@@ -125,6 +126,8 @@ class Renderer:
                     f'<div class="solution-body">{self.render_inner(body)}</div></details>')
         if name == "quiz":
             return self._quiz(body)
+        if name == "cards":
+            return self._cards(arg, body)
         raise LessonError(f"neznámy blok '::: {name}'")
 
     def render_inner(self, text):
@@ -176,6 +179,37 @@ class Renderer:
                 f'{self.t("quiz.check")}</button><span class="quiz-result" aria-live="polite"></span></div>'
                 f'{explanation}</section>')
 
+
+    def _cards(self, title, body):
+        pairs = []
+        for line in body.split("\n"):
+            if not line.strip():
+                continue
+            front, sep, back = line.partition(" | ")
+            if not sep or not front.strip() or not back.strip():
+                raise LessonError(f"cards: riadok '{line.strip()}' nemá tvar 'predná strana | zadná strana'")
+            pairs.append((front.strip(), back.strip()))
+        if not pairs:
+            raise LessonError("cards: blok neobsahuje žiadne karty")
+        inline = self.md.renderInline
+        items = "".join(f'<li><span class="card-front">{inline(f)}</span>'
+                        f'<span class="card-back">{inline(b)}</span></li>' for f, b in pairs)
+        label = self.t("cards.label") + (f" · {html.escape(title)}" if title else "") + f" · {len(pairs)}"
+        btn = lambda act, key, cls="btn btn-small": (
+            f'<button type="button" class="{cls}" data-cards-{act}>{self.t(key)}</button>')
+        stage = (f'<div class="cards-stage" hidden>'
+                 f'<button type="button" class="card" data-cards-card aria-live="polite">'
+                 f'<span class="card-side" data-cards-side></span><span class="card-text" data-cards-text></span>'
+                 f'<span class="card-hint">{self.t("cards.flip")}</span></button>'
+                 f'<div class="cards-actions">{btn("again", "cards.again")}{btn("know", "cards.know", "btn btn-primary btn-small")}'
+                 f'<span class="cards-count" data-cards-count></span></div>'
+                 f'<div class="cards-tools">{btn("shuffle", "cards.shuffle")}{btn("reverse", "cards.reverse")}'
+                 f'{btn("restart", "cards.restart")}</div>'
+                 f'<p class="cards-done" data-cards-done hidden>{self.t("cards.done")}</p></div>')
+        return self._media(f'<section class="cards" data-cards data-front-label="{html.escape(self.t("cards.front"))}"'
+                           f' data-back-label="{html.escape(self.t("cards.back"))}">'
+                           f'<div class="quiz-label">{label}</div>'
+                           f'<ol class="cards-list">{items}</ol>{stage}</section>')
 
 def render_markdown(text, t, embed_task=None, base=None):
     return Renderer(t, embed_task, base).render(text)

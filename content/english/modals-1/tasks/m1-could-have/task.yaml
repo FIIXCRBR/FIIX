@@ -1,0 +1,37 @@
+title:
+  sk: Could a could have done
+  uk: Could і could have done
+source: Materiál 1, unit 27 (vlastné príklady)
+level: B1
+parts:
+- id: a
+  kind: text
+  prompt: We have a free evening. We ___ (go) to the cinema.
+  answer:
+  - could go
+- id: b
+  kind: text
+  prompt: Why did you pay for a hotel? You ___ (stay) with us.
+  answer:
+  - could have stayed
+  - could've stayed
+- id: c
+  kind: text
+  prompt: Be careful on the stairs. You ___ (fall).
+  answer:
+  - could fall
+- id: d
+  kind: text
+  prompt: The accident was serious. Somebody ___ (die).
+  answer:
+  - could have died
+  - could've died
+- id: e
+  kind: choice
+  prompt: I ___ live in such a noisy city. I'd hate it.
+  options:
+  - couldn't
+  - can't have
+  - mustn't
+  - might not have
+  answer: couldn't

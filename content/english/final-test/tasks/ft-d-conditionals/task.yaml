@@ -1,0 +1,78 @@
+title:
+  sk: D. Conditionals
+  uk: D. Conditionals
+source: Materiál 1, unit 38–41 (vlastné úlohy)
+level: B2
+parts:
+- id: '1'
+  kind: choice
+  prompt: If it ___ tomorrow, we will cancel the trip.
+  options:
+  - rains
+  - will rain
+  - rained
+  - would rain
+  answer: rains
+- id: '2'
+  kind: choice
+  prompt: If I ___ a lot of money, I would buy a house by the sea.
+  options:
+  - win
+  - won
+  - would win
+  - had won
+  answer: won
+- id: '3'
+  kind: choice
+  prompt: If I were you, I ___ that email.
+  options:
+  - won't send
+  - wouldn't send
+  - didn't send
+  - hadn't sent
+  answer: wouldn't send
+- id: '4'
+  kind: choice
+  prompt: If you had told me about the problem, I ___ you.
+  options:
+  - would help
+  - would have helped
+  - had helped
+  - will help
+  answer: would have helped
+- id: '5'
+  kind: choice
+  prompt: I wish I ___ more time to study.
+  options:
+  - have
+  - had
+  - would have
+  - will have
+  answer: had
+- id: '6'
+  kind: choice
+  prompt: I wish I ___ to the party yesterday. Everyone says it was great.
+  options:
+  - went
+  - had gone
+  - would go
+  - go
+  answer: had gone
+- id: '7'
+  kind: choice
+  prompt: I wish my neighbours ___ so much noise.
+  options:
+  - wouldn't make
+  - don't make
+  - hadn't made
+  - won't make
+  answer: wouldn't make
+- id: '8'
+  kind: choice
+  prompt: If she hadn't missed the flight, she ___ here now.
+  options:
+  - would be
+  - would have been
+  - will be
+  - is
+  answer: would be

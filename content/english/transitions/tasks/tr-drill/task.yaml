@@ -1,0 +1,48 @@
+title:
+  sk: Na čo slúži fráza?
+  uk: Для чого фраза?
+source: Materiál 4 (vlastné príklady)
+level: B1
+parts:
+- id: a
+  kind: choice
+  prompt: Shifting focus to…
+  options: &id001
+  - new topic
+  - visuals
+  - adding a point
+  - contrast
+  - cause and effect
+  - summarizing
+  - final wrap-up
+  answer: new topic
+- id: b
+  kind: choice
+  prompt: Note the trend in…
+  options: *id001
+  answer: visuals
+- id: c
+  kind: choice
+  prompt: Coupled with these findings…
+  options: *id001
+  answer: adding a point
+- id: d
+  kind: choice
+  prompt: Alternatively, we must consider…
+  options: *id001
+  answer: contrast
+- id: e
+  kind: choice
+  prompt: As a direct result of…
+  options: *id001
+  answer: cause and effect
+- id: f
+  kind: choice
+  prompt: Reviewing our main points…
+  options: *id001
+  answer: summarizing
+- id: g
+  kind: choice
+  prompt: As a final takeaway…
+  options: *id001
+  answer: final wrap-up

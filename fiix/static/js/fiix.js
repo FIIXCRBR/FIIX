@@ -1,4 +1,4 @@
-// FIIX: тема, квизы в уроке, проверка задач через /api/check.
+// FIIX: тема, квизы и карточки в уроке, проверка задач через /api/check.
 (() => {
   "use strict";
   const T = JSON.parse(document.getElementById("fiix-i18n")?.textContent || "{}");
@@ -33,6 +33,41 @@
       result.textContent = allRight ? t("quiz.correct") : t("quiz.wrong");
       if (explain && allRight) explain.hidden = false;
     });
+  }
+
+  // --- карточки: очередь «знаю / ещё раз», всё в браузере ---
+  for (const deck of document.querySelectorAll("[data-cards]")) {
+    const all = [...deck.querySelectorAll(".cards-list li")].map((li) => ({
+      front: li.querySelector(".card-front").innerHTML,
+      back: li.querySelector(".card-back").innerHTML,
+    }));
+    const stage = deck.querySelector(".cards-stage");
+    const q = (name) => deck.querySelector(`[data-cards-${name}]`);
+    const card = q("card"), side = q("side"), text = q("text"), count = q("count"), done = q("done");
+    let queue = [], known = 0, flipped = false, reversed = false;
+    const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+    const show = () => {
+      const empty = queue.length === 0;
+      card.hidden = empty; done.hidden = !empty;
+      q("know").disabled = empty; q("again").disabled = empty;
+      count.textContent = `${known} / ${all.length}`;
+      if (empty) return;
+      const c = queue[0];
+      const back = flipped !== reversed;
+      side.textContent = back ? deck.dataset.backLabel : deck.dataset.frontLabel;
+      text.innerHTML = back ? c.back : c.front;
+      card.classList.toggle("is-flipped", flipped);
+    };
+    const start = (mix) => { queue = mix ? shuffle([...all]) : [...all]; known = 0; flipped = false; show(); };
+    card.addEventListener("click", () => { flipped = !flipped; show(); });
+    q("know").addEventListener("click", () => { queue.shift(); known += 1; flipped = false; show(); });
+    q("again").addEventListener("click", () => { queue.push(queue.shift()); flipped = false; show(); });
+    q("shuffle").addEventListener("click", () => start(true));
+    q("restart").addEventListener("click", () => start(false));
+    q("reverse").addEventListener("click", () => { reversed = !reversed; flipped = false; show(); });
+    deck.querySelector(".cards-list").hidden = true;
+    stage.hidden = false;
+    start(false);
   }
 
   // --- задачи с ответами: проверка на сервере ---

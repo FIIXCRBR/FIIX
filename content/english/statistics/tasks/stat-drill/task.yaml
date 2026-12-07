@@ -1,0 +1,26 @@
+title:
+  sk: 'Štatistika: rýchly tréning'
+  uk: 'Статистика: швидке тренування'
+source: Materiál 2, unit 26 (vlastné príklady)
+level: B2
+parts:
+- id: a
+  kind: text
+  prompt: The sum is ___.
+  answer:
+  - '30'
+- id: b
+  kind: text
+  prompt: The mean (average) is ___.
+  answer:
+  - '6'
+- id: c
+  kind: text
+  prompt: The mode is ___.
+  answer:
+  - '5'
+- id: d
+  kind: text
+  prompt: The median is ___.
+  answer:
+  - '5'

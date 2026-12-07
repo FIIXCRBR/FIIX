@@ -1,0 +1,60 @@
+title:
+  sk: Prítomné časy
+  uk: Теперішні часи
+source: Materiál 1, unit 1–4, 19 (vlastné príklady)
+level: B1
+parts:
+- id: a
+  kind: choice
+  prompt: She usually ___ to university by bus.
+  options:
+  - goes
+  - is going
+  - go
+  - going
+  answer: goes
+- id: b
+  kind: choice
+  prompt: Be quiet, please. I ___ to concentrate.
+  options:
+  - try
+  - am trying
+  - tries
+  - have tried
+  answer: am trying
+- id: c
+  kind: choice
+  prompt: I ___ what you mean.
+  options:
+  - understand
+  - am understanding
+  - understanding
+  - am understand
+  answer: understand
+- id: d
+  kind: choice
+  prompt: I ___ about leaving my job.
+  options:
+  - think
+  - am thinking
+  - thinks
+  - thinking
+  answer: am thinking
+- id: e
+  kind: choice
+  prompt: We ___ our project supervisor tomorrow at 10.
+  options:
+  - are meeting
+  - meet
+  - will meeting
+  - met
+  answer: are meeting
+- id: f
+  kind: choice
+  prompt: The exam ___ at 8:30 on Monday (it's in the timetable).
+  options:
+  - starts
+  - is starting to
+  - start
+  - started
+  answer: starts

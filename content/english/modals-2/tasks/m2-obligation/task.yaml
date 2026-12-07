@@ -1,0 +1,60 @@
+title:
+  sk: Must, have to, mustn't, don't have to
+  uk: Must, have to, mustn't, don't have to
+source: Materiál 1, unit 31–32 (vlastné príklady)
+level: B1
+parts:
+- id: a
+  kind: choice
+  prompt: (exam rules) Mobile phones ___ be switched off.
+  options:
+  - must
+  - mustn't
+  - don't have to
+  - needn't
+  answer: must
+- id: b
+  kind: choice
+  prompt: It's Sunday tomorrow, so I ___ get up early.
+  options:
+  - mustn't
+  - don't have to
+  - must
+  - had to
+  answer: don't have to
+- id: c
+  kind: choice
+  prompt: This medicine is dangerous. You ___ take more than two pills a day.
+  options:
+  - mustn't
+  - don't have to
+  - needn't
+  - don't need
+  answer: mustn't
+- id: d
+  kind: choice
+  prompt: ___ you have to show your ID at the entrance?
+  options:
+  - Must
+  - Do
+  - Have
+  - Are
+  answer: Do
+- id: e
+  kind: choice
+  prompt: We've got plenty of time. We ___ hurry.
+  options:
+  - needn't
+  - needn't to
+  - don't need
+  - mustn't
+  answer: needn't
+- id: f
+  kind: choice
+  prompt: Tim can't meet us. He ___ work late tonight.
+  options:
+  - must have
+  - has to
+  - must to
+  - mustn't
+  answer: has to

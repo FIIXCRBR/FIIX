@@ -1,0 +1,33 @@
+title:
+  sk: 'Modals I: rýchly tréning'
+  uk: 'Modals I: швидке тренування'
+source: Materiál 1, unit 26–30 (vlastné príklady)
+level: B1
+parts:
+- id: a
+  kind: choice
+  prompt: I'm sorry, I haven't ___ finish the report yet.
+  options:
+  - could
+  - been able to
+  - can
+  - managed
+  answer: been able to
+- id: b
+  kind: choice
+  prompt: You've been working for ten hours. You ___ exhausted.
+  options:
+  - can't be
+  - must be
+  - might have been
+  - mustn't be
+  answer: must be
+- id: c
+  kind: choice
+  prompt: Don't wait for me. I ___ be late.
+  options:
+  - might
+  - must
+  - can
+  - could have
+  answer: might

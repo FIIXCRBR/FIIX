@@ -1,0 +1,60 @@
+title:
+  sk: AWL v kontexte
+  uk: AWL у контексті
+source: Materiál 3 (vlastné vety)
+level: B2
+parts:
+- id: a
+  kind: choice
+  prompt: The survey results ___ that students prefer online lectures.
+  options:
+  - indicate
+  - occur
+  - assume
+  - derive
+  answer: indicate
+- id: b
+  kind: choice
+  prompt: We need ___ evidence before we publish the study.
+  options:
+  - sufficient
+  - arbitrary
+  - ambiguous
+  - marginal
+  answer: sufficient
+- id: c
+  kind: choice
+  prompt: The new law will ___ small companies to export more easily.
+  options:
+  - enable
+  - deny
+  - abandon
+  - exceed
+  answer: enable
+- id: d
+  kind: choice
+  prompt: Prices rose sharply, ___ salaries stayed the same.
+  options:
+  - whereas
+  - hence
+  - via
+  - thereby
+  answer: whereas
+- id: e
+  kind: choice
+  prompt: The sample was very small; ___, the results must be treated with caution.
+  options:
+  - hence
+  - whereas
+  - despite
+  - via
+  answer: hence
+- id: f
+  kind: choice
+  prompt: The committee ___ seven members.
+  options:
+  - comprises
+  - comprises of
+  - consists
+  - composes
+  answer: comprises

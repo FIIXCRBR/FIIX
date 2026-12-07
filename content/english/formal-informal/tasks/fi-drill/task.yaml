@@ -1,0 +1,32 @@
+title:
+  sk: Formálny ekvivalent
+  uk: Формальний відповідник
+source: Materiál 5 (vlastné príklady)
+level: B1
+parts:
+- id: a
+  kind: text
+  prompt: won't → ___
+  answer:
+  - will not
+- id: b
+  kind: text
+  prompt: blow up (a balloon) → ___
+  answer:
+  - inflate
+- id: c
+  kind: text
+  prompt: mix up → ___
+  answer:
+  - confuse
+- id: d
+  kind: text
+  prompt: count on → ___
+  answer:
+  - expect
+- id: e
+  kind: text
+  prompt: get over (an illness) → ___
+  answer:
+  - recover from
+  - recover

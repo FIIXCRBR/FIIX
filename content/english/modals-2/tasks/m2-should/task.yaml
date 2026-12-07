@@ -1,0 +1,41 @@
+title:
+  sk: Should, should have, ought to
+  uk: Should, should have, ought to
+source: Materiál 1, unit 33–34 (vlastné príklady)
+level: B1
+parts:
+- id: a
+  kind: text
+  prompt: You missed a great lecture. You ___ (come).
+  answer:
+  - should have come
+  - should've come
+- id: b
+  kind: text
+  prompt: I feel sick. I ___ (eat) so much cake.
+  answer:
+  - shouldn't have eaten
+  - should not have eaten
+- id: c
+  kind: text
+  prompt: The price is wrong. It ___ (be) 20 euros, not 30.
+  answer:
+  - should be
+- id: d
+  kind: choice
+  prompt: Do you think I ___ apply for the internship?
+  options:
+  - should
+  - should to
+  - ought
+  - must to
+  answer: should
+- id: e
+  kind: choice
+  prompt: You ___ to see a doctor about that cough.
+  options:
+  - should
+  - ought
+  - must
+  - had better
+  answer: ought

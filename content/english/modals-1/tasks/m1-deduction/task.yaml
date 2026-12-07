@@ -1,0 +1,47 @@
+title:
+  sk: 'Must / can''t / might: odhad'
+  uk: 'Must / can''t / might: припущення'
+source: Materiál 1, unit 28–29 (vlastné príklady)
+level: B2
+parts:
+- id: a
+  kind: text
+  prompt: Ann got the highest score in the class. She ___ (study) a lot. (som si istý)
+  answer:
+  - must have studied
+  - must've studied
+- id: b
+  kind: text
+  prompt: You've only just had breakfast. You ___ (be) hungry already!
+  answer:
+  - can't be
+  - cannot be
+- id: c
+  kind: text
+  prompt: I'm not sure where Peter is. He ___ (be) in the library.
+  answer:
+  - might be
+  - may be
+- id: d
+  kind: text
+  prompt: Tom walked past me without saying hello. He ___ (see) me. (som si istý, že nie)
+  answer:
+  - can't have seen
+  - couldn't have seen
+  - cannot have seen
+- id: e
+  kind: text
+  prompt: I can't find my phone. I ___ (leave) it in the lecture room. (možno)
+  answer:
+  - might have left
+  - may have left
+  - could have left
+- id: f
+  kind: choice
+  prompt: Listen! Somebody ___ upstairs.
+  options:
+  - must walk
+  - must be walking
+  - can't walk
+  - might walked
+  answer: must be walking

@@ -1,0 +1,42 @@
+title:
+  sk: Čísla
+  uk: Числа
+source: Materiál 2, unit 25 (vlastné príklady)
+level: B2
+parts:
+- id: a
+  kind: choice
+  prompt: 2, 4, 6 and 8 are ___ numbers.
+  options:
+  - even
+  - odd
+  - prime
+  - discrete
+  answer: even
+- id: b
+  kind: choice
+  prompt: 7 squared is ___.
+  options:
+  - '49'
+  - '14'
+  - '77'
+  - '343'
+  answer: '49'
+- id: c
+  kind: choice
+  prompt: Round 4.7 ___ to the nearest whole number and you get 5.
+  options:
+  - up
+  - down
+  - 'off'
+  - over
+  answer: up
+- id: d
+  kind: choice
+  prompt: Your total doesn't ___ with mine – one of us made a mistake.
+  options:
+  - tally
+  - deduct
+  - estimate
+  - round
+  answer: tally

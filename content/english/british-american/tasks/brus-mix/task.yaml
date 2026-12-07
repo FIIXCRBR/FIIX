@@ -1,0 +1,64 @@
+title:
+  sk: BrE alebo AmE?
+  uk: BrE чи AmE?
+source: Materiál 6 (vlastné príklady)
+level: B1
+parts:
+- id: a
+  kind: choice
+  prompt: We usually meet on the weekend.
+  options:
+  - BrE
+  - AmE
+  answer: AmE
+- id: b
+  kind: choice
+  prompt: The committee are discussing the budget.
+  options:
+  - BrE
+  - AmE
+  answer: BrE
+- id: c
+  kind: choice
+  prompt: travelling, defence, labour
+  options:
+  - BrE
+  - AmE
+  answer: BrE
+- id: d
+  kind: choice
+  prompt: She put her sneakers in the trunk.
+  options:
+  - BrE
+  - AmE
+  answer: AmE
+- id: e
+  kind: choice
+  prompt: I've just finished my essay.
+  options:
+  - BrE
+  - AmE
+  answer: BrE
+- id: f
+  kind: choice
+  prompt: He called the plan “risky,” and nobody argued.
+  options:
+  - BrE
+  - AmE
+  answer: AmE
+- id: g
+  kind: choice
+  prompt: I'm quite keen on jazz.
+  options:
+  - BrE
+  - AmE
+  answer: BrE
+- id: h
+  kind: choice
+  prompt:
+    sk: 'V Británii znamená *pants*:'
+    uk: 'У Британії *pants* означає:'
+  options:
+  - trousers
+  - underwear
+  answer: underwear

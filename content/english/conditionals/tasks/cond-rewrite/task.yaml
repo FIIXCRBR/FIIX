@@ -1,0 +1,34 @@
+title:
+  sk: Prepíšte ako podmienku
+  uk: Перепишіть як умовне речення
+source: Materiál 1, unit 38–41 (vlastné príklady)
+level: B2
+parts:
+- id: a
+  kind: text
+  prompt: I don't have your number, so I can't call you. → If I had your number, I ___ you.
+  answer:
+  - could call
+  - would call
+  - '''d call'
+- id: b
+  kind: text
+  prompt: He didn't study, so he failed. → If he had studied, he ___.
+  answer:
+  - wouldn't have failed
+  - would not have failed
+- id: c
+  kind: text
+  prompt: It's very expensive, so we won't buy it. → If it ___ so expensive, we would buy it.
+  answer:
+  - wasn't
+  - weren't
+  - was not
+  - were not
+- id: d
+  kind: text
+  prompt: I didn't know you were in hospital, so I didn't visit you. → If I ___ you were in hospital, I would have
+    visited you.
+  answer:
+  - had known
+  - '''d known'

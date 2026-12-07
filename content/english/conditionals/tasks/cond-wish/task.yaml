@@ -1,0 +1,60 @@
+title:
+  sk: Wish a hope
+  uk: Wish і hope
+source: Materiál 1, unit 39–41 (vlastné príklady)
+level: B1
+parts:
+- id: a
+  kind: choice
+  prompt: I wish I ___ the answer, but I don't.
+  options:
+  - know
+  - knew
+  - would know
+  - had known
+  answer: knew
+- id: b
+  kind: choice
+  prompt: I wish I ___ that email. It was a mistake.
+  options:
+  - didn't send
+  - wouldn't send
+  - hadn't sent
+  - don't send
+  answer: hadn't sent
+- id: c
+  kind: choice
+  prompt: It's been raining for days. I wish it ___ stop.
+  options:
+  - would
+  - will
+  - had
+  - could have
+  answer: would
+- id: d
+  kind: choice
+  prompt: Good luck tomorrow! I ___ you get the job.
+  options:
+  - wish
+  - hope
+  - would
+  - wished
+  answer: hope
+- id: e
+  kind: choice
+  prompt: I wish my flat ___ bigger.
+  options:
+  - would be
+  - were
+  - will be
+  - had
+  answer: were
+- id: f
+  kind: choice
+  prompt: The party was great. I wish I ___ go, but I was ill.
+  options:
+  - could
+  - could have
+  - had been able to
+  - would
+  answer: had been able to

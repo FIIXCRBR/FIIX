@@ -4,4 +4,25 @@ title:
   uk: Англійська мова
 icon: EN
 order: 10
-units: []
+units:
+  - passive
+  - modals-1
+  - modals-2
+  - conditionals
+  - statistics
+  - graphs-diagrams
+  - facts-evidence-data
+  - phrasal-verbs
+  - present-tenses
+  - past-tenses
+  - perfect-tenses
+  - future
+  - academic-english
+  - referring-to-sources
+  - numbers
+  - presenting-argument
+  - final-test
+  - transitions
+  - formal-informal
+  - british-american
+  - awl

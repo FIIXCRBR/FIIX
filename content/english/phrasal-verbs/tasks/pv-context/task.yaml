@@ -1,0 +1,78 @@
+title:
+  sk: Frázové slovesá v kontexte
+  uk: Фразові дієслова в контексті
+source: Materiál 2, unit 6 (vlastné príklady)
+level: B2
+parts:
+- id: a
+  kind: choice
+  prompt: The research team ___ a series of interviews with teachers.
+  options:
+  - carried out
+  - pointed up
+  - went on to
+  - made up
+  answer: carried out
+- id: b
+  kind: choice
+  prompt: Students from abroad ___ about a fifth of our faculty.
+  options:
+  - make up
+  - are made up of
+  - set up
+  - go into
+  answer: make up
+- id: c
+  kind: choice
+  prompt: The report ___ three main recommendations.
+  options:
+  - sets out
+  - goes against
+  - works on
+  - goes on to
+  answer: sets out
+- id: d
+  kind: choice
+  prompt: These findings ___ everything we believed about the disease.
+  options:
+  - go against
+  - go into
+  - go through
+  - go on to
+  answer: go against
+- id: e
+  kind: choice
+  prompt: After the experiment, she had to ___ her results for publication.
+  options:
+  - write up
+  - work out
+  - make up
+  - point out
+  answer: write up
+- id: f
+  kind: choice
+  prompt: The article doesn't ___ the history of the problem in much detail.
+  options:
+  - go into
+  - go on to
+  - set up
+  - make up
+  answer: go into
+- id: g
+  kind: choice
+  prompt: After finishing school, he ___ become a successful engineer.
+  options:
+  - went on to
+  - went into
+  - set out
+  - worked out
+  answer: went on to
+- id: h
+  kind: choice
+  prompt: The professor ___ that the sample was too small.
+  options:
+  - pointed out
+  - put forward to
+  - set up
+  - made up
+  answer: pointed out

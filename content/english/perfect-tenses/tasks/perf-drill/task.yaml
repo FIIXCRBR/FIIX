@@ -1,0 +1,60 @@
+title:
+  sk: Perfektové časy
+  uk: Перфектні часи
+source: Materiál 1, unit 7–10, 13–14 (vlastné príklady)
+level: B1
+parts:
+- id: a
+  kind: choice
+  prompt: I can't open the door. I ___ my key.
+  options:
+  - lost
+  - have lost
+  - have been losing
+  - was losing
+  answer: have lost
+- id: b
+  kind: choice
+  prompt: How long ___ English?
+  options:
+  - are you learning
+  - have you been learning
+  - did you learn
+  - do you learn
+  answer: have you been learning
+- id: c
+  kind: choice
+  prompt: I've lived here ___ 2021.
+  options:
+  - since
+  - for
+  - from
+  - ago
+  answer: since
+- id: d
+  kind: choice
+  prompt: She has known him ___ ten years.
+  options:
+  - for
+  - since
+  - ago
+  - during
+  answer: for
+- id: e
+  kind: choice
+  prompt: When ___ to Slovakia?
+  options:
+  - have you come
+  - did you come
+  - have you been coming
+  - you came
+  answer: did you come
+- id: f
+  kind: choice
+  prompt: I ___ three chapters so far.
+  options:
+  - have read
+  - have been reading
+  - read
+  - was reading
+  answer: have read

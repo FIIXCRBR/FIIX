@@ -1,0 +1,37 @@
+title:
+  sk: Americký ekvivalent
+  uk: Американський відповідник
+source: Materiál 6 (vlastné príklady)
+level: B1
+parts:
+- id: a
+  kind: text
+  prompt: lift → ___
+  answer:
+  - elevator
+- id: b
+  kind: text
+  prompt: flat → ___
+  answer:
+  - apartment
+- id: c
+  kind: text
+  prompt: petrol → ___
+  answer:
+  - gasoline
+  - gas
+- id: d
+  kind: text
+  prompt: aubergine → ___
+  answer:
+  - eggplant
+- id: e
+  kind: text
+  prompt: tap → ___
+  answer:
+  - faucet
+- id: f
+  kind: text
+  prompt: theatre → ___ (spelling)
+  answer:
+  - theater
