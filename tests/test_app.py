@@ -1,0 +1,98 @@
+from conftest import csrf, make_admin, register
+
+CHECK = "/api/check/demo/t-text"
+
+
+def test_pages_render(client):
+    assert b"Demo" in client.get("/").data
+    assert client.get("/demo/").status_code == 200
+    page = client.get("/demo/u1/").data.decode()
+    assert "data-quiz" in page and 'data-task' in page and "Vložená úloha" in page
+    page = client.get("/demo/u1/t-text/").data.decode()
+    assert "Zadanie." in page and "do not" not in page  # правильные ответы в HTML не попадают
+    assert client.get("/demo/u1/t-embed/").status_code == 200
+    assert client.get("/demo/nope/").status_code == 404
+    assert client.get("/demo/u1/missing/").status_code == 404
+
+
+def test_language_switch(client):
+    resp = client.get("/lang/uk?next=/demo/u1/")
+    assert resp.status_code == 302 and resp.headers["Location"].endswith("/demo/u1/")
+    page = client.get("/demo/u1/").data.decode()
+    assert "Урок" in page and 'lang="uk"' in page
+    assert client.get("/lang/uk?next=//evil.example").headers["Location"] == "/"
+    assert client.get("/lang/ru").status_code == 404
+
+
+def test_check_requires_csrf(client):
+    assert client.post(CHECK, json={"answers": {"a": "x"}}).status_code == 400
+
+
+def test_guest_check_not_saved(client):
+    token = csrf(client)
+    data = client.post(CHECK, json={"answers": {"a": "do not", "b": "are"}},
+                       headers={"X-CSRF-Token": token}).get_json()
+    assert data["results"] == {"a": True, "b": False}
+    assert data["saved"] is False and data["total"] == 3
+
+
+def test_progress_by_parts(client):
+    register(client)
+    token = csrf(client)
+    h = {"X-CSRF-Token": token}
+    data = client.post(CHECK, json={"answers": {"a": "don't", "c": ["1"]}}, headers=h).get_json()
+    assert data == {"results": {"a": True, "c": False}, "solved": 1, "total": 3, "saved": True}
+    data = client.post(CHECK, json={"answers": {"b": "is", "c": ["1", "3"]}}, headers=h).get_json()
+    assert data["solved"] == 3
+    # неверный ответ позже не отменяет решённую часть
+    data = client.post(CHECK, json={"answers": {"a": "nope"}}, headers=h).get_json()
+    assert data["solved"] == 3
+    assert "3/3" in client.get("/demo/u1/").data.decode()
+
+
+def test_auth_flow(client):
+    assert register(client).status_code == 302
+    token = csrf(client)
+    client.post("/logout", data={"csrf": token})
+    token = csrf(client)
+    bad = client.post("/login", data={"csrf": token, "username": "anna", "password": "wrong-pass"})
+    assert "Nesprávne" in bad.data.decode()
+    ok = client.post("/login?next=/demo/", data={"csrf": token, "username": "ANNA", "password": "heslo1234"})
+    assert ok.headers["Location"] == "/demo/"
+
+
+def test_register_validation(client):
+    assert "aspoň 8" in register(client, password="short").data.decode()
+    register(client)
+    client.post("/logout", data={"csrf": csrf(client)})
+    assert "obsadené" in register(client, username="Anna").data.decode()
+
+
+def test_admin_and_reset(app, client):
+    register(client, "boss")
+    assert client.get("/admin/").status_code == 403
+    make_admin(app, "boss")
+    page = client.get("/admin/").data.decode()
+    assert "Chyby: 0" in page and "boss" in page
+
+    other = app.test_client()
+    register(other, "eva")
+    token = csrf(client)
+    resp = client.post("/admin/users/2/reset", data={"csrf": token}, follow_redirects=True)
+    link = resp.data.decode().split("http://localhost")[1].split("<")[0].strip()
+    assert link.startswith("/reset/")
+
+    guest = app.test_client()
+    assert guest.get(link).status_code == 200
+    t = csrf(guest)
+    guest.post(link, data={"csrf": t, "password": "noveheslo1", "password2": "noveheslo1"})
+    assert guest.get(link).status_code == 404  # ссылка одноразовая
+    fresh = app.test_client()
+    t = csrf(fresh)
+    ok = fresh.post("/login", data={"csrf": t, "username": "eva", "password": "noveheslo1"})
+    assert ok.status_code == 302
+
+
+def test_ui_strings_complete():
+    from fiix.i18n import missing_keys
+    assert missing_keys() == {"uk": []}

@@ -1,0 +1,47 @@
+{# Форма задачи с ответами. view = views.task_view(task). Используется на странице задачи и внутри урока. #}
+{% macro task_form(view, embedded=False) -%}
+{%- set task = view.task -%}
+<section class="task{{ ' task-embedded' if embedded }}" data-task
+         data-check-url="{{ url_for('main.api_check', subj_id=task.subject, task_id=task.id) }}">
+  <header class="task-head">
+    <span class="task-kicker">{{ t("task.kicker") }}{% if task.level %} · {{ task.level }}{% endif %}</span>
+    {% if embedded %}
+      <a class="task-title" href="{{ url_for('main.task', subj_id=task.subject, unit_id=task.unit, task_id=task.id) }}">{{ loc(task.title) }}</a>
+    {% endif %}
+    <span class="task-score" data-score>{{ view.score }}/{{ task.parts|length }}</span>
+  </header>
+  {% if view.statement %}<div class="prose task-statement">{{ view.statement }}</div>{% endif %}
+  <form class="parts" data-parts autocomplete="off">
+    {% for part in task.parts %}
+    {%- set pid = task.id ~ '-' ~ part.id -%}
+    <fieldset class="part{{ ' is-solved' if part.id in view.solved }}" data-part="{{ part.id }}" data-kind="{{ part.kind }}">
+      <legend class="part-prompt"><span class="part-id">{{ part.id }}</span> {{ loc(part.prompt)|md_inline }}</legend>
+      {% if part.kind == 'text' %}
+        <input class="input" type="text" name="{{ part.id }}" id="{{ pid }}" spellcheck="false" autocapitalize="off"
+               aria-label="{{ t('task.answer') }} {{ part.id }}"
+               {% if part.example %}placeholder="{{ t('task.example') }}: {{ part.example }}"{% endif %}>
+      {% else %}
+        <div class="choices">
+        {% for opt in part.options %}
+          <label class="choice">
+            <input type="{{ 'checkbox' if part.kind == 'multi' else 'radio' }}" name="{{ part.id }}" value="{{ opt }}">
+            <span>{{ opt|md_inline }}</span>
+          </label>
+        {% endfor %}
+        </div>
+      {% endif %}
+      <span class="part-mark" data-mark aria-live="polite"></span>
+    </fieldset>
+    {% endfor %}
+    <div class="task-actions">
+      <button class="btn btn-primary" type="submit">{{ t("task.check") }}</button>
+      <span class="task-status" data-status aria-live="polite"></span>
+    </div>
+  </form>
+  {% if view.solution %}
+    <details class="solution"><summary>{{ t("task.show_solution") }}</summary>
+      <div class="solution-body prose">{{ view.solution }}</div></details>
+  {% endif %}
+  {% if not embedded %}<p class="source">{{ t("task.source") }}: {{ task.source }}</p>{% endif %}
+</section>
+{%- endmacro %}

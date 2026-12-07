@@ -1,0 +1,4 @@
+title: {sk: Vložená, uk: Вбудована}
+source: test fixture
+parts:
+  - {id: a, kind: text, prompt: "2+2", answer: "4"}

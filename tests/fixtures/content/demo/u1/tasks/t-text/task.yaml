@@ -1,0 +1,18 @@
+title: {sk: Textová, uk: Текстова}
+source: test fixture
+level: A
+parts:
+  - id: a
+    kind: text
+    prompt: {sk: Napíš don't, uk: Напиши don't}
+    answer: ["don't", "do not"]
+  - id: b
+    kind: choice
+    prompt: "She ___ here."
+    options: [is, are]
+    answer: is
+  - id: c
+    kind: multi
+    prompt: "Vyber 1 a 3"
+    options: ["1", "2", "3"]
+    answer: ["1", "3"]

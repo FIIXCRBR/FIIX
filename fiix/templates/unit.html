@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m %}
+{% block title %}{{ loc(unit.title) }}{% endblock %}
+{% block main_class %}page page-with-rail{% endblock %}
+{% block crumbs %}{{ m.crumbs([(url_for('main.subject', subj_id=subject.id), loc(subject.title)), (None, loc(unit.title))]) }}{% endblock %}
+{% block content %}
+<aside class="rail">
+  <p class="rail-label">{{ t("unit.contents") }}</p>
+  <ol class="rail-list">
+    {% for u in subject.units %}
+      <li><a href="{{ url_for('main.unit', subj_id=subject.id, unit_id=u.id) }}"
+             {% if u.id == unit.id %}aria-current="page"{% endif %}>
+        <span class="rail-no">{{ '%02d' % loop.index }}</span> {{ loc(u.title) }}</a></li>
+    {% endfor %}
+  </ol>
+  {% if user and stats[1] %}
+    <p class="rail-label">{{ t("unit.progress") }}</p>
+    {{ m.meter(*stats) }}
+  {% endif %}
+</aside>
+
+<article class="article">
+  <header class="article-head">
+    <h1>{{ loc(unit.title) }}</h1>
+    {% if unit.summary %}<p class="lead">{{ loc(unit.summary) }}</p>{% endif %}
+  </header>
+  {{ m.translation_notice(lesson_text) }}
+  {% if lesson %}<div class="prose">{{ lesson }}</div>{% endif %}
+
+  {% if unit.tasks %}
+  <h2 class="section-label">{{ t("unit.tasks") }}</h2>
+  <ol class="task-list">
+    {% for task in unit.tasks %}
+    {%- set done = scores[task.key] -%}
+    <li>
+      <a href="{{ url_for('main.task', subj_id=subject.id, unit_id=unit.id, task_id=task.id) }}">
+        <span class="task-list-title">{{ loc(task.title) }}</span>
+        {% if task.level %}<span class="tag">{{ task.level }}</span>{% endif %}
+        <span class="task-list-score{{ ' is-done' if done == task.parts|length }}">{{ done }}/{{ task.parts|length }}</span>
+      </a>
+    </li>
+    {% endfor %}
+  </ol>
+  {% endif %}
+
+  <footer class="sources">
+    <p class="rail-label">{{ t("unit.sources") }}</p>
+    <ul>{% for s in unit.sources %}<li>{{ s }}</li>{% endfor %}</ul>
+  </footer>
+</article>
+{% endblock %}

@@ -1,0 +1,46 @@
+import pytest
+
+from fiix.lesson import LessonError, render_markdown
+
+
+def t(key):
+    return f"<{key}>"
+
+
+def test_containers():
+    html = render_markdown("A\n\n::: tip\n**B**\n:::\n\n::: solution Postup\nC\n:::\n", t)
+    assert '<aside class="box box-tip"><p><strong>B</strong></p>' in html
+    assert "<summary>Postup</summary>" in html
+    assert "FIIXSLOT" not in html
+
+
+def test_nested_containers():
+    html = render_markdown("::: solution\nX\n\n::: tip\nY\n:::\n:::\n", t)
+    assert html.index("<details") < html.index("box-tip") < html.index("</details>")
+
+
+def test_quiz():
+    html = render_markdown("::: quiz\nQ?\n- [ ] no\n- [x] *yes*\n> because\n:::\n", t)
+    assert 'data-ok="1"' in html and 'data-ok="0"' in html
+    assert 'type="radio"' in html and "<em>yes</em>" in html
+    assert "because" in html and "hidden" in html
+
+
+def test_quiz_multi_uses_checkboxes():
+    html = render_markdown("::: quiz\nQ\n- [x] a\n- [x] b\n- [ ] c\n:::\n", t)
+    assert 'type="checkbox"' in html and "&lt;quiz.pick_many&gt;" not in html
+
+
+def test_task_embed_and_code_fence():
+    html = render_markdown("```\n::: tip\n```\n\n::: task abc\n", t, embed_task=lambda i: f"<div>T:{i}</div>")
+    assert "::: tip" in html
+    assert "<div>T:abc</div>" in html
+
+
+def test_errors():
+    with pytest.raises(LessonError):
+        render_markdown("::: tip\nnever closed\n", t)
+    with pytest.raises(LessonError):
+        render_markdown("::: quiz\nQ\n- [ ] a\n:::\n", t)
+    with pytest.raises(LessonError):
+        render_markdown("::: bogus\nx\n:::\n", t)

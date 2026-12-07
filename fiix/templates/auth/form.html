@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}{{ t("auth.title_" ~ mode) }}{% endblock %}
+{% block content %}
+<section class="card card-form">
+  <p class="kicker">{{ t("auth.kicker") }}</p>
+  <h1>{{ t("auth.title_" ~ mode) }}</h1>
+  {% if mode == 'reset' %}<p class="lead">{{ t("auth.reset_for", user=reset_user) }}</p>{% endif %}
+  <form method="post" class="stack">
+    <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+    {% if mode != 'reset' %}
+    <label class="field"><span>{{ t("auth.username") }}</span>
+      <input class="input" name="username" autocomplete="username" required
+             value="{{ request.form.get('username', '') }}"></label>
+    {% endif %}
+    <label class="field"><span>{{ t("auth.password") }}</span>
+      <input class="input" type="password" name="password" required
+             autocomplete="{{ 'current-password' if mode == 'login' else 'new-password' }}"></label>
+    {% if mode != 'login' %}
+    <label class="field"><span>{{ t("auth.password2") }}</span>
+      <input class="input" type="password" name="password2" autocomplete="new-password" required></label>
+    {% endif %}
+    <button class="btn btn-primary" type="submit">{{ t("auth.submit_" ~ mode) }}</button>
+  </form>
+  {% if mode == 'login' %}
+    {% if config.ALLOW_REGISTRATION %}
+    <p class="muted">{{ t("auth.no_account") }}
+      <a href="{{ url_for('auth.register', next=request.args.get('next')) }}">{{ t("auth.title_register") }}</a></p>
+    {% endif %}
+    <p class="muted small">{{ t("auth.forgot") }}</p>
+  {% elif mode == 'register' %}
+    <p class="muted">{{ t("auth.have_account") }}
+      <a href="{{ url_for('auth.login', next=request.args.get('next')) }}">{{ t("auth.title_login") }}</a></p>
+  {% endif %}
+</section>
+{% endblock %}

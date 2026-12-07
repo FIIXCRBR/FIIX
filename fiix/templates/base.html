@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="{{ lang }}" data-theme="auto">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="csrf-token" content="{{ csrf_token() }}">
+  <title>{% block title %}{% endblock %}{% if self.title() %} · {% endif %}FIIX</title>
+  <script>
+    // тема до первой отрисовки, чтобы не мигало
+    try { document.documentElement.dataset.theme = localStorage.getItem("fiix-theme") || "auto"; } catch (e) {}
+  </script>
+  <script type="application/json" id="fiix-i18n">{{ js_strings()|tojson }}</script>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/fiix.css') }}">
+  <script defer src="{{ url_for('static', filename='js/fiix.js') }}"></script>
+</head>
+<body>
+<a class="skip" href="#main">{{ t("nav.skip") }}</a>
+<header class="topbar">
+  <a class="brand" href="{{ url_for('main.index') }}" aria-label="FIIX">
+    <span class="brand-mark">FII<span class="brand-x">X</span></span>
+    <span class="brand-tag">{{ t("brand.tagline") }}</span>
+  </a>
+  <nav class="topbar-tools">
+    <label class="tool">
+      <span class="tool-label">{{ t("theme.label") }}</span>
+      <select data-theme-select>
+        {% for id, key in THEMES %}<option value="{{ id }}">{{ t(key) }}</option>{% endfor %}
+      </select>
+    </label>
+    <div class="tool lang-switch" role="group" aria-label="{{ t('lang.label') }}">
+      {% for code in LANGS %}
+        <a href="{{ url_for('main.set_lang', code=code, next=request.full_path.rstrip('?')) }}"
+           class="{{ 'is-active' if code == lang }}" lang="{{ code }}" title="{{ LANG_NAMES[code] }}">{{ code|upper }}</a>
+      {% endfor %}
+    </div>
+    {% if user %}
+      {% if user.role == 'admin' %}<a class="tool tool-link" href="{{ url_for('admin.index') }}">{{ t("nav.admin") }}</a>{% endif %}
+      <form class="tool" method="post" action="{{ url_for('auth.logout') }}">
+        <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+        <span class="user-name">{{ user.username }}</span>
+        <button class="linklike" type="submit">{{ t("nav.logout") }}</button>
+      </form>
+    {% else %}
+      <a class="tool tool-link" href="{{ url_for('auth.login', next=request.full_path.rstrip('?')) }}">{{ t("nav.login") }}</a>
+    {% endif %}
+  </nav>
+</header>
+
+{% block crumbs %}{% endblock %}
+
+<main id="main" class="{% block main_class %}page{% endblock %}">
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for cat, msg in messages %}<p class="flash flash-{{ cat }}">{{ msg }}</p>{% endfor %}
+  {% endwith %}
+  {% block content %}{% endblock %}
+</main>
+
+<footer class="footer">
+  <span>FIIX</span>
+</footer>
+</body>
+</html>

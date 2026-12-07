@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "fiix",
+      "runtimeExecutable": ".venv/Scripts/python",
+      "runtimeArgs": ["-m", "flask", "--app", "fiix", "run", "--debug", "--port", "5055"],
+      "port": 5055
+    }
+  ]
+}

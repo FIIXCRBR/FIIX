@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m %}
+{% block content %}
+<section class="hero">
+  <p class="kicker">{{ t("home.kicker") }}</p>
+  <h1 class="hero-title">{{ t("home.title") }}</h1>
+  <p class="hero-lead">{{ t("home.lead") }}</p>
+</section>
+
+<h2 class="section-label">{{ t("home.subjects") }}</h2>
+{% if subjects %}
+<ol class="index-list">
+  {% for s in subjects %}
+  <li>
+    <a class="index-row" href="{{ url_for('main.subject', subj_id=s.id) }}">
+      <span class="index-no">{{ '%02d' % loop.index }}</span>
+      <span class="index-icon" aria-hidden="true">{{ s.icon }}</span>
+      <span class="index-body">
+        <span class="index-title">{{ loc(s.title) }}</span>
+        {% if s.summary %}<span class="index-summary">{{ loc(s.summary) }}</span>{% endif %}
+        <span class="index-meta">{{ t("home.units_count", n=s.units|length) }}</span>
+      </span>
+      {% if user and stats[s.id][1] %}{{ m.meter(*stats[s.id]) }}{% endif %}
+      <span class="index-arrow" aria-hidden="true">→</span>
+    </a>
+  </li>
+  {% endfor %}
+</ol>
+{% else %}
+<p class="empty">{{ t("home.empty") }}</p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,91 @@
+// FIIX: тема, квизы в уроке, проверка задач через /api/check.
+(() => {
+  "use strict";
+  const T = JSON.parse(document.getElementById("fiix-i18n")?.textContent || "{}");
+  const t = (key) => T[key] || key;
+  const csrf = document.querySelector('meta[name="csrf-token"]')?.content || "";
+
+  // --- тема ---
+  const root = document.documentElement;
+  for (const select of document.querySelectorAll("[data-theme-select]")) {
+    select.value = root.dataset.theme || "auto";
+    select.addEventListener("change", () => {
+      root.dataset.theme = select.value;
+      try { localStorage.setItem("fiix-theme", select.value); } catch (e) { /* приватный режим */ }
+    });
+  }
+
+  // --- квиз: правильные ответы в разметке, проверка в браузере ---
+  for (const quiz of document.querySelectorAll("[data-quiz]")) {
+    const button = quiz.querySelector("[data-quiz-check]");
+    const result = quiz.querySelector(".quiz-result");
+    const explain = quiz.querySelector(".quiz-explain");
+    const options = [...quiz.querySelectorAll(".quiz-option")];
+    button.addEventListener("click", () => {
+      let allRight = true;
+      for (const opt of options) {
+        const shouldBe = opt.dataset.ok === "1";
+        const picked = opt.querySelector("input").checked;
+        opt.classList.toggle("is-right", picked && shouldBe);
+        opt.classList.toggle("is-wrong", picked && !shouldBe);
+        if (picked !== shouldBe) allRight = false;
+      }
+      result.textContent = allRight ? t("quiz.correct") : t("quiz.wrong");
+      if (explain && allRight) explain.hidden = false;
+    });
+  }
+
+  // --- задачи с ответами: проверка на сервере ---
+  const collect = (fieldset) => {
+    const kind = fieldset.dataset.kind;
+    if (kind === "text") {
+      const v = fieldset.querySelector("input").value;
+      return v.trim() === "" ? undefined : v;
+    }
+    const checked = [...fieldset.querySelectorAll("input:checked")].map((i) => i.value);
+    if (kind === "multi") return checked.length ? checked : undefined;
+    return checked[0];
+  };
+
+  for (const task of document.querySelectorAll("[data-task]")) {
+    const form = task.querySelector("[data-parts]");
+    const status = task.querySelector("[data-status]");
+    const score = task.querySelector("[data-score]");
+    const button = form.querySelector('button[type="submit"]');
+
+    form.addEventListener("submit", async (ev) => {
+      ev.preventDefault();
+      const answers = {};
+      for (const fs of form.querySelectorAll("[data-part]")) {
+        const v = collect(fs);
+        if (v !== undefined) answers[fs.dataset.part] = v;
+      }
+      if (!Object.keys(answers).length) { status.textContent = t("task.empty"); return; }
+
+      button.disabled = true;
+      status.textContent = "…";
+      try {
+        const res = await fetch(task.dataset.checkUrl, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "X-CSRF-Token": csrf },
+          body: JSON.stringify({ answers }),
+        });
+        const data = await res.json();
+        if (!res.ok) { status.textContent = data.error || t("task.network_error"); return; }
+        for (const [pid, ok] of Object.entries(data.results)) {
+          const fs = form.querySelector(`[data-part="${CSS.escape(pid)}"]`);
+          if (!fs) continue;
+          fs.classList.toggle("is-wrong", !ok);
+          if (ok) fs.classList.add("is-solved");
+          fs.querySelector("[data-mark]").textContent = ok ? "✓ " + t("task.correct") : "✗ " + t("task.wrong");
+        }
+        score.textContent = `${data.solved}/${data.total}`;
+        status.textContent = data.solved === data.total ? t("task.all_done") : (data.saved ? t("task.saved") : "");
+      } catch (e) {
+        status.textContent = t("task.network_error");
+      } finally {
+        button.disabled = false;
+      }
+    });
+  }
+})();

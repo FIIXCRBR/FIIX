@@ -1,0 +1,25 @@
+{% macro meter(done, total) -%}
+  {%- set pct = (100 * done / total)|round|int if total else 0 -%}
+  <span class="meter" title="{{ done }}/{{ total }}">
+    <span class="meter-bar"><span class="meter-fill" style="width: {{ pct }}%"></span></span>
+    <span class="meter-num">{{ done }}/{{ total }}</span>
+  </span>
+{%- endmacro %}
+
+{% macro translation_notice(text) -%}
+  {% if text and text.missing %}
+    <p class="notice">{{ t("i18n.missing") }}</p>
+  {% elif text and text.stale %}
+    <p class="notice">{{ t("i18n.stale") }}</p>
+  {% endif %}
+{%- endmacro %}
+
+{% macro crumbs(items) -%}
+  <nav class="crumbs" aria-label="{{ t('nav.crumbs') }}">
+    <a href="{{ url_for('main.index') }}">FIIX</a>
+    {% for href, label in items %}
+      <span class="crumb-sep">/</span>
+      {% if href %}<a href="{{ href }}">{{ label }}</a>{% else %}<span aria-current="page">{{ label }}</span>{% endif %}
+    {% endfor %}
+  </nav>
+{%- endmacro %}

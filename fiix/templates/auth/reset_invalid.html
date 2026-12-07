@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}{{ t("auth.title_reset") }}{% endblock %}
+{% block content %}
+<section class="card card-form">
+  <h1>{{ t("auth.title_reset") }}</h1>
+  <p>{{ t("auth.reset_invalid") }}</p>
+  <p><a class="btn" href="{{ url_for('auth.login') }}">{{ t("auth.title_login") }}</a></p>
+</section>
+{% endblock %}

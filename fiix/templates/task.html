@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m %}
+{% from "_task.html" import task_form %}
+{% block title %}{{ loc(task.title) }}{% endblock %}
+{% block crumbs %}{{ m.crumbs([
+  (url_for('main.subject', subj_id=subject.id), loc(subject.title)),
+  (url_for('main.unit', subj_id=subject.id, unit_id=unit.id), loc(unit.title)),
+  (None, loc(task.title))]) }}{% endblock %}
+{% block content %}
+<article class="article article-narrow">
+  <header class="article-head">
+    <h1>{{ loc(task.title) }}</h1>
+  </header>
+  {{ m.translation_notice(statement_text) }}
+  {% if not user %}<p class="notice">{{ t("task.guest") }}</p>{% endif %}
+  {{ task_form({"task": task, "statement": statement, "solution": solution, "solved": solved, "score": score}) }}
+</article>
+{% endblock %}

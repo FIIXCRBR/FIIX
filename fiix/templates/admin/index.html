@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}{{ t("nav.admin") }}{% endblock %}
+{% block content %}
+<header class="page-head"><div><h1>{{ t("nav.admin") }}</h1></div></header>
+
+<h2 class="section-label">{{ t("admin.content_check") }}</h2>
+{% set errors = issues|selectattr('level', 'equalto', 'error')|list %}
+<p class="{{ 'flash flash-error' if errors else 'flash flash-ok' }}">
+  {{ t("admin.issues_summary", errors=errors|length, warnings=issues|length - errors|length) }}
+</p>
+{% if issues %}
+<table class="table">
+  <thead><tr><th>{{ t("admin.level") }}</th><th>{{ t("admin.file") }}</th><th>{{ t("admin.message") }}</th></tr></thead>
+  <tbody>
+  {% for i in issues %}
+    <tr><td><span class="tag tag-{{ i.level }}">{{ i.level }}</span></td><td><code>{{ i.where }}</code></td><td>{{ i.message }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endif %}
+{% for lang, keys in ui_missing.items() if keys %}
+  <p class="flash flash-error">ui.{{ lang }}.yaml: {{ keys|join(", ") }}</p>
+{% endfor %}
+
+<h2 class="section-label">{{ t("admin.users") }}</h2>
+<table class="table">
+  <thead><tr><th>#</th><th>{{ t("auth.username") }}</th><th>{{ t("admin.role") }}</th>
+    <th>{{ t("admin.created") }}</th><th>{{ t("admin.solved_parts") }}</th><th></th></tr></thead>
+  <tbody>
+  {% for u in users %}
+    <tr>
+      <td>{{ u.id }}</td><td>{{ u.username }}</td><td>{{ u.role }}</td><td>{{ u.created_at }}</td><td>{{ u.solved }}</td>
+      <td>
+        <form method="post" action="{{ url_for('admin.reset_link', user_id=u.id) }}">
+          <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+          <button class="btn btn-small" type="submit">{{ t("admin.reset_link") }}</button>
+        </form>
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

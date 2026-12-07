@@ -1,0 +1,96 @@
+brand.tagline: підготовка до контрольних та іспитів
+nav.skip: Перейти до змісту
+nav.admin: Керування
+nav.login: Увійти
+nav.logout: Вийти
+nav.crumbs: Навігація
+lang.label: Мова
+
+theme.label: Тема
+theme.auto: Як у системі
+theme.paper: Папір
+theme.ink: Чорнило
+theme.chalk: Дошка
+theme.sepia: Сепія
+theme.contrast: Висока контрастність
+
+i18n.missing: Цей текст ще не перекладено, показано словацький оригінал.
+i18n.stale: Оригінал змінився після перекладу, переклад може бути неактуальним.
+
+home.kicker: Підготовка
+home.title: Теорія, задачі та перевірка відповідей в одному місці.
+home.lead: Відповіді перевіряються одразу, прогрес зберігається по частинах задач.
+home.subjects: Предмети
+home.units_count: "Розділи: {n}"
+home.empty: Поки що тут немає предметів.
+
+subject.tasks_count: "Задачі: {n}"
+subject.empty: Розділи цього предмета готуються.
+
+unit.contents: Зміст
+unit.progress: Прогрес
+unit.tasks: Задачі
+unit.sources: Джерела
+
+lesson.solution: Розв'язок
+
+quiz.label: Питання
+quiz.pick_many: Правильних може бути кілька.
+quiz.check: Перевірити
+quiz.correct: Правильно.
+quiz.wrong: Неправильно, спробуйте ще раз.
+
+task.kicker: Задача
+task.answer: Відповідь
+task.example: напр.
+task.check: Перевірити
+task.show_solution: Показати розв'язок
+task.source: Джерело
+task.guest: "Ви не увійшли: відповіді перевіряються, але прогрес не зберігається."
+task.correct: правильно
+task.wrong: неправильно
+task.empty: Заповніть хоча б одну відповідь.
+task.all_done: Усі частини розв'язано.
+task.saved: Збережено.
+task.network_error: Перевірка не вдалася, спробуйте ще раз.
+
+auth.kicker: Обліковий запис
+auth.title_login: Вхід
+auth.title_register: Реєстрація
+auth.title_reset: Новий пароль
+auth.reset_for: "Обліковий запис: {user}"
+auth.username: Ім'я
+auth.password: Пароль
+auth.password2: Пароль ще раз
+auth.submit_login: Увійти
+auth.submit_register: Створити обліковий запис
+auth.submit_reset: Встановити пароль
+auth.no_account: Немає облікового запису?
+auth.have_account: Уже маєте обліковий запис?
+auth.forgot: Забули пароль? Попросіть адміністратора про посилання для відновлення.
+auth.reset_invalid: Посилання недійсне, вже використане або прострочене. Попросіть адміністратора про нове.
+auth.reset_done: Пароль змінено.
+auth.err_username: "Ім'я: 3–32 символи (літери, цифри, _ . -)."
+auth.err_username_taken: Це ім'я вже зайняте.
+auth.err_password_short: Пароль має містити щонайменше {n} символів.
+auth.err_password_mismatch: Паролі не збігаються.
+auth.err_login: Неправильне ім'я або пароль.
+
+admin.content_check: Перевірка вмісту
+admin.issues_summary: "Помилки: {errors}, попередження: {warnings}"
+admin.level: Рівень
+admin.file: Файл
+admin.message: Опис
+admin.users: Користувачі
+admin.role: Роль
+admin.created: Створено
+admin.solved_parts: Розв'язані частини
+admin.reset_link: Посилання на новий пароль
+admin.reset_created: "Посилання для {user} (діє {hours} год, одноразове):"
+
+error.rate_limit: Забагато спроб, зачекайте трохи.
+error.400: Недійсний запит. Оновіть сторінку та спробуйте ще раз.
+error.403: У вас немає доступу.
+error.404: Сторінки не існує.
+error.500: Сталася помилка на сервері.
+error.home: На головну

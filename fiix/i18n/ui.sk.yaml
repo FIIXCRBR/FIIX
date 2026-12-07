@@ -1,0 +1,97 @@
+# UI-строки (исходный язык). Ключи для JS перечислены в base.html (JS_KEYS).
+brand.tagline: príprava na písomky a skúšky
+nav.skip: Preskočiť na obsah
+nav.admin: Správa
+nav.login: Prihlásiť sa
+nav.logout: Odhlásiť
+nav.crumbs: Navigácia
+lang.label: Jazyk
+
+theme.label: Téma
+theme.auto: Podľa systému
+theme.paper: Papier
+theme.ink: Atrament
+theme.chalk: Tabuľa
+theme.sepia: Sépia
+theme.contrast: Vysoký kontrast
+
+i18n.missing: Tento text ešte nie je preložený, zobrazuje sa slovenský originál.
+i18n.stale: Originál sa zmenil po preklade, preklad môže byť neaktuálny.
+
+home.kicker: Príprava
+home.title: Učivo, úlohy a kontrola odpovedí na jednom mieste.
+home.lead: Odpovede sa kontrolujú hneď, postup sa ukladá po častiach úloh.
+home.subjects: Predmety
+home.units_count: "Oddiely: {n}"
+home.empty: Zatiaľ tu nie sú žiadne predmety.
+
+subject.tasks_count: "Úlohy: {n}"
+subject.empty: Oddiely tohto predmetu sa pripravujú.
+
+unit.contents: Obsah
+unit.progress: Postup
+unit.tasks: Úlohy
+unit.sources: Zdroje
+
+lesson.solution: Riešenie
+
+quiz.label: Otázka
+quiz.pick_many: Správnych môže byť viac.
+quiz.check: Overiť
+quiz.correct: Správne.
+quiz.wrong: Nesprávne, skúste znova.
+
+task.kicker: Úloha
+task.answer: Odpoveď
+task.example: napr.
+task.check: Skontrolovať
+task.show_solution: Zobraziť riešenie
+task.source: Zdroj
+task.guest: "Ste neprihlásený: odpovede sa skontrolujú, ale postup sa neuloží."
+task.correct: správne
+task.wrong: nesprávne
+task.empty: Vyplňte aspoň jednu odpoveď.
+task.all_done: Všetky časti sú vyriešené.
+task.saved: Uložené.
+task.network_error: Kontrola zlyhala, skúste znova.
+
+auth.kicker: Účet
+auth.title_login: Prihlásenie
+auth.title_register: Registrácia
+auth.title_reset: Nové heslo
+auth.reset_for: "Účet: {user}"
+auth.username: Meno
+auth.password: Heslo
+auth.password2: Heslo znova
+auth.submit_login: Prihlásiť sa
+auth.submit_register: Vytvoriť účet
+auth.submit_reset: Nastaviť heslo
+auth.no_account: Nemáte účet?
+auth.have_account: Už máte účet?
+auth.forgot: Zabudli ste heslo? Požiadajte správcu o odkaz na obnovenie.
+auth.reset_invalid: Odkaz je neplatný, už bol použitý alebo vypršal. Požiadajte správcu o nový.
+auth.reset_done: Heslo bolo zmenené.
+auth.err_username: "Meno: 3–32 znakov (písmená, čísla, _ . -)."
+auth.err_username_taken: Toto meno je obsadené.
+auth.err_password_short: Heslo musí mať aspoň {n} znakov.
+auth.err_password_mismatch: Heslá sa nezhodujú.
+auth.err_login: Nesprávne meno alebo heslo.
+
+admin.content_check: Kontrola obsahu
+admin.issues_summary: "Chyby: {errors}, upozornenia: {warnings}"
+admin.level: Úroveň
+admin.file: Súbor
+admin.message: Popis
+admin.users: Používatelia
+admin.role: Rola
+admin.created: Vytvorený
+admin.solved_parts: Vyriešené časti
+admin.reset_link: Odkaz na nové heslo
+admin.reset_created: "Odkaz pre {user} (platí {hours} h, jednorazový):"
+
+error.rate_limit: Príliš veľa pokusov, počkajte chvíľu.
+error.400: Neplatná požiadavka. Obnovte stránku a skúste znova.
+error.403: Sem nemáte prístup.
+error.404: Stránka neexistuje.
+error.500: Nastala chyba na serveri.
+error.home: Na úvod

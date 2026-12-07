@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+instance/
+config.local.json
+# Исходные материалы: только для подготовки контента, на сайт и в git не попадают
+sources/
