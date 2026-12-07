@@ -1,0 +1,56 @@
+title:
+  sk: Ktorá veta je formálnejšia?
+  uk: Яке речення формальніше?
+source: Materiál 5 (vlastné príklady)
+level: B1
+parts:
+- id: a
+  kind: choice
+  prompt: '1'
+  options:
+  - The new rules can't be introduced this year.
+  - The new rules cannot be introduced this year.
+  answer: The new rules cannot be introduced this year.
+- id: b
+  kind: choice
+  prompt: '2'
+  options:
+  - We asked 50 people about their habits.
+  - Fifty people were asked about their habits.
+  answer: Fifty people were asked about their habits.
+- id: c
+  kind: choice
+  prompt: '3'
+  options:
+  - A large crowd gathered outside the building.
+  - A huge mob showed up outside the building.
+  answer: A large crowd gathered outside the building.
+- id: d
+  kind: choice
+  prompt: '4'
+  options:
+  - It was raining cats and dogs during the experiment.
+  - It was raining very heavily during the experiment.
+  answer: It was raining very heavily during the experiment.
+- id: e
+  kind: choice
+  prompt:
+    sk: 'Správne množné číslo skratky:'
+    uk: 'Правильна множина абревіатури:'
+  options:
+  - CEO's
+  - CEOs
+  - CEO'S
+  - CEOes
+  answer: CEOs
+- id: f
+  kind: choice
+  prompt:
+    sk: 'Prvé použitie skratky v práci:'
+    uk: 'Перше вживання абревіатури в роботі:'
+  options:
+  - WHO (World Health Organization)
+  - the World Health Organization (WHO)
+  - the WHO
+  - World Health Organization – WHO's
+  answer: the World Health Organization (WHO)

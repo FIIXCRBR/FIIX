@@ -1,0 +1,60 @@
+title:
+  sk: Doplňte prechod
+  uk: Вставте перехід
+source: Materiál 4 (vlastné príklady)
+level: B1
+parts:
+- id: a
+  kind: choice
+  prompt: We've discussed the history of the company. ___ its current problems.
+  options:
+  - Turning now to
+  - In conclusion
+  - Despite these benefits
+  - As a direct result of
+  answer: Turning now to
+- id: b
+  kind: choice
+  prompt: ___ the graph on the screen, the number of users rose sharply in May.
+  options:
+  - As shown on
+  - To wrap up
+  - Coupled with
+  - Conversely
+  answer: As shown on
+- id: c
+  kind: choice
+  prompt: The new app is cheap. ___, it is very easy to use.
+  options:
+  - Furthermore
+  - Conversely
+  - In short
+  - Therefore
+  answer: Furthermore
+- id: d
+  kind: choice
+  prompt: The plan has many advantages. ___, it is also quite risky.
+  options:
+  - On the other hand
+  - In addition
+  - Consequently
+  - Moving on to
+  answer: On the other hand
+- id: e
+  kind: choice
+  prompt: Prices went up by 30 %. ___, many customers left.
+  options:
+  - Consequently
+  - Furthermore
+  - To sum up
+  - If you direct your attention to
+  answer: Consequently
+- id: f
+  kind: choice
+  prompt: ___, this brings me to the end of my presentation. Thank you for listening.
+  options:
+  - To wrap up
+  - Expanding on this
+  - Next, let's examine
+  - Another key factor is
+  answer: To wrap up
