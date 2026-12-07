@@ -1,0 +1,41 @@
+title:
+  sk: Formálne alebo nie?
+  uk: Формально чи ні?
+source: Materiál 2, unit 6 (vlastné príklady)
+level: B2
+parts:
+- id: a
+  kind: choice
+  prompt: Which TWO phrasal verbs from the unit are not appropriate in a formal written assignment? Choose the pair.
+  options:
+  - go back over + work out
+  - carry out + set up
+  - point out + write up
+  - go into + make up
+  answer: go back over + work out
+- id: b
+  kind: choice
+  prompt: In American English, the word for preparing for a test by studying notes again is ___.
+  options:
+  - review
+  - revise
+  - go into
+  - write up
+  answer: review
+- id: c
+  kind: choice
+  prompt: The parliament ___ two houses.
+  options:
+  - is made up of
+  - makes up of
+  - is made of up
+  - made up
+  answer: is made up of
+- id: d
+  kind: choice
+  prompt: Which sentence is correct?
+  options:
+  - This goes current theories against.
+  - This goes against current theories.
+  - This goes against them current theories.
+  answer: This goes against current theories.

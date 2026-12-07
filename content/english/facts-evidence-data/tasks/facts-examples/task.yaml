@@ -1,0 +1,51 @@
+title:
+  sk: Data, evidence a príklady
+  uk: Data, evidence і приклади
+source: Materiál 2, unit 24 (vlastné príklady)
+level: B2
+parts:
+- id: a
+  kind: choice
+  prompt: Which sentence is NOT correct?
+  options:
+  - These data show a clear trend.
+  - This data shows a clear trend.
+  - The evidences show a clear trend.
+  - The evidence shows a clear trend.
+  answer: The evidences show a clear trend.
+- id: b
+  kind: choice
+  prompt: The report gives a ___ example of how the system can fail.
+  options:
+  - telling
+  - flimsy
+  - conflicting
+  - sufficient
+  answer: telling
+- id: c
+  kind: choice
+  prompt: In formal writing, *a striking example* can also be *a striking ___*.
+  options:
+  - instance
+  - say
+  - item
+  - piece
+  answer: instance
+- id: d
+  kind: choice
+  prompt: A complete set of data that covers everything is ___.
+  options:
+  - comprehensive
+  - empirical
+  - flimsy
+  - relevant
+  answer: comprehensive
+- id: e
+  kind: choice
+  prompt: Facts that are connected to the topic being discussed are ___.
+  options:
+  - relevant
+  - little-known
+  - undeniable
+  - abundant
+  answer: relevant

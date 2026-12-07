@@ -1,0 +1,78 @@
+title:
+  sk: Štatistické pojmy
+  uk: Статистичні поняття
+source: Materiál 2, unit 26 (vlastné príklady)
+level: B2
+parts:
+- id: a
+  kind: choice
+  prompt: The results were plotted on a chart and formed a typical bell ___.
+  options:
+  - curve
+  - line
+  - range
+  - trend
+  answer: curve
+- id: b
+  kind: choice
+  prompt: Researchers found a strong ___ between sleep and exam results.
+  options:
+  - correlation
+  - outcome
+  - volume
+  - mode
+  answer: correlation
+- id: c
+  kind: choice
+  prompt: Participants were chosen at ___ from the student database.
+  options:
+  - random
+  - chance
+  - sample
+  - probability
+  answer: random
+- id: d
+  kind: choice
+  prompt: The ___ of men to women in the class is 3:1.
+  options:
+  - ratio
+  - proportion
+  - percentage
+  - median
+  answer: ratio
+- id: e
+  kind: choice
+  prompt: Only a small ___ of the population owns a second home.
+  options:
+  - proportion
+  - ratio
+  - mode
+  - variable
+  answer: proportion
+- id: f
+  kind: choice
+  prompt: A questionnaire is ___ if it really measures what it claims to measure.
+  options:
+  - valid
+  - reliable
+  - random
+  - consistent
+  answer: valid
+- id: g
+  kind: choice
+  prompt: The ___ of online sales has grown enormously.
+  options:
+  - volume
+  - ratio
+  - median
+  - mode
+  answer: volume
+- id: h
+  kind: choice
+  prompt: The figures show a ___ towards smaller families.
+  options:
+  - trend
+  - range
+  - sample
+  - sum
+  answer: trend

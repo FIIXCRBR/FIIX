@@ -1,0 +1,1 @@
+Vyberte správne slovo.

@@ -1,0 +1,78 @@
+title:
+  sk: E. U26 Statistics
+  uk: E. U26 Statistics
+source: Materiál 2, unit 26 (vlastné úlohy)
+level: B2
+parts:
+- id: '1'
+  kind: choice
+  prompt: The ___ is the value that occurs most often in a set of data.
+  options:
+  - mode
+  - median
+  - mean
+  - range
+  answer: mode
+- id: '2'
+  kind: choice
+  prompt: The ___ is the halfway point between the two extremes.
+  options:
+  - median
+  - mode
+  - sum
+  - ratio
+  answer: median
+- id: '3'
+  kind: choice
+  prompt: A group of people chosen to represent the whole population is a ___.
+  options:
+  - sample
+  - variable
+  - trend
+  - volume
+  answer: sample
+- id: '4'
+  kind: choice
+  prompt: Results that stay the same when the measurement is repeated are ___.
+  options:
+  - consistent
+  - random
+  - significant
+  - deviant
+  answer: consistent
+- id: '5'
+  kind: choice
+  prompt: In a ___ distribution, most values are close to the average.
+  options:
+  - normal
+  - random
+  - bell
+  - standard
+  answer: normal
+- id: '6'
+  kind: choice
+  prompt: Income ___ with level of education.
+  options:
+  - correlates
+  - deviates
+  - indicates
+  - ranges
+  answer: correlates
+- id: '7'
+  kind: choice
+  prompt: About 60 ___ of the respondents agreed.
+  options:
+  - per cent
+  - percentage
+  - the per cent
+  - percentages
+  answer: per cent
+- id: '8'
+  kind: choice
+  prompt: The ___ of girls to boys in the school is 2:1.
+  options:
+  - ratio
+  - proportion
+  - volume
+  - outcome
+  answer: ratio

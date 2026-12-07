@@ -1,0 +1,78 @@
+title:
+  sk: A. Passive voice
+  uk: A. Passive voice
+source: Materiál 1, unit 42–46 (vlastné úlohy)
+level: B2
+parts:
+- id: '1'
+  kind: choice
+  prompt: The results of the survey ___ next week.
+  options:
+  - will publish
+  - will be published
+  - are publishing
+  - have published
+  answer: will be published
+- id: '2'
+  kind: choice
+  prompt: This castle ___ in the 14th century.
+  options:
+  - built
+  - was building
+  - was built
+  - has been built
+  answer: was built
+- id: '3'
+  kind: choice
+  prompt: The software ___ at the moment, so you can't log in.
+  options:
+  - is updated
+  - is being updated
+  - has updated
+  - updates
+  answer: is being updated
+- id: '4'
+  kind: choice
+  prompt: All the documents ___ before the meeting started.
+  options:
+  - had been signed
+  - had signed
+  - were signing
+  - have been signed
+  answer: had been signed
+- id: '5'
+  kind: choice
+  prompt: The students ___ a free laptop by the faculty.
+  options:
+  - gave
+  - were given
+  - were giving
+  - have given
+  answer: were given
+- id: '6'
+  kind: choice
+  prompt: The thief is believed ___ the country last night.
+  options:
+  - to leave
+  - leaving
+  - to have left
+  - to be left
+  answer: to have left
+- id: '7'
+  kind: choice
+  prompt: I need to ___ before the winter.
+  options:
+  - service my car
+  - have my car serviced
+  - have serviced my car
+  - get serviced my car
+  answer: have my car serviced
+- id: '8'
+  kind: choice
+  prompt: You're not ___ to use your phone during the exam.
+  options:
+  - supposed
+  - said
+  - believed
+  - expected
+  answer: supposed

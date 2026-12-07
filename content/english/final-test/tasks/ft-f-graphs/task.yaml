@@ -1,0 +1,78 @@
+title:
+  sk: F. U27 Graphs and diagrams
+  uk: F. U27 Graphs and diagrams
+source: Materiál 2, unit 27 (vlastné úlohy)
+level: B2
+parts:
+- id: '1'
+  kind: choice
+  prompt: A ___ shows the stages of a process.
+  options:
+  - flowchart
+  - pie chart
+  - histogram
+  - table
+  answer: flowchart
+- id: '2'
+  kind: choice
+  prompt: Each ___ of the pie chart represents one age group.
+  options:
+  - segment
+  - column
+  - axis
+  - row
+  answer: segment
+- id: '3'
+  kind: choice
+  prompt: The ___ explains the colours used in the chart.
+  options:
+  - key
+  - label
+  - row
+  - peak
+  answer: key
+- id: '4'
+  kind: choice
+  prompt: The number of users ___ from 2 million to 4 million.
+  options:
+  - doubled
+  - halved
+  - plummeted
+  - depreciated
+  answer: doubled
+- id: '5'
+  kind: choice
+  prompt: Share prices ___ after the scandal – they fell dramatically.
+  options:
+  - plummeted
+  - soared
+  - multiplied
+  - appreciated
+  answer: plummeted
+- id: '6'
+  kind: choice
+  prompt: Last year, the company's profits ___ all expectations.
+  options:
+  - exceeded
+  - fell below
+  - intersected
+  - plotted
+  answer: exceeded
+- id: '7'
+  kind: choice
+  prompt: There was a sharp increase ___ unemployment.
+  options:
+  - in
+  - of
+  - at
+  - 'on'
+  answer: in
+- id: '8'
+  kind: choice
+  prompt: The vertical axis is also called the ___.
+  options:
+  - y-axis
+  - x-axis
+  - key
+  - legend
+  answer: y-axis

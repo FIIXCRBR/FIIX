@@ -1,0 +1,60 @@
+title:
+  sk: Typy diagramov
+  uk: Типи діаграм
+source: Materiál 2, unit 27 (vlastné príklady)
+level: B2
+parts:
+- id: a
+  kind: choice
+  prompt: A circle divided into slices that show how a total is divided is a ___.
+  options:
+  - pie chart
+  - bar chart
+  - flowchart
+  - table
+  answer: pie chart
+- id: b
+  kind: choice
+  prompt: A grid of numbers arranged in columns and ___.
+  options:
+  - rows
+  - lines
+  - segments
+  - axes
+  answer: rows
+- id: c
+  kind: choice
+  prompt: The ___ explains what each colour on the chart represents.
+  options:
+  - key
+  - label
+  - axis
+  - row
+  answer: key
+- id: d
+  kind: choice
+  prompt: 'The interviews covered a ___ of society: young and old, rich and poor.'
+  options:
+  - cross-section
+  - flowchart
+  - histogram
+  - segment
+  answer: cross-section
+- id: e
+  kind: choice
+  prompt: A bar chart in which the width of the bars also varies is a ___.
+  options:
+  - histogram
+  - pie chart
+  - table
+  - key
+  answer: histogram
+- id: f
+  kind: choice
+  prompt: In academic articles, diagrams are usually labelled ___ 1, ___ 2 etc.
+  options:
+  - Fig.
+  - Gr.
+  - Dia.
+  - Ch.
+  answer: Fig.

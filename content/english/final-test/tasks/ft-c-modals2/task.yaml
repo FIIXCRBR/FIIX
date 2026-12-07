@@ -1,0 +1,78 @@
+title:
+  sk: C. Modals II
+  uk: C. Modals II
+source: Materiál 1, unit 31–34 (vlastné úlohy)
+level: B2
+parts:
+- id: '1'
+  kind: choice
+  prompt: In my last job I ___ wear a suit every day.
+  options:
+  - must
+  - had to
+  - have to
+  - must have
+  answer: had to
+- id: '2'
+  kind: choice
+  prompt: You ___ bring any food – everything is provided.
+  options:
+  - mustn't
+  - don't have to
+  - must
+  - shouldn't have
+  answer: don't have to
+- id: '3'
+  kind: choice
+  prompt: Visitors ___ feed the animals. It's forbidden.
+  options:
+  - mustn't
+  - don't have to
+  - needn't
+  - don't need
+  answer: mustn't
+- id: '4'
+  kind: choice
+  prompt: We ___ have taken a taxi – the station was only five minutes away.
+  options:
+  - needn't
+  - mustn't
+  - didn't need
+  - don't have
+  answer: needn't
+- id: '5'
+  kind: choice
+  prompt: You ___ tell me earlier! Now it's too late.
+  options:
+  - should
+  - should have
+  - must
+  - ought
+  answer: should have
+- id: '6'
+  kind: choice
+  prompt: The parcel was sent on Monday, so it ___ arrive tomorrow.
+  options:
+  - should
+  - must have
+  - needn't
+  - should have
+  answer: should
+- id: '7'
+  kind: choice
+  prompt: The lawyer insisted that his client ___ released.
+  options:
+  - be
+  - is being
+  - to be
+  - being
+  answer: be
+- id: '8'
+  kind: choice
+  prompt: My friend suggested ___ a break.
+  options:
+  - us to take
+  - taking
+  - to take
+  - that we to take
+  answer: taking

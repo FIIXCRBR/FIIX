@@ -1,0 +1,60 @@
+title:
+  sk: G. U24 Facts, evidence and data
+  uk: G. U24 Facts, evidence and data
+source: Materiál 2, unit 24 (vlastné úlohy)
+level: B2
+parts:
+- id: '1'
+  kind: choice
+  prompt: The detectives found one crucial ___ of evidence.
+  options:
+  - piece
+  - body
+  - pieces
+  - number
+  answer: piece
+- id: '2'
+  kind: choice
+  prompt: There is ___ evidence that the drug works – plenty of it.
+  options:
+  - abundant
+  - flimsy
+  - conflicting
+  - little-known
+  answer: abundant
+- id: '3'
+  kind: choice
+  prompt: The study did not ___ sufficient evidence to support the claim.
+  options:
+  - provide
+  - bear
+  - stem
+  - account
+  answer: provide
+- id: '4'
+  kind: choice
+  prompt: The new figures ___ out the theory.
+  options:
+  - bear
+  - point
+  - draw
+  - carry
+  answer: bear
+- id: '5'
+  kind: choice
+  prompt: Data based on observation, not theory, is called ___ data.
+  options:
+  - empirical
+  - comprehensive
+  - accurate
+  - reliable
+  answer: empirical
+- id: '6'
+  kind: choice
+  prompt: A full, complete report is ___.
+  options:
+  - comprehensive
+  - flimsy
+  - relevant
+  - telling
+  answer: comprehensive

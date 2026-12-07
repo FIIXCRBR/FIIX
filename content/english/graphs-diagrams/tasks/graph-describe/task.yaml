@@ -1,0 +1,67 @@
+title:
+  sk: Opis grafu
+  uk: Опис графіка
+source: Materiál 2, unit 27 (vlastné príklady)
+level: B2
+parts:
+- id: a
+  kind: choice
+  prompt: The ___ axis shows the years and the vertical axis shows the income.
+  options:
+  - horizontal
+  - parallel
+  - adjacent
+  - vertical
+  answer: horizontal
+- id: b
+  kind: choice
+  prompt: Sales reached a ___ in 2019 and then started to decline.
+  options:
+  - peak
+  - top
+  - segment
+  - row
+  answer: peak
+- id: c
+  kind: choice
+  prompt: The two lines ___ in March, when costs became equal to income.
+  options:
+  - intersect
+  - run parallel
+  - plot
+  - exceed
+  answer: intersect
+- id: d
+  kind: choice
+  prompt: There was a drop ___ 15 % in the number of applicants.
+  options:
+  - of
+  - in
+  - at
+  - with
+  answer: of
+- id: e
+  kind: choice
+  prompt: The value of the old car has ___.
+  options:
+  - depreciated
+  - appreciated
+  - soared
+  - multiplied
+  answer: depreciated
+- id: f
+  kind: choice
+  prompt: The textbook contains a lot of fascinating ___.
+  options:
+  - graphs
+  - graphic
+  - graphical
+  - graph
+  answer: graphs
+- id: g
+  kind: choice
+  prompt: In the noun *increase*, the stress is on the ___ syllable.
+  options:
+  - first
+  - second
+  answer: first
