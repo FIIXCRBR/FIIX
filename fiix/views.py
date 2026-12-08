@@ -6,7 +6,7 @@ from flask import (Blueprint, abort, current_app, g, get_template_attribute, mak
 from markupsafe import Markup
 
 from . import progress
-from .answers import check_part
+from .answers import check_part, expected_answers
 from .auth import RateLimiter, check_csrf, json_error, safe_next
 from .content import content_signature, load_catalog
 from .i18n import LANGS, current_lang, t
@@ -160,6 +160,33 @@ def api_check(subj_id, task_id):
         "total": len(task.parts),
         "saved": bool(g.user),
     }
+
+
+@bp.post("/api/answers/<subj_id>/<task_id>")
+def api_answers(subj_id, task_id):
+    """Правильные ответы: одной части ({"part": id}) или всех. В прогресс не засчитываются."""
+    check_csrf()
+    task = catalog().task(subj_id, task_id)
+    if task is None:
+        return json_error("not found", 404)
+    key = f"user:{g.user['id']}" if g.user else f"ip:{request.remote_addr}"
+    if not check_limiter.allow(key, current_app.config["CHECKS_PER_MINUTE"]):
+        return json_error(t("error.rate_limit"), 429)
+    data = request.get_json(silent=True) or {}
+    wanted = data.get("part")
+    md_inline = current_app.jinja_env.filters["md_inline"]
+    answers = {}
+    for part in task.parts:
+        if wanted is not None and part["id"] != wanted:
+            continue
+        values = expected_answers(part)
+        answers[part["id"]] = {
+            "values": values,
+            "html": " / ".join(str(md_inline(v)) for v in values),
+        }
+    if wanted is not None and not answers:
+        return json_error("not found", 404)
+    return {"answers": answers}
 
 
 @bp.route("/lang/<code>")

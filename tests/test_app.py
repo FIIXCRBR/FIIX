@@ -36,6 +36,19 @@ def test_guest_check_not_saved(client):
     assert data["saved"] is False and data["total"] == 3
 
 
+def test_answers_endpoint(client):
+    url = CHECK.replace("/api/check/", "/api/answers/")
+    assert client.post(url, json={}).status_code == 400
+    token = csrf(client)
+    one = client.post(url, json={"part": "a"}, headers={"X-CSRF-Token": token}).get_json()
+    assert list(one["answers"]) == ["a"] and one["answers"]["a"]["values"] == ["don't", "do not"]
+    every = client.post(url, json={}, headers={"X-CSRF-Token": token}).get_json()["answers"]
+    assert every["b"]["values"] == ["is"] and every["c"]["values"] == ["1", "3"]
+    assert client.post(url, json={"part": "zz"}, headers={"X-CSRF-Token": token}).status_code == 404
+    page = client.get(CHECK.replace("/api/check/demo/", "/demo/u1/") + "/").get_data(as_text=True)
+    assert "do not" not in page
+
+
 def test_progress_by_parts(client):
     register(client)
     token = csrf(client)
