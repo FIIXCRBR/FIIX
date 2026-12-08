@@ -122,6 +122,9 @@ def ask(config, system, history):
         "max_tokens": int(config["AI_MAX_TOKENS"]),
         "stream": False,
     }
+    extra = config.get("AI_EXTRA_BODY")
+    if isinstance(extra, dict):
+        payload.update({k: v for k, v in extra.items() if k not in payload})
     url = config["AI_BASE_URL"].rstrip("/") + "/chat/completions"
     try:
         data = _post(url, payload, config["AI_API_KEY"], int(config["AI_TIMEOUT"]))

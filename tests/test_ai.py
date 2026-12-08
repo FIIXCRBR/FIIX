@@ -66,6 +66,8 @@ def test_task_hint_context(ai_app, calls):
     assert "do not" not in system  # правильный ответ из task.yaml модели не отправляется
     assert "Slovenčina" in system
     assert payload["messages"][1:] == [{"role": "user", "content": "Pomôž"}]
+    assert payload["model"] == "nvidia/nemotron-3-ultra-550b-a55b"
+    assert payload["chat_template_kwargs"] == {"enable_thinking": False}
 
 
 def test_lesson_context_and_language(ai_app, calls):

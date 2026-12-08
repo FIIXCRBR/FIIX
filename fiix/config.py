@@ -15,9 +15,11 @@ DEFAULTS = {
     # ИИ-помощник (OpenAI-совместимый API). Без AI_API_KEY кнопка чата не показывается.
     "AI_API_KEY": "",
     "AI_BASE_URL": "https://integrate.api.nvidia.com/v1",
-    "AI_MODEL": "meta/llama-3.3-70b-instruct",
-    "AI_MAX_TOKENS": 600,
-    "AI_TIMEOUT": 40,
+    "AI_MODEL": "nvidia/nemotron-3-ultra-550b-a55b",
+    # дополнительные поля запроса; для Nemotron режим рассуждений выключен: подсказка приходит быстрее
+    "AI_EXTRA_BODY": {"chat_template_kwargs": {"enable_thinking": False}},
+    "AI_MAX_TOKENS": 1000,
+    "AI_TIMEOUT": 60,
     "AI_PER_MINUTE": 5,
     "AI_PER_DAY": 60,
     "AI_LOGIN_REQUIRED": True,
@@ -27,6 +29,8 @@ DEFAULTS = {
 def _coerce(default, raw):
     if isinstance(default, bool):
         return raw.strip().lower() in ("1", "true", "yes", "on")
+    if isinstance(default, dict):
+        return json.loads(raw)
     if isinstance(default, int):
         return int(raw)
     return raw
