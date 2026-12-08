@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% import "_macros.html" as m %}
+{% from "_ai.html" import ai_chat with context %}
 {% block title %}{{ loc(unit.title) }}{% endblock %}
 {% block main_class %}page page-with-rail{% endblock %}
 {% block crumbs %}{{ m.crumbs([(url_for('main.subject', subj_id=subject.id), loc(subject.title)), (None, loc(unit.title))]) }}{% endblock %}
@@ -48,4 +49,5 @@
     <ul>{% for s in unit.sources %}<li>{{ s }}</li>{% endfor %}</ul>
   </footer>
 </article>
+{{ ai_chat(subject, unit) }}
 {% endblock %}

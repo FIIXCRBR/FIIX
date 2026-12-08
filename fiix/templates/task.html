@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 {% import "_macros.html" as m %}
 {% from "_task.html" import task_form %}
+{% from "_ai.html" import ai_chat with context %}
 {% block title %}{{ loc(task.title) }}{% endblock %}
 {% block crumbs %}{{ m.crumbs([
   (url_for('main.subject', subj_id=subject.id), loc(subject.title)),
@@ -15,4 +16,5 @@
   {% if not user %}<p class="notice">{{ t("task.guest") }}</p>{% endif %}
   {{ task_form({"task": task, "statement": statement, "solution": solution, "solved": solved, "score": score}) }}
 </article>
+{{ ai_chat(subject, unit, task) }}
 {% endblock %}

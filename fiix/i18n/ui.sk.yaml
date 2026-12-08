@@ -109,3 +109,20 @@ error.403: Sem nemáte prístup.
 error.404: Stránka neexistuje.
 error.500: Nastala chyba na serveri.
 error.home: Na úvod
+
+ai.open: Opýtať sa AI na radu
+ai.close: Zavrieť
+ai.title: AI pomocník
+ai.hello_task: "Zaseknete sa pri úlohe? Napíšte, čo vám nie je jasné, alebo pošlite svoju odpoveď: dostanete radu, nie hotové riešenie."
+ai.hello_lesson: Opýtajte sa na čokoľvek z tejto lekcie. Pomôžem vysvetlením a radou.
+ai.placeholder: Vaša otázka…
+ai.send: Poslať
+ai.clear: Vymazať
+ai.thinking: Premýšľam…
+ai.note: AI sa môže mýliť. Overte si to v lekcii.
+ai.empty: Napíšte otázku.
+ai.unavailable: AI pomocník je teraz nedostupný.
+ai.login_required: AI pomocník je dostupný po prihlásení.
+ai.rate_minute: Príliš veľa otázok naraz, počkajte minútu.
+ai.rate_day: Dnešný limit otázok pre AI je vyčerpaný. Skúste to zajtra.
+ai.error: AI teraz neodpovedá, skúste znova o chvíľu.

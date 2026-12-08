@@ -12,12 +12,26 @@ DEFAULTS = {
     "ALLOW_REGISTRATION": True,
     "RESET_LINK_HOURS": 48,
     "CHECKS_PER_MINUTE": 30,
+    # ИИ-помощник (OpenAI-совместимый API). Без AI_API_KEY кнопка чата не показывается.
+    "AI_API_KEY": "",
+    "AI_BASE_URL": "https://integrate.api.nvidia.com/v1",
+    "AI_MODEL": "nvidia/nemotron-3-ultra-550b-a55b",
+    # дополнительные поля запроса; у Nemotron включён режим рассуждений (ученику показывается только ответ)
+    "AI_EXTRA_BODY": {"chat_template_kwargs": {"enable_thinking": True}},
+    # рассуждения тоже расходуют max_tokens, поэтому запас большой
+    "AI_MAX_TOKENS": 4000,
+    "AI_TIMEOUT": 120,
+    "AI_PER_MINUTE": 5,
+    "AI_PER_DAY": 60,
+    "AI_LOGIN_REQUIRED": True,
 }
 
 
 def _coerce(default, raw):
     if isinstance(default, bool):
         return raw.strip().lower() in ("1", "true", "yes", "on")
+    if isinstance(default, dict):
+        return json.loads(raw)
     if isinstance(default, int):
         return int(raw)
     return raw

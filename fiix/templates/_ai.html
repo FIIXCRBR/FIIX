@@ -1,0 +1,37 @@
+{# ИИ-помощник: плавающая кнопка и панель чата. Показывается на страницах раздела и задачи, если задан AI_API_KEY. #}
+{% macro ai_chat(subject, unit, task=None) -%}
+{% if ai_enabled %}
+<div class="ai" data-ai data-ai-url="{{ url_for('main.api_ai', subj_id=subject.id, unit_id=unit.id) }}"
+     {% if task %}data-ai-task="{{ task.id }}"{% endif %}
+     data-ai-key="{{ subject.id }}/{{ unit.id }}/{{ task.id if task else '' }}">
+  <button class="ai-fab" type="button" data-ai-toggle aria-expanded="false" aria-controls="ai-panel"
+          title="{{ t('ai.open') }}" aria-label="{{ t('ai.open') }}">
+    {# Заглушка: сюда встанет иконка (svg или <img>) #}
+    <span class="ai-fab-icon" data-ai-icon aria-hidden="true"></span>
+  </button>
+  <section class="ai-panel" id="ai-panel" data-ai-panel role="dialog" aria-label="{{ t('ai.title') }}" hidden>
+    <header class="ai-head">
+      <span class="ai-title">{{ t("ai.title") }}</span>
+      <span class="ai-about">{{ loc(task.title) if task else loc(unit.title) }}</span>
+      <button class="ai-close linklike" type="button" data-ai-close aria-label="{{ t('ai.close') }}">×</button>
+    </header>
+    <div class="ai-log" data-ai-log aria-live="polite">
+      <p class="ai-msg ai-msg-assistant">{{ t("ai.hello_task" if task else "ai.hello_lesson") }}</p>
+    </div>
+    {% if user or not config.AI_LOGIN_REQUIRED %}
+    <form class="ai-form" data-ai-form autocomplete="off">
+      <textarea class="input ai-input" data-ai-input rows="2" maxlength="1500"
+                placeholder="{{ t('ai.placeholder') }}" aria-label="{{ t('ai.placeholder') }}"></textarea>
+      <div class="ai-actions">
+        <button class="btn btn-small" type="button" data-ai-clear>{{ t("ai.clear") }}</button>
+        <button class="btn btn-primary btn-small" type="submit">{{ t("ai.send") }}</button>
+      </div>
+      <p class="ai-note">{{ t("ai.note") }}</p>
+    </form>
+    {% else %}
+    <p class="ai-note ai-login"><a href="{{ url_for('auth.login', next=request.full_path.rstrip('?')) }}">{{ t("nav.login") }}</a>: {{ t("ai.login_required") }}</p>
+    {% endif %}
+  </section>
+</div>
+{% endif %}
+{%- endmacro %}
