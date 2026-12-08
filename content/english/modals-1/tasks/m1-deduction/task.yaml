@@ -6,7 +6,9 @@ level: B2
 parts:
 - id: a
   kind: text
-  prompt: Ann got the highest score in the class. She ___ (study) a lot. (som si istý)
+  prompt:
+    sk: Ann got the highest score in the class. She ___ (study) a lot. (som si istý)
+    uk: Ann got the highest score in the class. She ___ (study) a lot. (я впевнений)
   answer:
   - must have studied
   - must've studied
@@ -24,14 +26,18 @@ parts:
   - may be
 - id: d
   kind: text
-  prompt: Tom walked past me without saying hello. He ___ (see) me. (som si istý, že nie)
+  prompt:
+    sk: Tom walked past me without saying hello. He ___ (see) me. (som si istý, že nie)
+    uk: Tom walked past me without saying hello. He ___ (see) me. (я впевнений, що ні)
   answer:
   - can't have seen
   - couldn't have seen
   - cannot have seen
 - id: e
   kind: text
-  prompt: I can't find my phone. I ___ (leave) it in the lecture room. (možno)
+  prompt:
+    sk: I can't find my phone. I ___ (leave) it in the lecture room. (možno)
+    uk: I can't find my phone. I ___ (leave) it in the lecture room. (можливо)
   answer:
   - might have left
   - may have left
