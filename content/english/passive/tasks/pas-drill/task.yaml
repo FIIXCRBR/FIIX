@@ -21,7 +21,9 @@ parts:
   - is being prepared
 - id: d
   kind: text
-  prompt: All the tickets ___ already ___ (sell). (present perfect) — napíšte celý tvar
+  prompt:
+    sk: All the tickets ___ already ___ (sell). (present perfect) — napíšte celý tvar
+    uk: All the tickets ___ already ___ (sell). (present perfect) — напишіть повну форму
   answer:
   - have been sold
   - have already been sold
