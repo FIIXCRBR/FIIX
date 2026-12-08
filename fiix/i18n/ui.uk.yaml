@@ -56,6 +56,9 @@ task.answer: Відповідь
 task.example: напр.
 task.check: Перевірити
 task.show_solution: Показати розв'язок
+task.show_answer: Показати відповідь
+task.show_all_answers: Показати всі відповіді
+task.right_answer: Відповідь
 task.source: Джерело
 task.guest: "Ви не увійшли: відповіді перевіряються, але прогрес не зберігається."
 task.correct: правильно

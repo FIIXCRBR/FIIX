@@ -57,6 +57,9 @@ task.answer: Odpoveď
 task.example: napr.
 task.check: Skontrolovať
 task.show_solution: Zobraziť riešenie
+task.show_answer: Zobraziť odpoveď
+task.show_all_answers: Zobraziť všetky odpovede
+task.right_answer: Odpoveď
 task.source: Zdroj
 task.guest: "Ste neprihlásený: odpovede sa skontrolujú, ale postup sa neuloží."
 task.correct: správne

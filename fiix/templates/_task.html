@@ -2,7 +2,8 @@
 {% macro task_form(view, embedded=False) -%}
 {%- set task = view.task -%}
 <section class="task{{ ' task-embedded' if embedded }}" data-task
-         data-check-url="{{ url_for('main.api_check', subj_id=task.subject, task_id=task.id) }}">
+         data-check-url="{{ url_for('main.api_check', subj_id=task.subject, task_id=task.id) }}"
+         data-answers-url="{{ url_for('main.api_answers', subj_id=task.subject, task_id=task.id) }}">
   <header class="task-head">
     <span class="task-kicker">{{ t("task.kicker") }}{% if task.level %} · {{ task.level }}{% endif %}</span>
     {% if embedded %}
@@ -30,12 +31,17 @@
         {% endfor %}
         </div>
       {% endif %}
-      <span class="part-mark" data-mark aria-live="polite"></span>
+      <div class="part-foot">
+        <span class="part-mark" data-mark aria-live="polite"></span>
+        <button class="btn-link" type="button" data-show-answer>{{ t("task.show_answer") }}</button>
+      </div>
+      <p class="part-answer" data-answer hidden><span class="part-answer-label">{{ t("task.right_answer") }}</span><span data-answer-text></span></p>
     </fieldset>
     {% endfor %}
     <div class="task-actions">
       <button class="btn btn-primary" type="submit">{{ t("task.check") }}</button>
       <span class="task-status" data-status aria-live="polite"></span>
+      <button class="btn-link" type="button" data-show-all-answers>{{ t("task.show_all_answers") }}</button>
     </div>
   </form>
   {% if view.solution %}

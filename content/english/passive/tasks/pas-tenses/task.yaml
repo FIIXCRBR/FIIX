@@ -36,7 +36,9 @@ parts:
   - should have been tested
 - id: g
   kind: text
-  prompt: When I got there, somebody had already taken the last seat. → The last seat ___ already ___. (celý tvar)
+  prompt:
+    sk: When I got there, somebody had already taken the last seat. → The last seat ___ already ___. (celý tvar)
+    uk: When I got there, somebody had already taken the last seat. → The last seat ___ already ___. (повна форма)
   answer:
   - had already been taken
   - had been taken
