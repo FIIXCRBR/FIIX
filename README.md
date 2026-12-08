@@ -35,8 +35,9 @@ python -m venv .venv
 Остальные настройки (`fiix/config.py`): `AI_BASE_URL` (по умолчанию `https://integrate.api.nvidia.com/v1`,
 подходит любой OpenAI-совместимый API), `AI_PER_MINUTE` / `AI_PER_DAY` (лимит вопросов на пользователя),
 `AI_LOGIN_REQUIRED` (по умолчанию только для вошедших), `AI_MAX_TOKENS`, `AI_TIMEOUT`,
-`AI_EXTRA_BODY` (поля, добавляемые в запрос; по умолчанию у Nemotron выключен режим рассуждений,
-`{"chat_template_kwargs": {"enable_thinking": false}}`; для другой модели может понадобиться `{}`).
+`AI_EXTRA_BODY` (поля, добавляемые в запрос; по умолчанию у Nemotron включён режим рассуждений,
+`{"chat_template_kwargs": {"enable_thinking": true}}`, ученик видит только итоговый ответ; для другой
+модели может понадобиться `{}`).
 Домен `integrate.api.nvidia.com` есть в списке разрешённых сайтов бесплатного PythonAnywhere.
 
 ## Команды (`flask --app fiix fiix ...`)

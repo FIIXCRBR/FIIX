@@ -20,7 +20,8 @@ def calls(monkeypatch):
 
     def fake_post(url, payload, api_key, timeout):
         sent.append({"url": url, "payload": payload, "key": api_key})
-        return {"choices": [{"message": {"content": "<think>x</think>Skús si pozrieť zápor."}}]}
+        return {"choices": [{"message": {"content": "<think>x</think>Skús si pozrieť zápor.",
+                                         "reasoning_content": "secret reasoning"}}]}
 
     monkeypatch.setattr(ai, "_post", fake_post)
     return sent
@@ -57,7 +58,7 @@ def test_task_hint_context(ai_app, calls):
     assert client.post(URL, json={}).status_code == 400  # без CSRF
     resp = ask(client, token, task="t-text", answers={"a": "dont"})
     assert resp.status_code == 200
-    assert resp.get_json() == {"reply": "Skús si pozrieť zápor."}
+    assert resp.get_json() == {"reply": "Skús si pozrieť zápor."}  # без рассуждений
     payload = calls[0]["payload"]
     assert calls[0]["url"] == "https://integrate.api.nvidia.com/v1/chat/completions"
     assert calls[0]["key"] == "test-key"
@@ -67,7 +68,7 @@ def test_task_hint_context(ai_app, calls):
     assert "Slovenčina" in system
     assert payload["messages"][1:] == [{"role": "user", "content": "Pomôž"}]
     assert payload["model"] == "nvidia/nemotron-3-ultra-550b-a55b"
-    assert payload["chat_template_kwargs"] == {"enable_thinking": False}
+    assert payload["chat_template_kwargs"] == {"enable_thinking": True}
 
 
 def test_lesson_context_and_language(ai_app, calls):
@@ -116,3 +117,14 @@ def test_clean_history():
     assert len(hist) == 1 and len(hist[0]["content"]) < 1600
     assert ai.clean_history([{"role": "user", "content": "a"}, {"role": "assistant", "content": "b"}]) == []
     assert ai.clean_history("nope") == []
+
+
+def test_reasoning_hidden(monkeypatch):
+    monkeypatch.setattr(ai, "_post", lambda *a: {"choices": [{"message": {
+        "content": "thinking...\n</think>\n\nOdpoveď.", "reasoning_content": "dlhé úvahy"}}]})
+    cfg = {"AI_MODEL": "m", "AI_MAX_TOKENS": 10, "AI_BASE_URL": "u", "AI_API_KEY": "k", "AI_TIMEOUT": 1}
+    assert ai.ask(cfg, "sys", [{"role": "user", "content": "q"}]) == "Odpoveď."
+    monkeypatch.setattr(ai, "_post", lambda *a: {"choices": [{"message": {
+        "content": None, "reasoning_content": "nedokončené úvahy"}}]})
+    with pytest.raises(ai.AIError):
+        ai.ask(cfg, "sys", [{"role": "user", "content": "q"}])

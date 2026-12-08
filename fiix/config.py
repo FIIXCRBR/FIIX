@@ -16,10 +16,11 @@ DEFAULTS = {
     "AI_API_KEY": "",
     "AI_BASE_URL": "https://integrate.api.nvidia.com/v1",
     "AI_MODEL": "nvidia/nemotron-3-ultra-550b-a55b",
-    # дополнительные поля запроса; для Nemotron режим рассуждений выключен: подсказка приходит быстрее
-    "AI_EXTRA_BODY": {"chat_template_kwargs": {"enable_thinking": False}},
-    "AI_MAX_TOKENS": 1000,
-    "AI_TIMEOUT": 60,
+    # дополнительные поля запроса; у Nemotron включён режим рассуждений (ученику показывается только ответ)
+    "AI_EXTRA_BODY": {"chat_template_kwargs": {"enable_thinking": True}},
+    # рассуждения тоже расходуют max_tokens, поэтому запас большой
+    "AI_MAX_TOKENS": 4000,
+    "AI_TIMEOUT": 120,
     "AI_PER_MINUTE": 5,
     "AI_PER_DAY": 60,
     "AI_LOGIN_REQUIRED": True,

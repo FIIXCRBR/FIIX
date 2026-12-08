@@ -134,8 +134,10 @@ def ask(config, system, history):
     except (urllib.error.URLError, TimeoutError, OSError, ValueError, KeyError, IndexError, TypeError) as exc:
         raise AIError(repr(exc)) from exc
     reply = (reply or "").strip()
-    # некоторые модели присылают рассуждения в <think>…</think>: ученику они не нужны
-    reply = re.sub(r"<think>.*?</think>", "", reply, flags=re.S).strip()
+    # рассуждения приходят отдельно (message.reasoning_content, его не берём) или в <think>…</think>:
+    # ученику показывается только итоговый ответ
+    reply = re.sub(r"<think>.*?</think>", "", reply, flags=re.S)
+    reply = re.sub(r"^.*?</think>", "", reply, flags=re.S).strip()  # открывающий тег бывает в шаблоне
     if not reply:
         raise AIError("empty reply")
     return reply
