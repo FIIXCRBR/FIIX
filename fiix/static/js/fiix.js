@@ -21,6 +21,11 @@
     const result = quiz.querySelector(".quiz-result");
     const explain = quiz.querySelector(".quiz-explain");
     const options = [...quiz.querySelectorAll(".quiz-option")];
+    // смена ответа сбрасывает прошлую проверку
+    quiz.addEventListener("change", () => {
+      for (const opt of options) opt.classList.remove("is-right", "is-wrong");
+      result.textContent = "";
+    });
     button.addEventListener("click", () => {
       let allRight = true;
       for (const opt of options) {
@@ -87,6 +92,40 @@
     const status = task.querySelector("[data-status]");
     const score = task.querySelector("[data-score]");
     const button = form.querySelector('button[type="submit"]');
+
+    // правильные ответы: по запросу с сервера, одной части или всех
+    const reveal = async (partId, trigger) => {
+      trigger.disabled = true;
+      try {
+        const res = await fetch(task.dataset.answersUrl, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "X-CSRF-Token": csrf },
+          body: JSON.stringify(partId === undefined ? {} : { part: partId }),
+        });
+        const data = await res.json();
+        if (!res.ok) { status.textContent = data.error || t("task.network_error"); trigger.disabled = false; return; }
+        for (const [pid, ans] of Object.entries(data.answers)) {
+          const fs = form.querySelector(`[data-part="${CSS.escape(pid)}"]`);
+          if (!fs) continue;
+          fs.querySelector("[data-answer-text]").innerHTML = ans.html;
+          fs.querySelector("[data-answer]").hidden = false;
+          fs.querySelector("[data-show-answer]").hidden = true;
+          for (const input of fs.querySelectorAll(".choice input")) {
+            input.closest(".choice").classList.toggle("is-right", ans.values.includes(input.value));
+          }
+        }
+        if (partId === undefined) trigger.hidden = true;
+      } catch (e) {
+        status.textContent = t("task.network_error");
+        trigger.disabled = false;
+      }
+    };
+    for (const fs of form.querySelectorAll("[data-part]")) {
+      const btn = fs.querySelector("[data-show-answer]");
+      btn.addEventListener("click", () => reveal(fs.dataset.part, btn));
+    }
+    const allBtn = form.querySelector("[data-show-all-answers]");
+    allBtn.addEventListener("click", () => reveal(undefined, allBtn));
 
     form.addEventListener("submit", async (ev) => {
       ev.preventDefault();

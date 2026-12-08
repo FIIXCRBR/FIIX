@@ -63,6 +63,11 @@ def check_part(part, given):
     return False
 
 
+def expected_answers(part):
+    """Правильные ответы части для кнопки «показать ответ» (список строк)."""
+    return _as_list(part.get("answer"))
+
+
 def answer_to_text(given):
     """Как сохранить ответ в истории попыток."""
     return " | ".join(map(str, given)) if isinstance(given, list) else str(given)
