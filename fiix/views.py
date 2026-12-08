@@ -193,7 +193,12 @@ def api_answers(subj_id, task_id):
 
 @bp.post("/api/ai/<subj_id>/<unit_id>")
 def api_ai(subj_id, unit_id):
-    """Подсказка ИИ. JSON: {messages: [{role, content}], task: id|null, answers: {part: value}}."""
+    """Подсказка ИИ. JSON: {messages: [{role, content}], focus: упражнение или null}.
+
+    focus: {"type": "task", "id": ..., "part": ..., "answers": {part: value}}
+           или {"type": "quiz", "no": номер data-quiz-no, "picked": [индексы вариантов]}.
+    На странице задачи focus всегда эта задача. Старый формат {task, answers} тоже принимается.
+    """
     check_csrf()
     cfg = current_app.config
     if not ai.enabled(cfg):
@@ -216,13 +221,26 @@ def api_ai(subj_id, unit_id):
         return json_error(t("ai.rate_day"), 429)
 
     lang = current_lang()
-    task_id = data.get("task")
-    if task_id:
-        task = catalog().task(subj.id, str(task_id))
+    focus = data.get("focus") if isinstance(data.get("focus"), dict) else {}
+    if not focus and data.get("task"):
+        focus = {"type": "task", "id": data["task"], "answers": data.get("answers"), "page": "task"}
+    ftype = focus.get("type")
+    if ftype == "task":
+        task = catalog().task(subj.id, str(focus.get("id")))
         if task is None or task.unit != unit.id:
             return json_error("not found", 404)
-        answers = data.get("answers") if isinstance(data.get("answers"), dict) else {}
-        context = ai.task_context(subj, unit, task, lang, answers)
+        answers = focus.get("answers") if isinstance(focus.get("answers"), dict) else {}
+        part = str(focus["part"]) if focus.get("part") else None
+        context = ai.task_context(subj, unit, task, lang, answers, part)
+        if focus.get("page") != "task" and task in unit.embedded:
+            # задача внутри урока: показываем и урок, но главное — сама задача
+            context = ai.focused_context(ai.lesson_context(catalog(), subj, unit, lang), context)
+    elif ftype == "quiz":
+        no = focus.get("no")
+        text = ai.quiz_text(unit, no, lang, focus.get("picked")) if isinstance(no, int) else None
+        if text is None:
+            return json_error("not found", 404)
+        context = ai.focused_context(ai.lesson_context(catalog(), subj, unit, lang), text)
     else:
         context = ai.lesson_context(catalog(), subj, unit, lang)
 
@@ -231,7 +249,7 @@ def api_ai(subj_id, unit_id):
     except ai.AIError as exc:
         current_app.logger.warning("AI request failed: %s", exc)
         return json_error(t("ai.error"), 502)
-    return {"reply": reply}
+    return {"reply": reply, "html": ai.reply_html(reply)}
 
 
 @bp.route("/lang/<code>")

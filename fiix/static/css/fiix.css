@@ -357,8 +357,36 @@ details.solution[open] > summary { border-bottom: 2px solid var(--rule); backgro
 .ai-title { font: 600 .8rem var(--mono); text-transform: uppercase; letter-spacing: .08em; white-space: nowrap; }
 .ai-about { flex: 1; min-width: 0; font-size: .85rem; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ai-close { padding: 0 .5rem; font-size: 1rem; line-height: 1.4; }
+.ai-panel.is-moved { position: fixed; right: auto; bottom: auto; }
+.ai-panel.is-dragging { opacity: .92; }
+.ai-focus { display: flex; align-items: center; gap: .45rem; padding: .35rem .7rem; border-bottom: 2px solid var(--rule); background: var(--hl); font-size: .85rem; }
+.ai-focus-kicker { font: .7rem var(--mono); text-transform: uppercase; letter-spacing: .06em; white-space: nowrap; }
+.ai-focus-label { flex: 1; min-width: 0; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ai-focus-clear { padding: 0 .4rem; line-height: 1.3; }
+.ai-ask { margin-left: auto; }
+.task-head .ai-ask { margin-left: .2rem; }
+.quiz-actions .ai-ask { margin-left: auto; }
+@media (min-width: 561px) {
+  .ai-head { cursor: move; touch-action: none; user-select: none; }
+  .ai-head button { cursor: pointer; }
+}
 .ai-log { flex: 1; overflow-y: auto; padding: .8rem; display: flex; flex-direction: column; gap: .6rem; }
-.ai-msg { margin: 0; padding: .5rem .7rem; max-width: 90%; border: 2px solid var(--soft-rule); white-space: pre-wrap; overflow-wrap: anywhere; font-size: .93rem; }
+.ai-msg { margin: 0; padding: .5rem .7rem; max-width: 90%; border: 2px solid var(--soft-rule); overflow-wrap: anywhere; font-size: .93rem; }
+.ai-msg-user, .ai-msg:not(:has(> *)) { white-space: pre-wrap; }
+/* ответ бота в Markdown */
+.ai-msg > :first-child { margin-top: 0; }
+.ai-msg > :last-child { margin-bottom: 0; }
+.ai-msg p, .ai-msg ul, .ai-msg ol, .ai-msg pre, .ai-msg table, .ai-msg blockquote { margin: 0 0 .5rem; }
+.ai-msg ul, .ai-msg ol { padding-left: 1.3rem; }
+.ai-msg li + li { margin-top: .15rem; }
+.ai-msg h1, .ai-msg h2, .ai-msg h3, .ai-msg h4 { margin: .3rem 0 .4rem; font-size: 1rem; }
+.ai-msg code { padding: 0 .2rem; background: var(--bg); border: 1px solid var(--soft-rule); }
+.ai-msg pre { padding: .4rem .5rem; overflow-x: auto; background: var(--bg); border: 1px solid var(--soft-rule); }
+.ai-msg pre code { padding: 0; border: 0; background: none; }
+.ai-msg blockquote { padding-left: .6rem; border-left: 3px solid var(--soft-rule); color: var(--muted); }
+.ai-msg table { border-collapse: collapse; font-size: .88rem; }
+.ai-msg th, .ai-msg td { border: 1px solid var(--soft-rule); padding: .2rem .4rem; text-align: left; }
+.ai-msg-note { align-self: center; max-width: 100%; padding: 0 .4rem; border: 0; font: .72rem var(--mono); color: var(--muted); }
 .ai-msg-assistant { align-self: flex-start; background: var(--surface-2); }
 .ai-msg-user { align-self: flex-end; border-color: var(--rule); background: var(--bg); }
 .ai-msg.is-pending { color: var(--muted); font-style: italic; }
@@ -372,4 +400,4 @@ details.solution[open] > summary { border-bottom: 2px solid var(--rule); backgro
   .ai { right: .8rem; bottom: .8rem; }
   .ai-panel { width: calc(100vw - 1.6rem); height: calc(100vh - 6rem); }
 }
-@media print { .ai { display: none; } }
+@media print { .ai, .ai-ask { display: none; } }
