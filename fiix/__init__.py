@@ -34,7 +34,7 @@ def create_app(overrides=None):
 
     @app.context_processor
     def request_globals():
-        return {"lang": current_lang(), "user": g.get("user")}
+        return {"lang": current_lang(), "user": g.get("user"), "ai_enabled": bool(app.config.get("AI_API_KEY"))}
 
     if app.config["SECRET_KEY"] == "dev-only-change-me" and not (app.debug or app.testing):
         app.logger.warning("FIIX_SECRET_KEY nie je nastavený: používa sa vývojový kľúč")

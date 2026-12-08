@@ -1,4 +1,4 @@
-// FIIX: тема, квизы и карточки в уроке, проверка задач через /api/check.
+// FIIX: тема, квизы и карточки в уроке, проверка задач через /api/check, ИИ-помощник через /api/ai.
 (() => {
   "use strict";
   const T = JSON.parse(document.getElementById("fiix-i18n")?.textContent || "{}");
@@ -120,6 +120,94 @@
         status.textContent = t("task.network_error");
       } finally {
         button.disabled = false;
+      }
+    });
+  }
+  // --- ИИ-помощник: история диалога в sessionStorage (для каждой страницы своя), ответы через /api/ai ---
+  for (const box of document.querySelectorAll("[data-ai]")) {
+    const q = (name) => box.querySelector(`[data-ai-${name}]`);
+    const toggle = q("toggle"), panel = q("panel"), log = q("log"), form = q("form"), input = q("input");
+    const storeKey = "fiix-ai:" + box.dataset.aiKey;
+    const greeting = log.innerHTML;
+    let history = [];
+    try { history = JSON.parse(sessionStorage.getItem(storeKey) || "[]"); } catch (e) { history = []; }
+    const save = () => { try { sessionStorage.setItem(storeKey, JSON.stringify(history.slice(-30))); } catch (e) { /* ничего */ } };
+
+    const add = (role, text) => {
+      const p = document.createElement("p");
+      p.className = `ai-msg ai-msg-${role}`;
+      p.textContent = text;
+      log.appendChild(p);
+      log.scrollTop = log.scrollHeight;
+      return p;
+    };
+    for (const m of history) add(m.role, m.content);
+
+    const setOpen = (open) => {
+      panel.hidden = !open;
+      toggle.setAttribute("aria-expanded", String(open));
+      box.classList.toggle("is-open", open);
+      if (open) { log.scrollTop = log.scrollHeight; input?.focus(); }
+    };
+    toggle.addEventListener("click", () => setOpen(panel.hidden));
+    q("close").addEventListener("click", () => { setOpen(false); toggle.focus(); });
+    panel.addEventListener("keydown", (ev) => { if (ev.key === "Escape") { setOpen(false); toggle.focus(); } });
+    if (!form) continue;
+
+    q("clear").addEventListener("click", () => { history = []; save(); log.innerHTML = greeting; input.focus(); });
+    input.addEventListener("keydown", (ev) => {
+      if (ev.key === "Enter" && !ev.shiftKey && !ev.isComposing) { ev.preventDefault(); form.requestSubmit(); }
+    });
+
+    // текущие ответы ученика в задаче на странице (чтобы ИИ мог их прокомментировать)
+    const currentAnswers = () => {
+      const answers = {};
+      const taskEl = document.querySelector("[data-task]");
+      if (!box.dataset.aiTask || !taskEl) return answers;
+      for (const fs of taskEl.querySelectorAll("[data-part]")) {
+        const v = collect(fs);
+        if (v !== undefined) answers[fs.dataset.part] = v;
+      }
+      return answers;
+    };
+
+    let busy = false;
+    form.addEventListener("submit", async (ev) => {
+      ev.preventDefault();
+      const text = input.value.trim();
+      if (!text || busy) return;
+      busy = true;
+      input.value = "";
+      history.push({ role: "user", content: text });
+      add("user", text);
+      const wait = add("assistant", t("ai.thinking"));
+      wait.classList.add("is-pending");
+      try {
+        const res = await fetch(box.dataset.aiUrl, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "X-CSRF-Token": csrf },
+          body: JSON.stringify({ messages: history.slice(-12), task: box.dataset.aiTask || null, answers: currentAnswers() }),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.reply) {
+          history.pop();  // неотвеченный вопрос не храним: его можно задать снова
+          wait.textContent = data.error || t("ai.error");
+          wait.classList.replace("is-pending", "is-error");
+          input.value = text;
+        } else {
+          history.push({ role: "assistant", content: data.reply });
+          wait.textContent = data.reply;
+          wait.classList.remove("is-pending");
+        }
+        save();
+      } catch (e) {
+        history.pop();
+        wait.textContent = t("ai.error");
+        wait.classList.replace("is-pending", "is-error");
+        input.value = text;
+      } finally {
+        busy = false;
+        log.scrollTop = log.scrollHeight;
       }
     });
   }

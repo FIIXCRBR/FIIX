@@ -17,6 +17,26 @@ python -m venv .venv
 Конфиг: env `FIIX_*` > `config.local.json` > значения по умолчанию (`fiix/config.py`).
 В продакшене обязательно задать `FIIX_SECRET_KEY`. Хостинг: PythonAnywhere, `wsgi.py`.
 
+### ИИ-помощник
+
+Плавающая кнопка чата на страницах раздела и задачи: ученик просит подсказку, модель получает текст урока
+или условие задачи (с вариантами, текущими ответами ученика и разбором), но не правильные ответы из
+`task.yaml`. Запросы идут через сервер (`/api/ai/...`), ключ в браузер не попадает. Кнопка появляется,
+только когда задан ключ. Пример `config.local.json`:
+
+```json
+{
+  "SECRET_KEY": "...",
+  "AI_API_KEY": "nvapi-...",
+  "AI_MODEL": "meta/llama-3.3-70b-instruct"
+}
+```
+
+Остальные настройки (`fiix/config.py`): `AI_BASE_URL` (по умолчанию `https://integrate.api.nvidia.com/v1`,
+подходит любой OpenAI-совместимый API), `AI_PER_MINUTE` / `AI_PER_DAY` (лимит вопросов на пользователя),
+`AI_LOGIN_REQUIRED` (по умолчанию только для вошедших), `AI_MAX_TOKENS`, `AI_TIMEOUT`.
+Домен `integrate.api.nvidia.com` есть в списке разрешённых сайтов бесплатного PythonAnywhere.
+
 ## Команды (`flask --app fiix fiix ...`)
 
 | Команда | Что делает |

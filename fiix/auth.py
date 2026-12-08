@@ -65,16 +65,18 @@ def admin_required(view):
 
 
 class RateLimiter:
-    """Скользящее окно в минуту на ключ, в памяти процесса."""
+    """Скользящее окно (по умолчанию минута) на ключ, в памяти процесса."""
 
-    def __init__(self, clock=time.monotonic):
+    def __init__(self, clock=time.monotonic, window=60):
         self.clock = clock
+        self.window = window
         self.hits = defaultdict(deque)
 
     def allow(self, key, per_minute):
+        """per_minute: лимит на одно окно (для window=60 это запросы в минуту)."""
         now = self.clock()
         q = self.hits[key]
-        while q and now - q[0] > 60:
+        while q and now - q[0] > self.window:
             q.popleft()
         if len(q) >= per_minute:
             return False

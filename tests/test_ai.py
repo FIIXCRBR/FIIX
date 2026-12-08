@@ -1,0 +1,116 @@
+import pytest
+
+from conftest import csrf, register
+from fiix import ai, views
+
+URL = "/api/ai/demo/u1"
+
+
+@pytest.fixture
+def ai_app(app):
+    app.config.update(AI_API_KEY="test-key", AI_PER_MINUTE=100, AI_PER_DAY=100)
+    views.ai_minute_limiter.hits.clear()
+    views.ai_day_limiter.hits.clear()
+    return app
+
+
+@pytest.fixture
+def calls(monkeypatch):
+    sent = []
+
+    def fake_post(url, payload, api_key, timeout):
+        sent.append({"url": url, "payload": payload, "key": api_key})
+        return {"choices": [{"message": {"content": "<think>x</think>Skús si pozrieť zápor."}}]}
+
+    monkeypatch.setattr(ai, "_post", fake_post)
+    return sent
+
+
+def ask(client, token, **body):
+    body.setdefault("messages", [{"role": "user", "content": "Pomôž"}])
+    return client.post(URL, json=body, headers={"X-CSRF-Token": token})
+
+
+def test_button_hidden_without_key(client):
+    assert "data-ai" not in client.get("/demo/u1/t-text/").data.decode()
+
+
+def test_button_and_no_key_in_html(ai_app, calls):
+    client = ai_app.test_client()
+    page = client.get("/demo/u1/t-text/").data.decode()
+    assert "data-ai-icon" in page and 'data-ai-task="t-text"' in page
+    assert "test-key" not in page
+    assert "data-ai-form" not in page  # гостю предлагается войти
+    assert "data-ai-icon" in client.get("/demo/u1/").data.decode()
+
+
+def test_guest_needs_login(ai_app, calls):
+    client = ai_app.test_client()
+    assert ask(client, csrf(client)).status_code == 403
+    assert not calls
+
+
+def test_task_hint_context(ai_app, calls):
+    client = ai_app.test_client()
+    register(client)
+    token = csrf(client)
+    assert client.post(URL, json={}).status_code == 400  # без CSRF
+    resp = ask(client, token, task="t-text", answers={"a": "dont"})
+    assert resp.status_code == 200
+    assert resp.get_json() == {"reply": "Skús si pozrieť zápor."}
+    payload = calls[0]["payload"]
+    assert calls[0]["url"] == "https://integrate.api.nvidia.com/v1/chat/completions"
+    assert calls[0]["key"] == "test-key"
+    system = payload["messages"][0]["content"]
+    assert "Zadanie." in system and "Napíš don't" in system and "student's current answer: dont" in system
+    assert "do not" not in system  # правильный ответ из task.yaml модели не отправляется
+    assert "Slovenčina" in system
+    assert payload["messages"][1:] == [{"role": "user", "content": "Pomôž"}]
+
+
+def test_lesson_context_and_language(ai_app, calls):
+    client = ai_app.test_client()
+    register(client)
+    client.get("/lang/uk?next=/")
+    token = csrf(client)
+    assert ask(client, token).status_code == 200
+    system = calls[0]["payload"]["messages"][0]["content"]
+    assert "Українська" in system and "::: task" not in system
+
+
+def test_bad_requests(ai_app, calls):
+    client = ai_app.test_client()
+    register(client)
+    token = csrf(client)
+    assert ask(client, token, messages=[]).status_code == 400
+    assert ask(client, token, messages=[{"role": "system", "content": "x"}]).status_code == 400
+    assert ask(client, token, task="nope").status_code == 404
+    assert client.post("/api/ai/demo/nope", json={"messages": [{"role": "user", "content": "a"}]},
+                       headers={"X-CSRF-Token": token}).status_code == 404
+    assert not calls
+
+
+def test_rate_limit(ai_app, calls):
+    ai_app.config.update(AI_PER_MINUTE=2)
+    client = ai_app.test_client()
+    register(client)
+    token = csrf(client)
+    assert [ask(client, token).status_code for _ in range(3)] == [200, 200, 429]
+
+
+def test_upstream_error(ai_app, monkeypatch):
+    def boom(*args):
+        raise OSError("no route")
+    monkeypatch.setattr(ai, "_post", boom)
+    client = ai_app.test_client()
+    register(client)
+    resp = ask(client, csrf(client))
+    assert resp.status_code == 502 and "test-key" not in resp.data.decode()
+
+
+def test_clean_history():
+    long = "x" * 5000
+    hist = ai.clean_history([{"role": "assistant", "content": "hi"}, {"role": "user", "content": long}])
+    assert len(hist) == 1 and len(hist[0]["content"]) < 1600
+    assert ai.clean_history([{"role": "user", "content": "a"}, {"role": "assistant", "content": "b"}]) == []
+    assert ai.clean_history("nope") == []

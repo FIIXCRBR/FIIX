@@ -12,6 +12,15 @@ DEFAULTS = {
     "ALLOW_REGISTRATION": True,
     "RESET_LINK_HOURS": 48,
     "CHECKS_PER_MINUTE": 30,
+    # ИИ-помощник (OpenAI-совместимый API). Без AI_API_KEY кнопка чата не показывается.
+    "AI_API_KEY": "",
+    "AI_BASE_URL": "https://integrate.api.nvidia.com/v1",
+    "AI_MODEL": "meta/llama-3.3-70b-instruct",
+    "AI_MAX_TOKENS": 600,
+    "AI_TIMEOUT": 40,
+    "AI_PER_MINUTE": 5,
+    "AI_PER_DAY": 60,
+    "AI_LOGIN_REQUIRED": True,
 }
 
 

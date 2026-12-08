@@ -5,7 +5,7 @@ from flask import (Blueprint, abort, current_app, g, get_template_attribute, mak
                    render_template, request, send_from_directory, url_for)
 from markupsafe import Markup
 
-from . import progress
+from . import ai, progress
 from .answers import check_part
 from .auth import RateLimiter, check_csrf, json_error, safe_next
 from .content import content_signature, load_catalog
@@ -14,6 +14,8 @@ from .lesson import MEDIA_EXT, render_markdown
 
 bp = Blueprint("main", __name__)
 check_limiter = RateLimiter()
+ai_minute_limiter = RateLimiter()
+ai_day_limiter = RateLimiter(window=24 * 3600)
 
 
 def catalog():
@@ -160,6 +162,49 @@ def api_check(subj_id, task_id):
         "total": len(task.parts),
         "saved": bool(g.user),
     }
+
+
+@bp.post("/api/ai/<subj_id>/<unit_id>")
+def api_ai(subj_id, unit_id):
+    """Подсказка ИИ. JSON: {messages: [{role, content}], task: id|null, answers: {part: value}}."""
+    check_csrf()
+    cfg = current_app.config
+    if not ai.enabled(cfg):
+        return json_error(t("ai.unavailable"), 503)
+    if cfg["AI_LOGIN_REQUIRED"] and not g.user:
+        return json_error(t("ai.login_required"), 403)
+    subj = catalog().subject(subj_id)
+    unit = subj.unit(unit_id) if subj else None
+    if unit is None:
+        return json_error("not found", 404)
+    data = request.get_json(silent=True) or {}
+    history = ai.clean_history(data.get("messages"))
+    if not history:
+        return json_error(t("ai.empty"), 400)
+
+    key = f"user:{g.user['id']}" if g.user else f"ip:{request.remote_addr}"
+    if not ai_minute_limiter.allow(key, cfg["AI_PER_MINUTE"]):
+        return json_error(t("ai.rate_minute"), 429)
+    if not ai_day_limiter.allow(key, cfg["AI_PER_DAY"]):
+        return json_error(t("ai.rate_day"), 429)
+
+    lang = current_lang()
+    task_id = data.get("task")
+    if task_id:
+        task = catalog().task(subj.id, str(task_id))
+        if task is None or task.unit != unit.id:
+            return json_error("not found", 404)
+        answers = data.get("answers") if isinstance(data.get("answers"), dict) else {}
+        context = ai.task_context(subj, unit, task, lang, answers)
+    else:
+        context = ai.lesson_context(catalog(), subj, unit, lang)
+
+    try:
+        reply = ai.ask(cfg, ai.system_prompt(context, lang), history)
+    except ai.AIError as exc:
+        current_app.logger.warning("AI request failed: %s", exc)
+        return json_error(t("ai.error"), 502)
+    return {"reply": reply}
 
 
 @bp.route("/lang/<code>")
