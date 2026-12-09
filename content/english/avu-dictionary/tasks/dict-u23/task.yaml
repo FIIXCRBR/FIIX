@@ -1,0 +1,210 @@
+title:
+  sk: 'Test: Unit 23 Sources'
+  uk: 'Тест: Unit 23 Sources'
+source: Materiál 2, unit 23 (vlastné vety)
+level: B2
+parts:
+- id: w01
+  kind: text
+  prompt:
+    sk: The thesis begins with a ___ on online learning. (prehľad literatúry; r…)
+    uk: The thesis begins with a ___ on online learning. (огляд літератури; r…)
+  answer:
+  - review of the literature
+- id: w02
+  kind: text
+  prompt:
+    sk: The medical ___ suggests that sleep affects memory. (odborná literatúra; l…)
+    uk: The medical ___ suggests that sleep affects memory. (фахова література; l…)
+  answer:
+  - literature
+- id: w03
+  kind: text
+  prompt:
+    sk: This essay will ___ its data from official statistics. (čerpať (údaje z); d…)
+    uk: This essay will ___ its data from official statistics. (брати, черпати (дані з); d…)
+  answer:
+  - draw
+- id: w04
+  kind: text
+  prompt:
+    sk: An original diary from 1918 is a ___. (primárny (pôvodný) zdroj; p…)
+    uk: An original diary from 1918 is a ___. (первинне джерело; p…)
+  answer:
+  - primary source
+- id: w05
+  kind: text
+  prompt:
+    sk: A textbook about the war is a ___. (sekundárny zdroj; s…)
+    uk: A textbook about the war is a ___. (вторинне джерело; s…)
+  answer:
+  - secondary source
+- id: w06
+  kind: text
+  prompt:
+    sk: I shall ___ this report throughout the essay. (odkazovať na (formálne); m…)
+    uk: I shall ___ this report throughout the essay. (посилатися на (формально); m…)
+  answer:
+  - make reference to
+- id: w07
+  kind: text
+  prompt:
+    sk: In the introduction, I ___ three earlier studies. (odkazovať na; r…)
+    uk: In the introduction, I ___ three earlier studies. (посилатися на; r…)
+  answer:
+  - refer to
+- id: w08
+  kind: text
+  prompt:
+    sk: Several recent articles were ___. (nahliadnuť do (zdroja); a…)
+    uk: Several recent articles were ___. (звернутися до (джерела); a…)
+  answer:
+  - answer consulted
+- id: w09
+  kind: text
+  prompt:
+    sk: The historian spent months in the city ___. (archív; a…)
+    uk: The historian spent months in the city ___. (архів; a…)
+  answer:
+  - archives
+- id: w10
+  kind: text
+  prompt:
+    sk: The online database proved a ___. (cenný zdroj; v…)
+    uk: The online database proved a ___. (цінний ресурс; v…)
+  answer:
+  - valuable resource
+- id: w11
+  kind: text
+  prompt:
+    sk: Before writing, I had to ___ on renewable energy. (preskúmať literatúru; s…)
+    uk: Before writing, I had to ___ on renewable energy. (переглянути літературу; s…)
+  answer:
+  - survey the literature
+- id: w12
+  kind: text
+  prompt:
+    sk: Only ___ works that are relevant to your topic. (citovať; c…)
+    uk: Only ___ works that are relevant to your topic. (цитувати; c…)
+  answer:
+  - cite
+- id: w13
+  kind: text
+  prompt:
+    sk: ___ focuses on students in Slovakia. (táto štúdia; t…)
+    uk: ___ focuses on students in Slovakia. (це дослідження; t…)
+  answer:
+  - the present study
+- id: w14
+  kind: text
+  prompt:
+    sk: An extensive ___ exists on climate change. (rozsiahla literatúra (na tému); b…)
+    uk: An extensive ___ exists on climate change. (велика кількість літератури; b…)
+  answer:
+  - body of literature
+- id: w15
+  kind: text
+  prompt:
+    sk: Each discipline builds its own ___. (súbor poznatkov; b…)
+    uk: Each discipline builds its own ___. (сукупність знань; b…)
+  answer:
+  - body of knowledge
+- id: w16
+  kind: text
+  prompt:
+    sk: The effects of the drug are well ___. (zdokumentovaný, opísaný; d…)
+    uk: The effects of the drug are well ___. (задокументований; d…)
+  answer:
+  - documented
+- id: w17
+  kind: text
+  prompt:
+    sk: My thesis will ___ interviews with teachers. (vychádzať najmä z; d…)
+    uk: My thesis will ___ interviews with teachers. (спиратися переважно на; d…)
+  answer:
+  - draw primarily on
+- id: w18
+  kind: text
+  prompt:
+    sk: ___ in a recent report, prices continue to rise. (ako sa uvádza; a…)
+    uk: ___ in a recent report, prices continue to rise. (як зазначено; a…)
+  answer:
+  - as noted
+- id: w19
+  kind: text
+  prompt:
+    sk: This success is often ___ good management. (pripisovaný (komu, čomu); a…)
+    uk: This success is often ___ good management. (приписуваний (кому, чому); a…)
+  answer:
+  - attributed to
+- id: w20
+  kind: text
+  prompt:
+    sk: The factors ___ in the report show a complex picture. (zaznamenaný, spísaný; c…)
+    uk: The factors ___ in the report show a complex picture. (зафіксований, внесений до переліку; c…)
+  answer:
+  - catalogued
+  - cataloged
+- id: w21
+  kind: text
+  prompt:
+    sk: Her ___ article changed the whole field. (zásadný, prelomový (práca); s…)
+    uk: Her ___ article changed the whole field. (засадничий, основоположний (праця); s…)
+  answer:
+  - seminal
+- id: w22
+  kind: text
+  prompt:
+    sk: His early experiments helped to ___ for modern genetics. (položiť základy; l…)
+    uk: His early experiments helped to ___ for modern genetics. (закласти основи; l…)
+  answer:
+  - lay the foundations
+- id: w23
+  kind: text
+  prompt:
+    sk: Her ideas are ___ in her second book. (podrobne vyložiť (myšlienky); a…)
+    uk: Her ideas are ___ in her second book. (детально викласти (ідеї); a…)
+  answer:
+  - answer set out
+- id: w24
+  kind: text
+  prompt:
+    sk: ___, the author claims the opposite. (inde (v inej práci autora); e…)
+    uk: ___, the author claims the opposite. (деінде (в іншій праці автора); e…)
+  answer:
+  - elsewhere
+- id: w25
+  kind: text
+  prompt:
+    sk: This topic is ___ separately in Chapter 4. (zaoberať sa (formálne k deal with); t…)
+    uk: This topic is ___ separately in Chapter 4. (розглядати (формально до deal with); t…)
+  answer:
+  - treated
+- id: w26
+  kind: text
+  prompt:
+    sk: Chapter 2 will ___ the legal questions. (zaoberať sa; d…)
+    uk: Chapter 2 will ___ the legal questions. (розглядати; d…)
+  answer:
+  - deal with
+- id: w27
+  kind: text
+  prompt:
+    sk: Technical details are in the appendix, not in the ___ of the report. (hlavná časť (správy); m…)
+    uk: Technical details are in the appendix, not in the ___ of the report. (основна частина (звіту); m…)
+  answer:
+  - main body
+- id: w28
+  kind: text
+  prompt:
+    sk: The full questionnaire is in the ___. (príloha; a…)
+    uk: The full questionnaire is in the ___. (додаток; a…)
+  answer:
+  - appendix
+- id: w29
+  kind: text
+  prompt:
+    sk: Every quotation needs a full ___. (odkaz, citácia; r…)
+    uk: Every quotation needs a full ___. (посилання; r…)
+  answer:
+  - reference

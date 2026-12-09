@@ -1,0 +1,246 @@
+title:
+  sk: 'Test: Unit 1 What is special about academic English?'
+  uk: 'Тест: Unit 1 What is special about academic English?'
+source: Materiál 2, unit 1 (vlastné vety)
+level: B2
+parts:
+- id: w01
+  kind: text
+  prompt:
+    sk: Computer science is still a fairly young ___. (vedný odbor; d…)
+    uk: Computer science is still a fairly young ___. (галузь науки; d…)
+  answer:
+  - discipline
+- id: w02
+  kind: text
+  prompt:
+    sk: These figures ___ the need for better teacher training. (zdôrazniť; u…)
+    uk: These figures ___ the need for better teacher training. (наголошувати; u…)
+  answer:
+  - underline
+- id: w03
+  kind: text
+  prompt:
+    sk: So far we have no ___ evidence that the app improves memory. (spoľahlivý, presvedčivý (dôkaz); s…)
+    uk: So far we have no ___ evidence that the app improves memory. (надійний, переконливий (доказ); s…)
+  answer:
+  - solid
+- id: w04
+  kind: text
+  prompt:
+    sk: Every field has its own ___ terms. (odborný, špecializovaný; s…)
+    uk: Every field has its own ___ terms. (спеціалізований; s…)
+  answer:
+  - specialised
+  - specialized
+- id: w05
+  kind: text
+  prompt:
+    sk: The word "try" is ___; "attempt" sounds more formal. (neutrálny (štýl); n…)
+    uk: The word "try" is ___; "attempt" sounds more formal. (нейтральний (стиль); n…)
+  answer:
+  - neutral
+- id: w06
+  kind: text
+  prompt:
+    sk: In an essay, use a ___ style rather than everyday speech. (formálny; f…)
+    uk: In an essay, use a ___ style rather than everyday speech. (формальний; f…)
+  answer:
+  - formal
+- id: w07
+  kind: text
+  prompt:
+    sk: ___, the new method is both cheaper and faster. (stručne povedané (formálne); i…)
+    uk: ___, the new method is both cheaper and faster. (отже, коротко (формально); i…)
+  answer:
+  - in sum
+- id: w08
+  kind: text
+  prompt:
+    sk: ___, three factors explain the drop in sales. (na zhrnutie; t…)
+    uk: ___, three factors explain the drop in sales. (підсумовуючи; t…)
+  answer:
+  - to sum up
+- id: w09
+  kind: text
+  prompt:
+    sk: Let me ___ describe the main results. (stručne (neutrálne); b…)
+    uk: Let me ___ describe the main results. (коротко (нейтрально); b…)
+  answer:
+  - briefly
+- id: w10
+  kind: text
+  prompt:
+    sk: ___, the project was a success. (skrátka; i…)
+    uk: ___, the project was a success. (коротко кажучи; i…)
+  answer:
+  - in short
+- id: w11
+  kind: text
+  prompt:
+    sk: It's ___ a question of money. (v podstate (hovorovo); b…)
+    uk: It's ___ a question of money. (по суті (розмовно); b…)
+  answer:
+  - basically
+- id: w12
+  kind: text
+  prompt:
+    sk: The analysis is based ___ on online questionnaires. (výlučne; s…)
+    uk: The analysis is based ___ on online questionnaires. (виключно; s…)
+  answer:
+  - solely
+- id: w13
+  kind: text
+  prompt:
+    sk: ___ every student in the group owns a laptop. (takmer, prakticky; v…)
+    uk: ___ every student in the group owns a laptop. (практично; v…)
+  answer:
+  - virtually
+- id: w14
+  kind: text
+  prompt:
+    sk: The survey took ___ two months. (takmer (neutrálne); a…)
+    uk: The survey took ___ two months. (майже (нейтрально); a…)
+  answer:
+  - almost
+- id: w15
+  kind: text
+  prompt:
+    sk: The two groups were ___ the same size. (viac-menej; m…)
+    uk: The two groups were ___ the same size. (більш-менш; m…)
+  answer:
+  - more or less
+- id: w16
+  kind: text
+  prompt:
+    sk: This chapter will ___ to explain why prices rose. (pokúsiť sa; pokus; a…)
+    uk: This chapter will ___ to explain why prices rose. (намагатися; спроба; a…)
+  answer:
+  - attempt
+- id: w17
+  kind: text
+  prompt:
+    sk: The course is intended ___ for first-year students. (predovšetkým; p…)
+    uk: The course is intended ___ for first-year students. (передусім; p…)
+  answer:
+  - primarily
+- id: w18
+  kind: text
+  prompt:
+    sk: The participants were ___ young adults. (hlavne (neutrálne); m…)
+    uk: The participants were ___ young adults. (головно (нейтрально); m…)
+  answer:
+  - mainly
+  - mostly
+- id: w19
+  kind: text
+  prompt:
+    sk: Long noun phrases are ___ academic writing. (typický, charakteristický pre (formálne); c…)
+    uk: Long noun phrases are ___ academic writing. (характерний для (формально); c…)
+  answer:
+  - characteristic of
+- id: w20
+  kind: text
+  prompt:
+    sk: Short messages are ___ informal communication. (typický pre (neutrálne); t…)
+    uk: Short messages are ___ informal communication. (типовий для; t…)
+  answer:
+  - typical of
+- id: w21
+  kind: text
+  prompt:
+    sk: OK everyone, ___ the next exercise. (skúsiť (veľmi hovorovo); h…)
+    uk: OK everyone, ___ the next exercise. (спробувати (дуже розмовно); h…)
+  answer:
+  - have a shot at
+- id: w22
+  kind: text
+  prompt:
+    sk: This bridge is a ___ of Art Nouveau design. (vynikajúci, typický príklad; p…)
+    uk: This bridge is a ___ of Art Nouveau design. (яскравий приклад; p…)
+  answer:
+  - prime example
+- id: w23
+  kind: text
+  prompt:
+    sk: The safety of patients is our ___. (hlavná starosť; p…)
+    uk: The safety of patients is our ___. (головна турбота; p…)
+  answer:
+  - primary concern
+- id: w24
+  kind: text
+  prompt:
+    sk: '"The rapid growth of online sales" is a long ___. (podstatná menná fráza; n…)'
+    uk: '"The rapid growth of online sales" is a long ___. (іменна група; n…)'
+  answer:
+  - noun phrase
+- id: w25
+  kind: text
+  prompt:
+    sk: The ___ deletion of the files delayed the project. (náhodný, nechcený; a…)
+    uk: The ___ deletion of the files delayed the project. (випадковий, ненавмисний; a…)
+  answer:
+  - accidental
+- id: w26
+  kind: text
+  prompt:
+    sk: Someone ___ switched off the server. (náhodou, nechtiac; a…)
+    uk: Someone ___ switched off the server. (випадково; a…)
+  answer:
+  - accidentally
+- id: w27
+  kind: text
+  prompt:
+    sk: It is difficult to ___ the value of a good teacher. (vyjadriť číselne, kvantifikovať; q…)
+    uk: It is difficult to ___ the value of a good teacher. (кількісно оцінити; q…)
+  answer:
+  - quantify
+- id: w28
+  kind: text
+  prompt:
+    sk: Exact ___ of the risk is not possible. (kvantifikácia; q…)
+    uk: Exact ___ of the risk is not possible. (кількісна оцінка; q…)
+  answer:
+  - quantification
+- id: w29
+  kind: text
+  prompt:
+    sk: We combined ___ and qualitative methods. (kvantitatívny; q…)
+    uk: We combined ___ and qualitative methods. (кількісний; q…)
+  answer:
+  - quantitative
+- id: w30
+  kind: text
+  prompt:
+    sk: Good goals should be specific and ___. (merateľný; q…)
+    uk: Good goals should be specific and ___. (вимірюваний; q…)
+  answer:
+  - quantifiable
+- id: w31
+  kind: text
+  prompt:
+    sk: ___ price, the second laptop is the better choice. (z hľadiska; i…)
+    uk: ___ price, the second laptop is the better choice. (з погляду; i…)
+  answer:
+  - in terms of
+- id: w32
+  kind: text
+  prompt:
+    sk: The app is easy to use. ___, it is free. (navyše, okrem toho; i…)
+    uk: The app is easy to use. ___, it is free. (крім того; i…)
+  answer:
+  - in addition
+- id: w33
+  kind: text
+  prompt:
+    sk: ___, the students liked the new timetable. (väčšinou; f…)
+    uk: ___, the students liked the new timetable. (здебільшого; f…)
+  answer:
+  - for the most part
+- id: w34
+  kind: text
+  prompt:
+    sk: ___ older users, the app was harder to learn. (v prípade; i…)
+    uk: ___ older users, the app was harder to learn. (у випадку; i…)
+  answer:
+  - in the case of

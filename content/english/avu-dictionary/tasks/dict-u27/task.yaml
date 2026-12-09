@@ -1,0 +1,314 @@
+title:
+  sk: 'Test: Unit 27 Graphs and diagrams'
+  uk: 'Тест: Unit 27 Graphs and diagrams'
+source: Materiál 2, unit 27 (vlastné vety)
+level: B2
+parts:
+- id: w01
+  kind: text
+  prompt:
+    sk: A ___ shows how a whole is divided into parts. (koláčový graf; p…)
+    uk: A ___ shows how a whole is divided into parts. (кругова діаграма; p…)
+  answer:
+  - pie chart
+- id: w02
+  kind: text
+  prompt:
+    sk: A ___ uses bars of the same width but different heights. (stĺpcový graf; b…)
+    uk: A ___ uses bars of the same width but different heights. (стовпчикова діаграма; b…)
+  answer:
+  - bar chart
+- id: w03
+  kind: text
+  prompt:
+    sk: In a ___, the width of the bars can also vary. (histogram; h…)
+    uk: In a ___, the width of the bars can also vary. (гістограма; h…)
+  answer:
+  - histogram
+- id: w04
+  kind: text
+  prompt:
+    sk: The results are shown in a ___ with four columns. (tabuľka; t…)
+    uk: The results are shown in a ___ with four columns. (таблиця; t…)
+  answer:
+  - table
+- id: w05
+  kind: text
+  prompt:
+    sk: The survey covered a ___ of society. (prierez; reprezentatívna vzorka; c…)
+    uk: The survey covered a ___ of society. (поперечний переріз; репрезентативна вибірка; c…)
+  answer:
+  - cross-section
+- id: w06
+  kind: text
+  prompt:
+    sk: A ___ shows the stages of a process. (vývojový diagram; f…)
+    uk: A ___ shows the stages of a process. (блок-схема; f…)
+  answer:
+  - flowchart
+- id: w07
+  kind: text
+  prompt:
+    sk: See ___ 3 for the results. (obrázok, graf (Fig.); F…)
+    uk: See ___ 3 for the results. (рисунок (Fig.); F…)
+  answer:
+  - Figure
+- id: w08
+  kind: text
+  prompt:
+    sk: Each ___ of the pie chart is one age group. (výsek; s…)
+    uk: Each ___ of the pie chart is one age group. (сектор; s…)
+  answer:
+  - segment
+- id: w09
+  kind: text
+  prompt:
+    sk: The ___ explains what each colour means. (legenda (vysvetlivky); k…)
+    uk: The ___ explains what each colour means. (легенда, умовні позначення; k…)
+  answer:
+  - key
+- id: w10
+  kind: text
+  prompt:
+    sk: The ___ is in the top right corner of the chart. (legenda (vysvetlivky); l…)
+    uk: The ___ is in the top right corner of the chart. (легенда; l…)
+  answer:
+  - legend
+- id: w11
+  kind: text
+  prompt:
+    sk: The first ___ of the table shows the years. (stĺpec; c…)
+    uk: The first ___ of the table shows the years. (стовпець; c…)
+  answer:
+  - column
+- id: w12
+  kind: text
+  prompt:
+    sk: Each ___ of the table is one country. (riadok; r…)
+    uk: Each ___ of the table is one country. (рядок; r…)
+  answer:
+  - row
+- id: w13
+  kind: text
+  prompt:
+    sk: Each part of the diagram has a ___. (popis, menovka; l…)
+    uk: Each part of the diagram has a ___. (підпис; l…)
+  answer:
+  - label
+- id: w14
+  kind: text
+  prompt:
+    sk: The diagram shows each ___ of the earth's crust. (vrstva; l…)
+    uk: The diagram shows each ___ of the earth's crust. (шар; l…)
+  answer:
+  - layer
+- id: w15
+  kind: text
+  prompt:
+    sk: The flowchart shows every ___ of the process. (fáza, štádium; s…)
+    uk: The flowchart shows every ___ of the process. (етап; s…)
+  answer:
+  - stage
+- id: w16
+  kind: text
+  prompt:
+    sk: Diagrams ___ data in a concise way. (prezentovať (údaje); p…)
+    uk: Diagrams ___ data in a concise way. (представляти (дані); p…)
+  answer:
+  - present
+- id: w17
+  kind: text
+  prompt:
+    sk: Charts present information ___. (stručne; c…)
+    uk: Charts present information ___. (стисло; c…)
+  answer:
+  - concisely
+- id: w18
+  kind: text
+  prompt:
+    sk: First, ___ the points on the graph. (vyniesť do grafu; p…)
+    uk: First, ___ the points on the graph. (наносити на графік; p…)
+  answer:
+  - plot
+- id: w19
+  kind: text
+  prompt:
+    sk: The ___ shows time. (vodorovná os; h…)
+    uk: The ___ shows time. (горизонтальна вісь; h…)
+  answer:
+  - horizontal axis
+- id: w20
+  kind: text
+  prompt:
+    sk: The ___ shows the amount of money. (zvislá os; v…)
+    uk: The ___ shows the amount of money. (вертикальна вісь; v…)
+  answer:
+  - vertical axis
+- id: w21
+  kind: text
+  prompt:
+    sk: The ___ is the horizontal one. (os x; x…)
+    uk: The ___ is the horizontal one. (вісь x; x…)
+  answer:
+  - x-axis
+- id: w22
+  kind: text
+  prompt:
+    sk: The ___ is the vertical one. (os y; y…)
+    uk: The ___ is the vertical one. (вісь y; y…)
+  answer:
+  - y-axis
+- id: w23
+  kind: text
+  prompt:
+    sk: Sales reached a ___ in December. (vrchol; p…)
+    uk: Sales reached a ___ in December. (пік; p…)
+  answer:
+  - peak
+- id: w24
+  kind: text
+  prompt:
+    sk: Draw a line to join ___ points. (susedný; a…)
+    uk: Draw a line to join ___ points. (сусідній; a…)
+  answer:
+  - adjacent
+- id: w25
+  kind: text
+  prompt:
+    sk: The two lines ___ in 2015. (pretínať sa; i…)
+    uk: The two lines ___ in 2015. (перетинатися; i…)
+  answer:
+  - intersect
+- id: w26
+  kind: text
+  prompt:
+    sk: Lines that ___ never cross. (bežať rovnobežne; r…)
+    uk: Lines that ___ never cross. (іти паралельно; r…)
+  answer:
+  - run parallel
+- id: w27
+  kind: text
+  prompt:
+    sk: There was a sharp ___ in prices. (nárast; rásť; i…)
+    uk: There was a sharp ___ in prices. (зростання; зростати; i…)
+  answer:
+  - increase
+- id: w28
+  kind: text
+  prompt:
+    sk: The graph shows a ___ in unemployment. (pokles; klesať; d…)
+    uk: The graph shows a ___ in unemployment. (зменшення; зменшуватися; d…)
+  answer:
+  - decrease
+- id: w29
+  kind: text
+  prompt:
+    sk: There was a ___ of 10 % in the number of cars. (nárast; stúpať; r…)
+    uk: There was a ___ of 10 % in the number of cars. (зростання; зростати; r…)
+  answer:
+  - rise
+- id: w30
+  kind: text
+  prompt:
+    sk: Prices may ___ next year. (pokles; klesať; f…)
+    uk: Prices may ___ next year. (падіння; падати; f…)
+  answer:
+  - fall
+- id: w31
+  kind: text
+  prompt:
+    sk: There was a sudden ___ in sales. (pokles; klesnúť; d…)
+    uk: There was a sudden ___ in sales. (спад; знижуватися; d…)
+  answer:
+  - drop
+- id: w32
+  kind: text
+  prompt:
+    sk: The ___ began when teenagers started working. (pokles; klesať; d…)
+    uk: The ___ began when teenagers started working. (спад; знижуватися; d…)
+  answer:
+  - decline
+- id: w33
+  kind: text
+  prompt:
+    sk: The city saw rapid ___ in the 1990s. (rast; g…)
+    uk: The city saw rapid ___ in the 1990s. (зростання; g…)
+  answer:
+  - growth
+- id: w34
+  kind: text
+  prompt:
+    sk: The number of users will ___ next year. (zdvojnásobiť sa; d…)
+    uk: The number of users will ___ next year. (подвоїтися; d…)
+  answer:
+  - double
+- id: w35
+  kind: text
+  prompt:
+    sk: The price of the chips may ___. (klesnúť na polovicu; h…)
+    uk: The price of the chips may ___. (зменшитися вдвічі; h…)
+  answer:
+  - halve
+- id: w36
+  kind: text
+  prompt:
+    sk: House prices ___ last year. (prudko stúpnuť; s…)
+    uk: House prices ___ last year. (різко зрости; s…)
+  answer:
+  - soared
+- id: w37
+  kind: text
+  prompt:
+    sk: Share prices ___ after the scandal. (prudko klesnúť; p…)
+    uk: Share prices ___ after the scandal. (різко впасти; p…)
+  answer:
+  - plummeted
+- id: w38
+  kind: text
+  prompt:
+    sk: The bacteria ___ very quickly. (mnohonásobne narásť; m…)
+    uk: The bacteria ___ very quickly. (збільшитися в багато разів; m…)
+  answer:
+  - multiply
+- id: w39
+  kind: text
+  prompt:
+    sk: Old paintings often ___ in value. (stúpnuť v hodnote; a…)
+    uk: Old paintings often ___ in value. (зрости в ціні; a…)
+  answer:
+  - appreciate
+- id: w40
+  kind: text
+  prompt:
+    sk: New cars ___ quickly. (stratiť hodnotu; d…)
+    uk: New cars ___ quickly. (знецінюватися; d…)
+  answer:
+  - depreciate
+- id: w41
+  kind: text
+  prompt:
+    sk: Costs must not ___ the budget. (prekročiť; e…)
+    uk: Costs must not ___ the budget. (перевищувати; e…)
+  answer:
+  - exceed
+- id: w42
+  kind: text
+  prompt:
+    sk: Temperatures may ___ zero tonight. (klesnúť pod; f…)
+    uk: Temperatures may ___ zero tonight. (опуститися нижче; f…)
+  answer:
+  - fall below
+- id: w43
+  kind: text
+  prompt:
+    sk: The book contains a ___ description of the battle. (naturalistický, veľmi živý; g…)
+    uk: The book contains a ___ description of the battle. (натуралістичний, яскравий; g…)
+  answer:
+  - graphic
+- id: w44
+  kind: text
+  prompt:
+    sk: The ___ in this game are brilliant. (grafika; g…)
+    uk: The ___ in this game are brilliant. (графіка; g…)
+  answer:
+  - graphics
