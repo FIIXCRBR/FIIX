@@ -224,8 +224,8 @@ parts:
 - id: w32
   kind: text
   prompt:
-    sk: The ___ began when teenagers started working. (pokles; klesať; d…)
-    uk: The ___ began when teenagers started working. (спад; знижуватися; d…)
+    sk: The ___ in the birth rate began in the 1970s. (pokles; klesať; d…)
+    uk: The ___ in the birth rate began in the 1970s. (спад; знижуватися; d…)
   answer:
   - decline
 - id: w33

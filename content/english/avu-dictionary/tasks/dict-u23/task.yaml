@@ -56,10 +56,10 @@ parts:
 - id: w08
   kind: text
   prompt:
-    sk: Several recent articles were ___. (nahliadnuť do (zdroja); a…)
-    uk: Several recent articles were ___. (звернутися до (джерела); a…)
+    sk: Several recent articles were ___. (nahliadnuť do (zdroja); c…)
+    uk: Several recent articles were ___. (звернутися до (джерела); c…)
   answer:
-  - answer consulted
+  - consulted
 - id: w09
   kind: text
   prompt:
@@ -162,10 +162,10 @@ parts:
 - id: w23
   kind: text
   prompt:
-    sk: Her ideas are ___ in her second book. (podrobne vyložiť (myšlienky); a…)
-    uk: Her ideas are ___ in her second book. (детально викласти (ідеї); a…)
+    sk: Her ideas are ___ in her second book. (podrobne vyložiť (myšlienky); s…)
+    uk: Her ideas are ___ in her second book. (детально викласти (ідеї); s…)
   answer:
-  - answer set out
+  - set out
 - id: w24
   kind: text
   prompt:

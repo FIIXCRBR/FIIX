@@ -228,6 +228,7 @@ parts:
     uk: About 40 ___ of the students live at home. (відсоток (після числа); p…)
   answer:
   - per cent
+  - percent
 - id: w33
   kind: text
   prompt:
