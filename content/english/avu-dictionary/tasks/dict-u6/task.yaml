@@ -1,0 +1,230 @@
+title:
+  sk: 'Test: Unit 6 Phrasal verbs in academic English'
+  uk: 'Тест: Unit 6 Phrasal verbs in academic English'
+source: Materiál 2, unit 6 (vlastné vety)
+level: B2
+parts:
+- id: w01
+  kind: text
+  prompt:
+    sk: In her new book, the author will ___ a bold theory. (predložiť (myšlienku, teóriu); p…)
+    uk: In her new book, the author will ___ a bold theory. (висунути (ідею, теорію); p…)
+  answer:
+  - put forward
+- id: w02
+  kind: text
+  prompt:
+    sk: In this paper we ___ a new model of learning. (predložiť, prezentovať (formálne k put forward); p…)
+    uk: In this paper we ___ a new model of learning. (представити (формально до put forward); p…)
+  answer:
+  - present
+- id: w03
+  kind: text
+  prompt:
+    sk: We plan to ___ a series of interviews. (uskutočniť (výskum, experiment); c…)
+    uk: We plan to ___ a series of interviews. (провести (дослідження, експеримент); c…)
+  answer:
+  - carry out
+- id: w04
+  kind: text
+  prompt:
+    sk: The team will ___ the experiment in spring. (uskutočniť (formálne k carry out); c…)
+    uk: The team will ___ the experiment in spring. (проводити (формально до carry out); c…)
+  answer:
+  - conduct
+- id: w05
+  kind: text
+  prompt:
+    sk: Women ___ almost half of the students. (tvoriť (časť celku); m…)
+    uk: Women ___ almost half of the students. (становити (частину цілого); m…)
+  answer:
+  - make up
+- id: w06
+  kind: text
+  prompt:
+    sk: Exports ___ a large part of the economy. (tvoriť (formálne k make up); c…)
+    uk: Exports ___ a large part of the economy. (становити (формально до make up); c…)
+  answer:
+  - constitute
+- id: w07
+  kind: text
+  prompt:
+    sk: The jury will ___ five experts. (skladať sa z; b…)
+    uk: The jury will ___ five experts. (складатися з; b…)
+  answer:
+  - be made up of
+- id: w08
+  kind: text
+  prompt:
+    sk: The test will ___ three parts. (skladať sa z (formálne); c…)
+    uk: The test will ___ three parts. (складатися з (формально); c…)
+  answer:
+  - consist of
+- id: w09
+  kind: text
+  prompt:
+    sk: The reviewer was right to ___ that the sample was small. (upozorniť, poznamenať; p…)
+    uk: The reviewer was right to ___ that the sample was small. (вказати, зауважити; p…)
+  answer:
+  - point out
+- id: w10
+  kind: text
+  prompt:
+    sk: As the author goes on to ___, the data are incomplete. (poznamenať (formálne k point out); o…)
+    uk: As the author goes on to ___, the data are incomplete. (зауважити (формально до point out); o…)
+  answer:
+  - observe
+- id: w11
+  kind: text
+  prompt:
+    sk: The case helps to ___ the weaknesses of the system. (zdôrazniť; p…)
+    uk: The case helps to ___ the weaknesses of the system. (підкреслити; p…)
+  answer:
+  - point up
+- id: w12
+  kind: text
+  prompt:
+    sk: This chapter aims to ___ the main risks. (zdôrazniť (formálne k point up); h…)
+    uk: This chapter aims to ___ the main risks. (підкреслити (формально до point up); h…)
+  answer:
+  - highlight
+- id: w13
+  kind: text
+  prompt:
+    sk: The study will ___ compare two teaching methods. (mať za cieľ (urobiť niečo); s…)
+    uk: The study will ___ compare two teaching methods. (мати на меті; s…)
+  answer:
+  - set out to
+- id: w14
+  kind: text
+  prompt:
+    sk: The project will ___ to reduce energy use. (mať za cieľ (formálne k set out to); a…)
+    uk: The project will ___ to reduce energy use. (мати на меті (формально до set out to); a…)
+  answer:
+  - aim
+- id: w15
+  kind: text
+  prompt:
+    sk: The first chapter will ___ the basic rules. (vyložiť, opísať (v dokumente); s…)
+    uk: The first chapter will ___ the basic rules. (викласти, описати; s…)
+  answer:
+  - set out
+- id: w16
+  kind: text
+  prompt:
+    sk: The report will ___ the whole procedure. (opísať (formálne k set out); d…)
+    uk: The report will ___ the whole procedure. (описати (формально до set out); d…)
+  answer:
+  - describe
+- id: w17
+  kind: text
+  prompt:
+    sk: The article doesn't ___ the history of the conflict. (podrobne rozobrať; g…)
+    uk: The article doesn't ___ the history of the conflict. (детально розглянути; g…)
+  answer:
+  - go into
+- id: w18
+  kind: text
+  prompt:
+    sk: The second section will ___ the causes in detail. (rozoberať (formálne k go into); d…)
+    uk: The second section will ___ the causes in detail. (обговорювати (формально до go into); d…)
+  answer:
+  - discuss
+- id: w19
+  kind: text
+  prompt:
+    sk: Before the test, ___ your notes from the semester. (znova prejsť, zopakovať si; g…)
+    uk: Before the test, ___ your notes from the semester. (переглянути ще раз; g…)
+  answer:
+  - go back over
+- id: w20
+  kind: text
+  prompt:
+    sk: It helps to ___ last week's lecture notes. (znova si prezrieť; l…)
+    uk: It helps to ___ last week's lecture notes. (ще раз переглянути; l…)
+  answer:
+  - look back over
+- id: w21
+  kind: text
+  prompt:
+    sk: I need to ___ for tomorrow's exam. (opakovať si učivo (BrE); r…)
+    uk: I need to ___ for tomorrow's exam. (повторювати матеріал (BrE); r…)
+  answer:
+  - revise
+- id: w22
+  kind: text
+  prompt:
+    sk: American students ___ their notes before a test. (opakovať si učivo (AmE); r…)
+    uk: American students ___ their notes before a test. (повторювати матеріал (AmE); r…)
+  answer:
+  - review
+- id: w23
+  kind: text
+  prompt:
+    sk: Please ___ your answers before you hand them in. (skontrolovať, prejsť; g…)
+    uk: Please ___ your answers before you hand them in. (перевірити, переглянути; g…)
+  answer:
+  - go through
+- id: w24
+  kind: text
+  prompt:
+    sk: Always ___ your calculations twice. (skontrolovať (formálne k go through); c…)
+    uk: Always ___ your calculations twice. (перевірити (формально до go through); c…)
+  answer:
+  - check
+- id: w25
+  kind: text
+  prompt:
+    sk: After her degree, she decided to ___ study law. (potom (ďalej) urobiť; g…)
+    uk: After her degree, she decided to ___ study law. (згодом, далі (зробити); g…)
+  answer:
+  - go on to
+- id: w26
+  kind: text
+  prompt:
+    sk: He wants to ___ speech recognition. (pracovať na, skúmať; w…)
+    uk: He wants to ___ speech recognition. (працювати над, досліджувати; w…)
+  answer:
+  - work on
+- id: w27
+  kind: text
+  prompt:
+    sk: We need to ___ an experiment with 40 volunteers. (pripraviť, zorganizovať; s…)
+    uk: We need to ___ an experiment with 40 volunteers. (підготувати, організувати; s…)
+  answer:
+  - set up
+- id: w28
+  kind: text
+  prompt:
+    sk: We still haven't managed to ___ why the error occurs. (prísť na to (neformálne); w…)
+    uk: We still haven't managed to ___ why the error occurs. (з'ясувати (неформально); w…)
+  answer:
+  - work out
+- id: w29
+  kind: text
+  prompt:
+    sk: These results ___ everything we expected. (byť v rozpore s; g…)
+    uk: These results ___ everything we expected. (суперечити; g…)
+  answer:
+  - go against
+- id: w30
+  kind: text
+  prompt:
+    sk: She has to ___ her thesis by June. (spísať do konečnej podoby; w…)
+    uk: She has to ___ her thesis by June. (оформити в остаточному вигляді; w…)
+  answer:
+  - write up
+- id: w31
+  kind: text
+  prompt:
+    sk: '"Carry out" is a ___. (frázové sloveso; p…)'
+    uk: '"Carry out" is a ___. (фразове дієслово; p…)'
+  answer:
+  - phrasal verb
+- id: w32
+  kind: text
+  prompt:
+    sk: In "write up", the word "up" is the ___. (častica (pri frázovom slovese); p…)
+    uk: In "write up", the word "up" is the ___. (частка (фразового дієслова); p…)
+  answer:
+  - particle

@@ -1,0 +1,238 @@
+title:
+  sk: 'Test: Unit 26 Statistics'
+  uk: 'Тест: Unit 26 Statistics'
+source: Materiál 2, unit 26 (vlastné vety)
+level: B2
+parts:
+- id: w01
+  kind: text
+  prompt:
+    sk: The ___ age of the group is 21. (priemer; a…)
+    uk: The ___ age of the group is 21. (середнє значення; a…)
+  answer:
+  - average
+- id: w02
+  kind: text
+  prompt:
+    sk: The ___ of 2, 4 and 6 is 4. (priemer (aritmetický); m…)
+    uk: The ___ of 2, 4 and 6 is 4. (середнє арифметичне; m…)
+  answer:
+  - mean
+- id: w03
+  kind: text
+  prompt:
+    sk: The ___ of 3 and 4 is 7. (súčet; s…)
+    uk: The ___ of 3 and 4 is 7. (сума; s…)
+  answer:
+  - sum
+- id: w04
+  kind: text
+  prompt:
+    sk: In 2, 3, 3, 5 the ___ is 3. (najčastejšia hodnota (modus); m…)
+    uk: In 2, 3, 3, 5 the ___ is 3. (мода (найчастіше значення); m…)
+  answer:
+  - mode
+- id: w05
+  kind: text
+  prompt:
+    sk: In 1, 4, 9 the ___ is 4. (medián, stredná hodnota; m…)
+    uk: In 1, 4, 9 the ___ is 4. (медіана; m…)
+  answer:
+  - median
+- id: w06
+  kind: text
+  prompt:
+    sk: The median is the ___ in a sorted list. (stred, polovica; h…)
+    uk: The median is the ___ in a sorted list. (середина; h…)
+  answer:
+  - halfway point
+- id: w07
+  kind: text
+  prompt:
+    sk: The two ___ of the range were 12 and 98. (krajné hodnoty; e…)
+    uk: The two ___ of the range were 12 and 98. (крайні значення; e…)
+  answer:
+  - extremes
+- id: w08
+  kind: text
+  prompt:
+    sk: The scores had a ___ of 12 to 98. (rozpätie; r…)
+    uk: The scores had a ___ of 12 to 98. (розмах; r…)
+  answer:
+  - range
+- id: w09
+  kind: text
+  prompt:
+    sk: Heights in a population usually show a ___. (normálne rozdelenie; n…)
+    uk: Heights in a population usually show a ___. (нормальний розподіл; n…)
+  answer:
+  - normal distribution
+- id: w10
+  kind: text
+  prompt:
+    sk: We analysed a large ___ from 2020. (súbor údajov; s…)
+    uk: We analysed a large ___ from 2020. (набір даних; s…)
+  answer:
+  - set of data
+- id: w11
+  kind: text
+  prompt:
+    sk: Normally distributed data form a ___. (zvonová krivka; b…)
+    uk: Normally distributed data form a ___. (дзвоноподібна крива; b…)
+  answer:
+  - bell curve
+- id: w12
+  kind: text
+  prompt:
+    sk: Some results ___ strongly from the average. (odchyľovať sa; d…)
+    uk: Some results ___ strongly from the average. (відхилятися; d…)
+  answer:
+  - deviate
+- id: w13
+  kind: text
+  prompt:
+    sk: Her score was far above the ___. (norma, priemer; n…)
+    uk: Her score was far above the ___. (норма; n…)
+  answer:
+  - norm
+- id: w14
+  kind: text
+  prompt:
+    sk: A small ___ means the values are close to the mean. (smerodajná odchýlka; s…)
+    uk: A small ___ means the values are close to the mean. (стандартне відхилення; s…)
+  answer:
+  - standard deviation
+- id: w15
+  kind: text
+  prompt:
+    sk: There is a strong ___ between sleep and grades. (korelácia, súvislosť; c…)
+    uk: There is a strong ___ between sleep and grades. (кореляція, зв'язок; c…)
+  answer:
+  - correlation
+- id: w16
+  kind: text
+  prompt:
+    sk: Income tends to ___ with education. (súvisieť, korelovať; c…)
+    uk: Income tends to ___ with education. (корелювати; c…)
+  answer:
+  - correlate
+- id: w17
+  kind: text
+  prompt:
+    sk: A ___ test measures what it claims to measure. (platný, validný; v…)
+    uk: A ___ test measures what it claims to measure. (валідний; v…)
+  answer:
+  - valid
+- id: w18
+  kind: text
+  prompt:
+    sk: The ___ consisted of 300 students. (vzorka; s…)
+    uk: The ___ consisted of 300 students. (вибірка; s…)
+  answer:
+  - sample
+- id: w19
+  kind: text
+  prompt:
+    sk: A ___ test gives the same result when repeated. (spoľahlivý; r…)
+    uk: A ___ test gives the same result when repeated. (надійний; r…)
+  answer:
+  - reliable
+- id: w20
+  kind: text
+  prompt:
+    sk: The results were ___ across all three tests. (zhodný, konzistentný; c…)
+    uk: The results were ___ across all three tests. (сталий, узгоджений; c…)
+  answer:
+  - consistent
+- id: w21
+  kind: text
+  prompt:
+    sk: The figures show a ___ towards smaller families. (tendencia; t…)
+    uk: The figures show a ___ towards smaller families. (тенденція; t…)
+  answer:
+  - tendency
+- id: w22
+  kind: text
+  prompt:
+    sk: Group A performed ___ better than group B. (výrazne, štatisticky významne; s…)
+    uk: Group A performed ___ better than group B. (суттєво, статистично значуще; s…)
+  answer:
+  - significantly
+- id: w23
+  kind: text
+  prompt:
+    sk: The ___ of rain tomorrow is 30 %. (pravdepodobnosť; p…)
+    uk: The ___ of rain tomorrow is 30 %. (імовірність; p…)
+  answer:
+  - probability
+- id: w24
+  kind: text
+  prompt:
+    sk: Ten students were chosen ___. (náhodne; a…)
+    uk: Ten students were chosen ___. (навмання; a…)
+  answer:
+  - at random
+- id: w25
+  kind: text
+  prompt:
+    sk: There are six possible ___ when you throw a dice. (výsledok; o…)
+    uk: There are six possible ___ when you throw a dice. (результат; o…)
+  answer:
+  - outcomes
+- id: w26
+  kind: text
+  prompt:
+    sk: Draw a diagram of the ___ of X. (rozdelenie pravdepodobnosti; p…)
+    uk: Draw a diagram of the ___ of X. (розподіл імовірностей; p…)
+  answer:
+  - probability distribution
+- id: w27
+  kind: text
+  prompt:
+    sk: Draw a ___ to show the possible results. (diagram, nákres; d…)
+    uk: Draw a ___ to show the possible results. (діаграма, схема; d…)
+  answer:
+  - diagram
+- id: w28
+  kind: text
+  prompt:
+    sk: What ___ of the class are women? (podiel; p…)
+    uk: What ___ of the class are women? (частка; p…)
+  answer:
+  - proportion
+- id: w29
+  kind: text
+  prompt:
+    sk: The ___ of students to teachers is 15:1. (pomer; r…)
+    uk: The ___ of students to teachers is 15:1. (співвідношення; r…)
+  answer:
+  - ratio
+- id: w30
+  kind: text
+  prompt:
+    sk: There is a clear ___ towards online shopping. (trend, smer vývoja; t…)
+    uk: There is a clear ___ towards online shopping. (тенденція; t…)
+  answer:
+  - trend
+- id: w31
+  kind: text
+  prompt:
+    sk: The ___ of traffic doubled in ten years. (objem, množstvo; v…)
+    uk: The ___ of traffic doubled in ten years. (обсяг; v…)
+  answer:
+  - volume
+- id: w32
+  kind: text
+  prompt:
+    sk: About 40 ___ of the students live at home. (percento (po čísle); p…)
+    uk: About 40 ___ of the students live at home. (відсоток (після числа); p…)
+  answer:
+  - per cent
+  - percent
+- id: w33
+  kind: text
+  prompt:
+    sk: The ___ of students who passed has increased. (percento, podiel (bez čísla); p…)
+    uk: The ___ of students who passed has increased. (відсоток, частка (без числа); p…)
+  answer:
+  - percentage

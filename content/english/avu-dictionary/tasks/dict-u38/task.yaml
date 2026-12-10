@@ -1,0 +1,260 @@
+title:
+  sk: 'Test: Unit 38 Presenting an argument'
+  uk: 'Тест: Unit 38 Presenting an argument'
+source: Materiál 2, unit 38 (vlastné vety)
+level: B2
+parts:
+- id: w01
+  kind: text
+  prompt:
+    sk: This essay will ___ findings from recent research. (zakladať sa na; b…)
+    uk: This essay will ___ findings from recent research. (ґрунтуватися на; b…)
+  answer:
+  - be based on
+- id: w02
+  kind: text
+  prompt:
+    sk: The ___ of the study were published last month. (zistenia; f…)
+    uk: The ___ of the study were published last month. (результати, висновки; f…)
+  answer:
+  - findings
+- id: w03
+  kind: text
+  prompt:
+    sk: There has been a lot of ___ sleep disorders. (výskum (čoho); r…)
+    uk: There has been a lot of ___ sleep disorders. (дослідження (чогось); r…)
+  answer:
+  - research into
+- id: w04
+  kind: text
+  prompt:
+    sk: ___ this essay, "young people" means people aged 15–24. (pre účely; f…)
+    uk: ___ this essay, "young people" means people aged 15–24. (для цілей; f…)
+  answer:
+  - for the purposes of
+- id: w05
+  kind: text
+  prompt:
+    sk: Two opposing theories will be ___. (dôkladne preskúmať; s…)
+    uk: Two opposing theories will be ___. (ретельно розглянути; s…)
+  answer:
+  - scrutinised
+  - scrutinized
+- id: w06
+  kind: text
+  prompt:
+    sk: The essay compares two ___ views. (protichodný, opačný; o…)
+    uk: The essay compares two ___ views. (протилежний; o…)
+  answer:
+  - opposing
+- id: w07
+  kind: text
+  prompt:
+    sk: Anna and Tom scored 80 and 65 points ___. (v uvedenom poradí; r…)
+    uk: Anna and Tom scored 80 and 65 points ___. (відповідно; r…)
+  answer:
+  - respectively
+- id: w08
+  kind: text
+  prompt:
+    sk: Many articles have been published ___ online privacy. (na tému; o…)
+    uk: Many articles have been published ___ online privacy. (на тему; o…)
+  answer:
+  - on the subject of
+- id: w09
+  kind: text
+  prompt:
+    sk: Economic questions are ___ this essay. (mimo rámca; b…)
+    uk: Economic questions are ___ this essay. (поза межами; b…)
+  answer:
+  - beyond the scope of
+- id: w10
+  kind: text
+  prompt:
+    sk: The first section reviews recent work, ___ the arguments about taxes. (s ohľadom na, s odkazom na; w…)
+    uk: The first section reviews recent work, ___ the arguments about taxes. (з огляду на, з посиланням на; w…)
+  answer:
+  - with reference to
+- id: w11
+  kind: text
+  prompt:
+    sk: Poor sleep, ___ stress, can cause headaches. (ako aj, okrem; a…)
+    uk: Poor sleep, ___ stress, can cause headaches. (а також; a…)
+  answer:
+  - as well as
+- id: w12
+  kind: text
+  prompt:
+    sk: ___ the cost, there is the problem of time. (navyše k; o…)
+    uk: ___ the cost, there is the problem of time. (на додачу до; o…)
+  answer:
+  - on top of
+- id: w13
+  kind: text
+  prompt:
+    sk: ___ the survey, we also held interviews. (okrem, popri; i…)
+    uk: ___ the survey, we also held interviews. (окрім; i…)
+  answer:
+  - in addition to
+- id: w14
+  kind: text
+  prompt:
+    sk: ___ in support of the plan is its low cost. (ďalší argument; a…)
+    uk: ___ in support of the plan is its low cost. (ще один аргумент; a…)
+  answer:
+  - a further argument
+- id: w15
+  kind: text
+  prompt:
+    sk: There are good arguments ___ the new law. (v prospech; i…)
+    uk: There are good arguments ___ the new law. (на користь; i…)
+  answer:
+  - in support of
+- id: w16
+  kind: text
+  prompt:
+    sk: The method is fast. ___, it is cheap. (navyše (častejšie v akad. štýle); m…)
+    uk: The method is fast. ___, it is cheap. (крім того (частіше в акад. стилі); m…)
+  answer:
+  - moreover
+- id: w17
+  kind: text
+  prompt:
+    sk: The app is popular. ___, it is growing quickly. (okrem toho; f…)
+    uk: The app is popular. ___, it is growing quickly. (до того ж; f…)
+  answer:
+  - furthermore
+- id: w18
+  kind: text
+  prompt:
+    sk: Some languages, ___ Finnish, have many cases. (napríklad (častejšie); f…)
+    uk: Some languages, ___ Finnish, have many cases. (наприклад (частіше); f…)
+  answer:
+  - for example
+- id: w19
+  kind: text
+  prompt:
+    sk: Many fruits, ___ apples, are rich in fibre. (napríklad; f…)
+    uk: Many fruits, ___ apples, are rich in fibre. (наприклад; f…)
+  answer:
+  - for instance
+- id: w20
+  kind: text
+  prompt:
+    sk: ___ is the government responsible for this? (do akej miery; t…)
+    uk: ___ is the government responsible for this? (якою мірою; t…)
+  answer:
+  - to what extent
+- id: w21
+  kind: text
+  prompt:
+    sk: Let's look at the ___ of online exams. (výhody a nevýhody; p…)
+    uk: Let's look at the ___ of online exams. (переваги й недоліки; p…)
+  answer:
+  - pros and cons
+- id: w22
+  kind: text
+  prompt:
+    sk: The idea is too simple, ___ it ignores costs. (v tom zmysle, že; i…)
+    uk: The idea is too simple, ___ it ignores costs. (у тому сенсі, що; i…)
+  answer:
+  - in the sense that
+- id: w23
+  kind: text
+  prompt:
+    sk: We can start on Monday, ___ everyone agrees. (za predpokladu, že; p…)
+    uk: We can start on Monday, ___ everyone agrees. (за умови, що; p…)
+  answer:
+  - provided that
+- id: w24
+  kind: text
+  prompt:
+    sk: The plan worked, ___ more slowly than expected. (hoci, aj keď (formálne); a…)
+    uk: The plan worked, ___ more slowly than expected. (хоча (формально); a…)
+  answer:
+  - albeit
+- id: w25
+  kind: text
+  prompt:
+    sk: '"___ who will pay for it?" (to je síce pekné, ale; t…)'
+    uk: '"___ who will pay for it?" (це все добре, але; t…)'
+  answer:
+  - that's all very well, but
+  - that's all very well but
+- id: w26
+  kind: text
+  prompt:
+    sk: The test was hard. ___, most students passed. (napriek tomu, na druhej strane; h…)
+    uk: The test was hard. ___, most students passed. (утім, проте; h…)
+  answer:
+  - having said that
+- id: w27
+  kind: text
+  prompt:
+    sk: The risk is small. ___, we must be careful. (aj tak; e…)
+    uk: The risk is small. ___, we must be careful. (все одно, однак; e…)
+  answer:
+  - even so
+- id: w28
+  kind: text
+  prompt:
+    sk: We discussed prices, salaries, taxes ___. (a tak ďalej; a…)
+    uk: We discussed prices, salaries, taxes ___. (і так далі; a…)
+  answer:
+  - and so on
+- id: w29
+  kind: text
+  prompt:
+    sk: The kit includes cables, adapters ___. (a tak ďalej (formálnejšie); a…)
+    uk: The kit includes cables, adapters ___. (і таке інше; a…)
+  answer:
+  - and so forth
+- id: w30
+  kind: text
+  prompt:
+    sk: The abbreviation "etc." stands for ___. (a tak ďalej (etc.); e…)
+    uk: The abbreviation "etc." stands for ___. (і так далі (etc.); e…)
+  answer:
+  - et cetera
+- id: w31
+  kind: text
+  prompt:
+    sk: We examined ___ students use online tools. (miera, do akej; t…)
+    uk: We examined ___ students use online tools. (міра, якою; t…)
+  answer:
+  - the degree to which
+- id: w32
+  kind: text
+  prompt:
+    sk: Everyone has the right to privacy, but ___ we need security. (zároveň; a…)
+    uk: Everyone has the right to privacy, but ___ we need security. (водночас; a…)
+  answer:
+  - at the same time
+- id: w33
+  kind: text
+  prompt:
+    sk: They continued ___ the funding was cut. (napriek tomu, že; d…)
+    uk: They continued ___ the funding was cut. (попри те, що; d…)
+  answer:
+  - despite the fact that
+- id: w34
+  kind: text
+  prompt:
+    sk: The data are limited. ___, they are useful. (napriek tomu (častejšie); n…)
+    uk: The data are limited. ___, they are useful. (проте (частіше); n…)
+  answer:
+  - nevertheless
+- id: w35
+  kind: text
+  prompt:
+    sk: The results were surprising; ___, they were confirmed. (napriek tomu; n…)
+    uk: The results were surprising; ___, they were confirmed. (тим не менш; n…)
+  answer:
+  - nonetheless
+- id: w36
+  kind: text
+  prompt:
+    sk: Diet is a ___ in heart disease. (kľúčový faktor; k…)
+    uk: Diet is a ___ in heart disease. (ключовий чинник; k…)
+  answer:
+  - key factor
