@@ -1,5 +1,5 @@
 ---
-translated_from: 68a6b150b581
+translated_from: 9d925c33f98c
 ---
 На контрольній: **так** (Conditionals). Тема: *if I do / if I did / if I had done* і дієслово *wish*.
 
@@ -10,8 +10,8 @@ translated_from: 68a6b150b581
 | **реальна** умова | це справді може статися | **if + present** | **will** + інфінітив |
 | **нереальна** теперішня / майбутня | не очікуємо цього, уявляємо | **if + past** | **would** + інфінітив |
 
-- *If it **rains** tomorrow, we**'ll stay** at home.* (це можливо)
-- *If I **won** a million, I**'d travel** around the world.* (не очікую, що виграю)
+- *If it **rains** tomorrow, **we'll stay** at home.* (це можливо)
+- *If I **won** a million, **I'd travel** around the world.* (не очікую, що виграю)
 
 Форма минула, але **значення не минуле**: говоримо про теперішнє або майбутнє.
 
@@ -36,7 +36,7 @@ I don't have a car. If I ___ one, I would drive to university.
 
 Нереальне теперішнє виражаємо через **if + past**:
 
-- *If I **knew** her address, I**'d send** her an invitation.* (адреси я не знаю)
+- *If I **knew** her address, **I'd send** her an invitation.* (адреси я не знаю)
 - *If you **were** in my position, what **would** you do?*
 
 **If I were / if I was:** після *if* і *wish* можна вживати **were** для всіх осіб (формальніше) і *was*:

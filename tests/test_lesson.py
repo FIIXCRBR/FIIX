@@ -58,3 +58,11 @@ def test_cards_errors():
         render_markdown("::: cards\nno separator\n:::\n", t)
     with pytest.raises(LessonError):
         render_markdown("::: cards\n:::\n", t)
+
+
+def test_stray_asterisks():
+    from fiix.lesson import stray_asterisks
+    bad = render_markdown("*You**'re always** late!*\n", t)
+    good = render_markdown("***You're always** late!* `a * b`\n", t)
+    assert stray_asterisks(bad)
+    assert stray_asterisks(good) == []

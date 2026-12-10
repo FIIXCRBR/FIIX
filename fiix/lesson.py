@@ -46,6 +46,17 @@ def _audio_name(arg):
     return arg[len("media/"):] if arg.startswith("media/") else arg
 
 
+CODE_HTML = re.compile(r"<(code|pre)\b.*?</\1>", re.S)
+TAG = re.compile(r"<[^>]+>")
+
+
+def stray_asterisks(html_text):
+    """Строки готового текста (вне кода), где остались `*`: значит, Markdown-выделение не сработало,
+    например `*You**'re ...**` (жирный внутри курсива вплотную к апострофу)."""
+    text = TAG.sub("", CODE_HTML.sub("", html_text))
+    return [line.strip() for line in text.splitlines() if "*" in line]
+
+
 class LessonError(ValueError):
     pass
 

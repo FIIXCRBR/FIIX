@@ -17,7 +17,7 @@ import yaml
 
 from . import answers
 from .i18n import DEFAULT_LANG, LANGS
-from .lesson import MEDIA_EXT, LessonError, Renderer, media_refs
+from .lesson import MEDIA_EXT, LessonError, Renderer, media_refs, stray_asterisks
 
 TASK_REF = re.compile(r"^:::\s*task\s+(\S+)\s*$", re.M)
 FRONT_MATTER = re.compile(r"\A---\r?\n(.*?)\r?\n---\r?\n?", re.S)
@@ -192,9 +192,12 @@ class _Loader:
                 body = split_front_matter(f.read_text(encoding="utf-8"))[1]
                 self.todo(f, body)
                 try:
-                    Renderer(lambda key: key).render(body)
+                    rendered = Renderer(lambda key: key).render(body)
                 except LessonError as exc:
                     self.issue("error", f, str(exc))
+                else:
+                    for line in stray_asterisks(rendered)[:3]:
+                        self.issue("warning", f, f"v texte zostali hviezdičky, zvýraznenie sa nepodarilo: {line[:80]}")
                 for name in sorted(media_refs(body)):
                     target = folder / "media" / name
                     if Path(name).suffix.lower() not in MEDIA_EXT:
