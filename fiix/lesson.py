@@ -181,7 +181,7 @@ class Renderer:
         hint = self.t("quiz.pick_many") if kind == "checkbox" else ""
         explanation = (f'<div class="quiz-explain" hidden>{self.render_inner(chr(10).join(explain))}</div>'
                        if explain else "")
-        return self._media(f'<section class="quiz" data-quiz>'
+        return self._media(f'<section class="quiz" data-quiz data-quiz-no="{self.quiz_no}">'
                 f'<div class="quiz-label">{self.t("quiz.label")}</div>'
                 f'<div class="quiz-question">{self.render_inner(chr(10).join(question))}</div>'
                 f'{f"<p class=quiz-hint>{hint}</p>" if hint else ""}'
@@ -221,6 +221,42 @@ class Renderer:
                            f' data-back-label="{html.escape(self.t("cards.back"))}">'
                            f'<div class="quiz-label">{label}</div>'
                            f'<ol class="cards-list">{items}</ol>{stage}</section>')
+
+class _QuizCollector(Renderer):
+    """Проходит урок тем же разбором, что и render, и запоминает тела квизов по порядку (номер = data-quiz-no)."""
+
+    def __init__(self):
+        super().__init__(lambda key, **kw: key)
+        self.quizzes = []
+
+    def _quiz(self, body):
+        self.quizzes.append(body)
+        return ""
+
+
+def quiz_bodies(text):
+    """Тексты блоков ::: quiz урока в порядке номеров data-quiz-no (с 1)."""
+    collector = _QuizCollector()
+    try:
+        collector.render(text or "")
+    except LessonError:
+        return []
+    return collector.quizzes
+
+
+def parse_quiz(body):
+    """(вопрос, [(верно?, текст варианта)], объяснение) из тела ::: quiz."""
+    question, options, explain = [], [], []
+    for line in body.split("\n"):
+        om = OPTION.match(line)
+        if om:
+            options.append((om.group(1).lower() == "x", om.group(2).strip()))
+        elif line.lstrip().startswith(">"):
+            explain.append(line.lstrip()[1:].lstrip())
+        elif not options:
+            question.append(line)
+    return "\n".join(question).strip(), options, "\n".join(explain).strip()
+
 
 def render_markdown(text, t, embed_task=None, base=None):
     return Renderer(t, embed_task, base).render(text)

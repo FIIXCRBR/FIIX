@@ -10,13 +10,18 @@
     <span class="ai-fab-icon" data-ai-icon aria-hidden="true"></span>
   </button>
   <section class="ai-panel" id="ai-panel" data-ai-panel role="dialog" aria-label="{{ t('ai.title') }}" hidden>
-    <header class="ai-head">
+    <header class="ai-head" data-ai-head title="{{ t('ai.drag') }}">
       <span class="ai-title">{{ t("ai.title") }}</span>
       <span class="ai-about">{{ loc(task.title) if task else loc(unit.title) }}</span>
       <button class="ai-close linklike" type="button" data-ai-close aria-label="{{ t('ai.close') }}">×</button>
     </header>
+    <div class="ai-focus" data-ai-focus hidden>
+      <span class="ai-focus-kicker">{{ t("ai.about") }}</span>
+      <span class="ai-focus-label" data-ai-focus-label></span>
+      <button class="ai-focus-clear linklike" type="button" data-ai-focus-clear aria-label="{{ t('ai.focus_clear') }}" title="{{ t('ai.focus_clear') }}">×</button>
+    </div>
     <div class="ai-log" data-ai-log aria-live="polite">
-      <p class="ai-msg ai-msg-assistant">{{ t("ai.hello_task" if task else "ai.hello_lesson") }}</p>
+      <div class="ai-msg ai-msg-assistant">{{ t("ai.hello_task" if task else "ai.hello_lesson") }}</div>
     </div>
     {% if user or not config.AI_LOGIN_REQUIRED %}
     <form class="ai-form" data-ai-form autocomplete="off">

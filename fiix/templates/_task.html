@@ -1,7 +1,8 @@
 {# Форма задачи с ответами. view = views.task_view(task). Используется на странице задачи и внутри урока. #}
 {% macro task_form(view, embedded=False) -%}
 {%- set task = view.task -%}
-<section class="task{{ ' task-embedded' if embedded }}" data-task
+<section class="task{{ ' task-embedded' if embedded }}" data-task data-task-id="{{ task.id }}"
+         data-task-title="{{ loc(task.title) }}"
          data-check-url="{{ url_for('main.api_check', subj_id=task.subject, task_id=task.id) }}"
          data-answers-url="{{ url_for('main.api_answers', subj_id=task.subject, task_id=task.id) }}">
   <header class="task-head">

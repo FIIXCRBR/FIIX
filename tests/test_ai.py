@@ -58,7 +58,7 @@ def test_task_hint_context(ai_app, calls):
     assert client.post(URL, json={}).status_code == 400  # без CSRF
     resp = ask(client, token, task="t-text", answers={"a": "dont"})
     assert resp.status_code == 200
-    assert resp.get_json() == {"reply": "Skús si pozrieť zápor."}  # без рассуждений
+    assert resp.get_json() == {"reply": "Skús si pozrieť zápor.", "html": "<p>Skús si pozrieť zápor.</p>\n"}
     payload = calls[0]["payload"]
     assert calls[0]["url"] == "https://integrate.api.nvidia.com/v1/chat/completions"
     assert calls[0]["key"] == "test-key"
@@ -128,3 +128,42 @@ def test_reasoning_hidden(monkeypatch):
         "content": None, "reasoning_content": "nedokončené úvahy"}}]})
     with pytest.raises(ai.AIError):
         ai.ask(cfg, "sys", [{"role": "user", "content": "q"}])
+
+
+def test_focus_part_and_embedded_task(ai_app, calls):
+    client = ai_app.test_client()
+    register(client)
+    token = csrf(client)
+    # задача на своей странице, вопрос про часть b
+    focus = {"type": "task", "id": "t-text", "part": "b", "answers": {"b": "are"}, "page": "task"}
+    assert ask(client, token, focus=focus).status_code == 200
+    system = calls[-1]["payload"]["messages"][0]["content"]
+    assert "part b (choice): She ___ here.  <-- the student is asking about this part" in system
+    assert "student's current answer: are" in system and "Lesson text" not in system
+    # встроенная задача на странице урока: сначала задача, потом урок
+    focus = {"type": "task", "id": "t-embed", "page": "unit"}
+    assert ask(client, token, focus=focus).status_code == 200
+    system = calls[-1]["payload"]["messages"][0]["content"]
+    assert system.index("Task: ") < system.index("Lesson text")
+    assert ask(client, token, focus={"type": "task", "id": "nope"}).status_code == 404
+
+
+def test_focus_quiz(ai_app, calls):
+    client = ai_app.test_client()
+    register(client)
+    token = csrf(client)
+    page = client.get("/demo/u1/").data.decode()
+    assert 'data-quiz-no="1"' in page and 'data-task-id="t-embed"' in page
+    assert ask(client, token, focus={"type": "quiz", "no": 1, "picked": [0]}).status_code == 200
+    system = calls[-1]["payload"]["messages"][0]["content"]
+    assert "Quiz question 1 from the lesson:\nOtázka?" in system
+    assert "1. zle  <-- the student picked this" in system and "2. dobre" in system
+    assert "Vysvetlenie" not in system.split("---")[0]  # объяснение (с ответом) в фокус не попадает
+    assert ask(client, token, focus={"type": "quiz", "no": 7}).status_code == 404
+    assert ask(client, token, focus={"type": "quiz", "no": "1"}).status_code == 404
+
+
+def test_reply_html_is_safe():
+    html = ai.reply_html("**tučne**\n\n- a\n- b\n\n<script>alert(1)</script> [x](javascript:alert(1))")
+    assert "<strong>tučne</strong>" in html and "<li>a</li>" in html
+    assert "<script>" not in html and "href" not in html

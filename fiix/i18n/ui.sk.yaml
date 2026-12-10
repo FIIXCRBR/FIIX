@@ -114,7 +114,11 @@ ai.open: Opýtať sa AI na radu
 ai.close: Zavrieť
 ai.title: AI pomocník
 ai.hello_task: "Zaseknete sa pri úlohe? Napíšte, čo vám nie je jasné, alebo pošlite svoju odpoveď: dostanete radu, nie hotové riešenie."
-ai.hello_lesson: Opýtajte sa na čokoľvek z tejto lekcie. Pomôžem vysvetlením a radou.
+ai.hello_lesson: "Opýtajte sa na čokoľvek z tejto lekcie. Ak ide o konkrétne cvičenie, stlačte pri ňom „Opýtať sa AI“ alebo začnite v ňom odpovedať: budem vedieť, o ktoré ide."
+ai.ask: Opýtať sa AI
+ai.about: "Otázka k:"
+ai.focus_clear: Pýtať sa na celú lekciu
+ai.drag: Okno môžete posúvať za hlavičku, dvojklik ho vráti na miesto.
 ai.placeholder: Vaša otázka…
 ai.send: Poslať
 ai.clear: Vymazať

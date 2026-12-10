@@ -9,7 +9,10 @@ import re
 import urllib.error
 import urllib.request
 
+from markdown_it import MarkdownIt
+
 from .i18n import LANG_NAMES, loc
+from .lesson import parse_quiz, quiz_bodies
 
 MAX_MESSAGES = 12          # сколько последних реплик диалога уходит модели
 MAX_MESSAGE_CHARS = 1500   # длина одной реплики ученика
@@ -32,13 +35,14 @@ def _cut(text, limit):
     return text if len(text) <= limit else text[:limit] + "\n[…]"
 
 
-def _task_text(task, lang, answers=None):
+def _task_text(task, lang, answers=None, part_id=None):
     lines = [f"Task: {loc(task.title, lang)}"]
     statement = task.statement(lang)
     if statement:
         lines.append(statement.body.strip())
     for part in task.parts:
-        line = f"- part {part['id']} ({part['kind']}): {loc(part.get('prompt', ''), lang)}"
+        mark = "  <-- the student is asking about this part" if part["id"] == part_id else ""
+        line = f"- part {part['id']} ({part['kind']}): {loc(part.get('prompt', ''), lang)}{mark}"
         if part.get("options"):
             line += " | options: " + ", ".join(map(str, part["options"]))
         given = (answers or {}).get(part["id"])
@@ -65,9 +69,30 @@ def lesson_context(catalog, subject, unit, lang):
             f"(subject: {loc(subject.title, lang)}).\n\nLesson text:\n{body}")
 
 
-def task_context(subject, unit, task, lang, answers=None):
+def task_context(subject, unit, task, lang, answers=None, part_id=None):
     return (f"The student is working on a task from the unit \"{loc(unit.title, lang)}\" "
-            f"(subject: {loc(subject.title, lang)}).\n\n{_task_text(task, lang, answers)}")
+            f"(subject: {loc(subject.title, lang)}).\n\n{_task_text(task, lang, answers, part_id)}")
+
+
+def quiz_text(unit, number, lang, picked=None):
+    """Вопрос ::: quiz номер number (как data-quiz-no) без пометок правильных вариантов и без объяснения."""
+    lesson = unit.lesson(lang)
+    bodies = quiz_bodies(lesson.body if lesson else "")
+    if not 1 <= number <= len(bodies):
+        return None
+    question, options, _explain = parse_quiz(bodies[number - 1])
+    picked = {int(i) for i in (picked or []) if isinstance(i, int) or str(i).isdigit()}
+    lines = [f"Quiz question {number} from the lesson:", question,
+             "Options" + (" (more than one may be correct)" if sum(ok for ok, _ in options) > 1 else "") + ":"]
+    for i, (_ok, text) in enumerate(options):
+        lines.append(f"{i + 1}. {text}" + ("  <-- the student picked this" if i in picked else ""))
+    return "\n".join(lines)
+
+
+def focused_context(lesson_ctx, exercise):
+    """Контекст урока с выбранным упражнением: упражнение первым, чтобы не обрезалось."""
+    return ("The student's question is about this exercise (focus on it):\n" + exercise +
+            "\n\n---\nFor reference, the whole page:\n" + lesson_ctx)
 
 
 def system_prompt(context, lang):
@@ -80,7 +105,8 @@ def system_prompt(context, lang):
         "- If the student shows their answer, say whether the reasoning is on the right track and why.\n"
         "- Stay on the topic of this material; politely decline unrelated requests.\n"
         "- Do not invent facts that are not supported by the material; say so if you are unsure.\n"
-        f"- Answer in {LANG_NAMES.get(lang, lang)}, briefly (a few sentences), in plain text.\n\n"
+        f"- Answer in {LANG_NAMES.get(lang, lang)}, briefly (a few sentences). You may use simple Markdown: "
+        "**bold**, *italics*, short lists, `code`.\n\n"
         "Material:\n" + _cut(context, MAX_CONTEXT_CHARS)
     )
 
@@ -112,6 +138,14 @@ def _post(url, payload, api_key, timeout):
     # urllib берёт прокси из окружения (https_proxy): так работает и на бесплатном PythonAnywhere
     with urllib.request.urlopen(req, timeout=timeout) as resp:
         return json.loads(resp.read().decode("utf-8"))
+
+
+_md = MarkdownIt("commonmark", {"html": False, "typographer": False}).enable(["table", "strikethrough"])
+
+
+def reply_html(text):
+    """Ответ модели (Markdown) -> HTML; сырой HTML модели экранируется, опасные ссылки markdown-it отбрасывает."""
+    return _md.render(text)
 
 
 def ask(config, system, history):

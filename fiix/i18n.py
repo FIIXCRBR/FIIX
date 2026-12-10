@@ -42,7 +42,7 @@ def loc(value, lang=None):
 
 
 JS_KEYS = ("quiz.correct", "quiz.wrong", "task.correct", "task.wrong", "task.empty", "task.all_done",
-           "task.saved", "task.network_error", "ai.thinking", "ai.error")
+           "task.saved", "task.network_error", "ai.thinking", "ai.error", "ai.ask", "quiz.label", "task.kicker")
 
 
 def js_strings():
