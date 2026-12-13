@@ -24,7 +24,7 @@ mode_easy_d: "menšie matice a grafy, na rozcvičku"
 mode_real: Ako na skúške
 mode_real_d: "Gauss 4 × 4, nerovnaký počet pri párovaní, grafy s 10 vrcholmi"
 mode_hard: Ťažšia
-mode_hard_d: "najťažšie varianty: možné singulárne matice, neakceptovateľní partneri, 12 vrcholov"
+mode_hard_d: "najťažšie varianty: čísla od −20 do 30, Gauss 4 × 4 aj bez riešenia, 5 × 5 determinant, väčšia sieť tokov, 6 + 6 pri párovaní, 12 vrcholov"
 s_time: 3. Čas
 min: "{n} min"
 no_limit: bez limitu

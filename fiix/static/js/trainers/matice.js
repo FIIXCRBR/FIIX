@@ -2,26 +2,34 @@
    nie je definovaný), potom vyplní prvky cᵢⱼ = i-ty riadok A · j-ty stĺpec B. */
 (function () {
   "use strict";
-  const { T, h, rng, newSeed, shell, select, feedback, matrixView, matrixInput, numHTML, la, sub } = window.FT;
+  const { T, h, rng, newSeed, shell, select, NUMS, numsOf, numsSelect, feedback, matrixView, matrixInput, numHTML, la, sub } = window.FT;
   const tipsOf = (g) => { const t = []; for (let i = 1; T(`${g}.tip${i}`) !== `${g}.tip${i}`; i++) t.push(T(`${g}.tip${i}`)); return t; };
 
-  function generate(level, R) {
+  function generate(level, R, nums = "s") {
+    const [lo, hi] = nums === "s" ? [-4, 5] : NUMS[nums];
+    if (level === "3") {
+      // väčšie matice: A je m × n, B je n × p, m, p od 2 do 4, n od 3 do 5
+      const m = R.int(2, 4), n = R.int(3, 5), p = R.int(2, 4);
+      const M = (r, c) => la.fromInt(Array.from({ length: r }, () => Array.from({ length: c }, () => R.int(lo, hi))));
+      return { A: M(m, n), B: M(n, p) };
+    }
     const dims = () => [R.int(1, 3), R.int(2, 4)];
     const [m, n] = dims();
     let n2 = n;
     if (level === "2" && R.next() < 0.3) n2 = R.pick([1, 2, 3, 4].filter((k) => k !== n));
     const p = R.int(1, 3) + (m === 1 ? 1 : 0);
-    const M = (r, c) => la.fromInt(Array.from({ length: r }, () => Array.from({ length: c }, () => R.int(-4, 5))));
+    const M = (r, c) => la.fromInt(Array.from({ length: r }, () => Array.from({ length: c }, () => R.int(lo, hi))));
     return { A: M(m, n), B: M(n2, p) };
   }
 
   FT.register("nasobenie", (el, opts) => {
     const ui = shell(el, { title: T("nas.title"), hint: T("nas.hint"), tips: tipsOf("nas") });
-    let level = opts.level === "2" ? "2" : "1", task, mIn, pIn, undef, grid, gridBox;
-    ui.settings.append(select(T("common.level"), [["1", T("nas.level1")], ["2", T("nas.level2")]], level, (v) => { level = v; fresh(); }));
+    let level = ["2", "3"].includes(opts.level) ? opts.level : "1", nums = numsOf(opts), task, mIn, pIn, undef, grid, gridBox;
+    ui.settings.append(select(T("common.level"), ["1", "2", "3"].map((v) => [v, T("nas.level" + v)]), level, (v) => { level = v; fresh(); }),
+      numsSelect(nums, (v) => { nums = v; fresh(); }));
 
     function fresh() {
-      task = generate(level, rng(newSeed()));
+      task = generate(level, rng(newSeed()), nums);
       const { A, B } = task;
       ui.body.innerHTML = "";
       mIn = h("input", { class: "ft-cell", type: "text", autocomplete: "off", "aria-label": T("nas.rows"), oninput: build });

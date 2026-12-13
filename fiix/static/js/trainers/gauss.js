@@ -5,7 +5,7 @@
    Подсказка говорит только цель следующего шага, а не операцию. */
 (function () {
   "use strict";
-  const { T, F, Frac, h, sub, numHTML, matrixView, matrixInput, markInput, feedback, numMatches, rng, newSeed } = window.FT;
+  const { T, F, Frac, h, sub, numHTML, matrixView, matrixInput, markInput, feedback, numMatches, rng, newSeed, NUMS, niceMatrix } = window.FT;
   let instance = 0;
 
   // ---------- линейная алгебра на дробях ----------
@@ -221,7 +221,47 @@
   }
 
   // ---------- генерация ----------
-  function generate(level, R0) {
+  // úrovne: 1 — 3 × 3, 2 — 4 × 4, 3 — 3 × 3 ľubovoľný typ, 4 — 4 × 4 ľubovoľný typ, 5 — 5 × 5
+  const G_LEVELS = { 1: [3, false], 2: [4, false], 3: [3, true], 4: [4, true], 5: [5, false] };
+  const NUM_CFG = {
+    s: { x: 4, b: 30, d: 12, num: 99, dets: [1, -1, 2, -2] },
+    m: { x: 6, b: 120, d: 20, num: 300, dets: [1, -1, 2, -2, 3, -3, 4, -4] },
+    l: { x: 9, b: 300, d: 30, num: 999, dets: [1, -1, 2, -2, 3, -3, 4, -4, 5, -5, 6, -6] },
+  };
+
+  /** Väčšie čísla alebo väčší rozmer: matica z FT.niceMatrix, pri type none/many posledný riadok
+      je kombinácia dvoch iných (a pri none sa posunie pravá strana). */
+  function generateBig(level, R0, nums) {
+    const [n, any] = G_LEVELS[level] || G_LEVELS[1], cfg = NUM_CFG[nums] || NUM_CFG.s, [lo, hi] = NUMS[nums] || NUMS.s;
+    const kind = any ? R0.pick(["one", "none", "many"]) : "one";
+    for (let attempt = 0; attempt < 400; attempt++) {
+      const x = Array.from({ length: n }, () => R0.int(-cfg.x, cfg.x));
+      if (x.filter((v) => v === 0).length > 1) continue;
+      let A = niceMatrix(R0, n, lo, hi, cfg.dets, 60);
+      if (!A) continue;
+      if (kind !== "one") {
+        const [a, c] = R0.shuffle([...Array(n - 1).keys()]).slice(0, 2);
+        const p = R0.pick([-2, -1, 1, 2]), q = R0.pick([-2, -1, 1, 2]);
+        A[n - 1] = A[a].map((v, j) => p * v + q * A[c][j]);
+        if (A[n - 1].some((v) => v < Math.min(lo, -6) || v > Math.max(hi, 6))) continue;
+      }
+      let b = A.map((r) => r.reduce((s, v, j) => s + v * x[j], 0));
+      if (kind === "none") b[n - 1] += R0.pick([-3, -2, -1, 1, 2, 3]);
+      if (kind !== "one") { const order = R0.shuffle([...Array(n).keys()]); A = order.map((k) => A[k]); b = order.map((k) => b[k]); }
+      if (b.some((v) => Math.abs(v) > cfg.b)) continue;
+      const A0 = A.map((r, i) => [...r.map((v) => F(v)), F(b[i])]);
+      const log = solveLog(A0, n);
+      const last = log.length ? log[log.length - 1].M : A0;
+      const rank = last.filter((r) => r.slice(0, n).some((v) => !v.isZero())).length;
+      if ((kind === "one") !== (rank === n)) continue;
+      if (!log.every((s) => s.M.flat().every((v) => v.d <= cfg.d && Math.abs(v.n) <= cfg.num)) || log.length < 3) continue;
+      return { n, kind, A0, log, last };
+    }
+    throw new Error("generator");
+  }
+
+  function generate(level, R0, nums = "s") {
+    if (nums !== "s" || !["1", "2", "3"].includes(level)) return generateBig(level, R0, nums);
     const n = level === "2" ? 4 : 3;
     const kind = level === "3" ? R0.pick(["one", "none", "many"]) : "one";
     const ri = () => R0.int(-3, 3);
@@ -261,7 +301,32 @@
   }
 
   /** Úloha na inverziu: [A | I]; level 3 — náhodne regulárna alebo singulárna. */
-  function generateInv(level, R0) {
+  function generateInvBig(level, R0, nums) {
+    const n = level === "2" || level === "4" ? 4 : 3, cfg = NUM_CFG[nums] || NUM_CFG.s, [lo, hi] = NUMS[nums] || NUMS.s;
+    const singular = (level === "3" || level === "4") && R0.next() < 0.35;
+    const dets = cfg.dets.filter((d) => Math.abs(d) <= (nums === "l" ? 4 : 3));
+    for (let attempt = 0; attempt < 400; attempt++) {
+      let A = niceMatrix(R0, n, Math.min(lo, -4), Math.max(hi, 4), dets, 60);
+      if (!A) continue;
+      if (singular) {
+        const p = R0.pick([-2, -1, 1, 2]), q = R0.pick([-1, 1]);
+        A[n - 1] = A[0].map((v, j) => p * v + q * A[1][j]);
+        if (A[n - 1].some((v) => v < Math.min(lo, -6) || v > Math.max(hi, 6))) continue;
+        A = R0.shuffle(A);
+      }
+      const A0 = A.map((r, i) => [...r.map((v) => F(v)), ...Array.from({ length: n }, (_, j) => F(i === j ? 1 : 0))]);
+      const log = solveLog(A0, n);
+      const last = log.length ? log[log.length - 1].M : A0;
+      const rank = last.filter((r) => r.slice(0, n).some((v) => !v.isZero())).length;
+      if (singular === (rank === n)) continue;
+      if (!log.every((s) => s.M.flat().every((v) => v.d <= cfg.d && Math.abs(v.n) <= cfg.num)) || log.length < 3) continue;
+      return { n, kind: singular ? "singular" : "regular", A0, log, last, inv: true };
+    }
+    throw new Error("generator");
+  }
+
+  function generateInv(level, R0, nums = "s") {
+    if (nums !== "s" || !["1", "2", "3"].includes(level)) return generateInvBig(level, R0, nums);
     const n = level === "2" ? 4 : 3;
     const singular = level === "3" && R0.next() < 0.35;
     for (let attempt = 0; attempt < 5000; attempt++) {
@@ -351,21 +416,22 @@
     const uid = ++instance;
     const INV = el.dataset.trainer === "inverzna";
     const K = (k) => (INV && STR_HAS("inverzna." + k) ? "inverzna." + k : "gauss." + k);
-    let level = ["1", "2", "3"].includes(opts.level) ? opts.level : "1";
+    const LEVELS = INV ? ["1", "2", "3", "4"] : ["1", "2", "3", "4", "5"];
+    let level = LEVELS.includes(opts.level) ? opts.level : "1", nums = FT.numsOf(opts);
     let task, steps, aug, kindInputs, xInputs, hintsUsed, stepList, invIn;
     const cols = () => (task.inv ? 2 * task.n : task.n + 1);
     const tips = [];
     for (let k = 1; STR_HAS(K("tip" + k)) && k < 10; k++) tips.push(T(K("tip" + k)));
     const ui = FT.shell(el, { title: T(K("title")), hint: T(K("hint")), tips });
-    ui.settings.append(FT.select(T("common.level"), [["1", T(K("level1"))], ["2", T(K("level2"))], ["3", T(K("level3"))]], level,
-      (v) => { level = v; fresh(); }));
+    ui.settings.append(FT.select(T("common.level"), LEVELS.map((v) => [v, T(K("level" + v))]), level, (v) => { level = v; fresh(); }),
+      FT.numsSelect(nums, (v) => { nums = v; fresh(); }));
     ui.btn(T("common.check"), check, true);
     const hintBtn = ui.btn(T("common.hint"), hint);
     ui.btn(T("common.solution"), solve);
     ui.btn(T("common.new"), fresh);
 
     function fresh() {
-      task = INV ? generateInv(level, rng(newSeed())) : generate(level, rng(newSeed()));
+      task = INV ? generateInv(level, rng(newSeed()), nums) : generate(level, rng(newSeed()), nums);
       steps = [];
       hintsUsed = 0;
       hintBtn.textContent = T("common.hint");
@@ -374,7 +440,7 @@
       ui.body.innerHTML = "";
       const sys = INV ? h("div", { class: "ft-row" }, h("span", { text: "A = " }), matrixView(task.A0.map((r) => r.slice(0, n))))
         : h("div", { class: "ft-system" }, task.A0.map((r) => h("div", { html: equationHTML(r.slice(0, n), r[n]) })));
-      ui.body.append(h("p", { class: "ft-task", text: T(K(level === "3" ? "task_any" : "task")) }), sys);
+      ui.body.append(h("p", { class: "ft-task", text: T(K(level === "3" || level === "4" ? "task_any" : "task")) }), sys);
 
       aug = matrixInput(n, cols(), { bar: n });
       ui.body.append(h("h4", { class: "ft-sec", text: T(K("s1")) }), h("div", { class: "ft-row" }, aug.el));
@@ -646,6 +712,7 @@
 
     fresh();
   };
+  FT.gen = Object.assign(FT.gen || {}, { gauss: generate, inverzna: generateInv });
   FT.register("gauss", factory);
   FT.register("inverzna", factory);
 

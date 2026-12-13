@@ -4,6 +4,7 @@ hint: "Vyberte riadok alebo stĺpec a pri každom jeho prvku doplňte znamienko 
 level1: "3 × 3"
 level2: "4 × 4 s mnohými nulami"
 level3: "4 × 4"
+level4: "5 × 5 s mnohými nulami"
 task: "Vypočítajte determinant matice A."
 s1: "1. Podľa čoho rozvíjate"
 line: "rozvoj podľa"

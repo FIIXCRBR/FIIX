@@ -4,7 +4,7 @@
    Každá ďalšia časť sa kontroluje od matíc, ktoré zapísal študent (chyba v L nepokazí hodnotenie y). */
 (function () {
   "use strict";
-  const { T, F, h, rng, newSeed, shell, select, feedback, matrixView, matrixInput, numHTML, numMatches, markInput, la, sub } = window.FT;
+  const { T, F, h, rng, newSeed, shell, select, feedback, matrixView, matrixInput, numHTML, numMatches, markInput, la, sub, NUMS, numsOf, numsSelect } = window.FT;
   const tipsOf = (g) => { const t = []; for (let i = 1; T(`${g}.tip${i}`) !== `${g}.tip${i}`; i++) t.push(T(`${g}.tip${i}`)); return t; };
 
   const VZOR = { A: [[2, 1, 1], [4, 3, 3], [8, 7, 9]], b: [1, 5, 19] };
@@ -27,8 +27,32 @@
   const forward = (L, b) => { const y = []; b.forEach((bi, i) => { let s = bi; for (let k = 0; k < i; k++) s = s.sub(L[i][k].mul(y[k])); y.push(s.div(L[i][i])); }); return y; };
   const backward = (U, y) => { const n = y.length, x = Array(n); for (let i = n - 1; i >= 0; i--) { let s = y[i]; for (let k = i + 1; k < n; k++) s = s.sub(U[i][k].mul(x[k])); x[i] = s.div(U[i][i]); } return x; };
 
-  function generate(level, crout, R) {
+  /** Väčšie čísla alebo 5 × 5: prvky L a U do ±5, prvky A v rozsahu zvolených čísel. */
+  function generateBig(level, crout, R, nums) {
+    const n = level === "3" ? 5 : level === "2" ? 4 : 3, [lo, hi] = nums === "s" ? [-20, 20] : NUMS[nums];
+    const k = nums === "l" ? 5 : nums === "m" ? 4 : 3, xr = nums === "l" ? 9 : nums === "m" ? 6 : 3;
+    const big = nums === "s" ? 0 : hi / 2;
+    for (let t = 0; t < 6000; t++) {
+      const L = la.I(n), U = la.I(n);
+      for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) {
+        if (i > j) L[i][j] = F(R.int(-k, k));
+        if (i < j) U[i][j] = F(R.int(-k, k));
+      }
+      for (let i = 0; i < n; i++) (crout ? L : U)[i][i] = F(R.pick([-2, -1, 1, 2, 3]));
+      const A = la.mul(L, U), flat = A.flat().map((v) => v.val());
+      if (flat.some((v) => v < lo || v > hi) || flat.filter((v) => v === 0).length > n - 1) continue;
+      if (big && flat.filter((v) => Math.abs(v) >= big).length < n - 1) continue;
+      const x = Array.from({ length: n }, () => F(R.int(-xr, xr)));
+      const b = A.map((r) => r.reduce((s, a, j) => s.add(a.mul(x[j])), F(0)));
+      if (b.some((v) => Math.abs(v.val()) > (nums === "l" ? 300 : nums === "m" ? 150 : 60))) continue;
+      return { A, b };
+    }
+    throw new Error("generator");
+  }
+
+  function generate(level, crout, R, nums = "s") {
     if (level === "vzor") return { A: la.fromInt(VZOR.A), b: VZOR.b.map((v) => F(v)) };
+    if (nums !== "s" || level === "3") return generateBig(level, crout, R, nums);
     const n = level === "2" ? 4 : 3;
     for (let t = 0; t < 4000; t++) {
       const L = la.I(n), U = la.I(n);
@@ -68,16 +92,17 @@
 
   FT.register("lu", (el, opts) => {
     const ui = shell(el, { title: T("lu.title"), hint: T("lu.hint"), tips: tipsOf("lu") });
-    let level = ["1", "2", "vzor"].includes(opts.level) ? opts.level : "1";
+    let level = ["1", "2", "3", "vzor"].includes(opts.level) ? opts.level : "1", nums = numsOf(opts);
     let crout = opts.variant === "crout", mode = opts.mode === "inv" ? "inv" : "sys";
     let task, n, Lin, Uin, yv, xv, Liin, Uiin, Aiin;
     ui.settings.append(
-      select(T("common.level"), [["1", "3 × 3"], ["2", "4 × 4"], ["vzor", T("lu.vzor")]], level, (v) => { level = v; fresh(); }),
+      select(T("common.level"), [["1", "3 × 3"], ["2", "4 × 4"], ["3", "5 × 5"], ["vzor", T("lu.vzor")]], level, (v) => { level = v; fresh(); }),
+      numsSelect(nums, (v) => { nums = v; fresh(); }),
       select(T("lu.variant"), [["d", T("lu.doolittle")], ["c", T("lu.crout")]], crout ? "c" : "d", (v) => { crout = v === "c"; fresh(); }),
       select(T("lu.mode"), [["sys", T("lu.mode_sys")], ["inv", T("lu.mode_inv")]], mode, (v) => { mode = v; fresh(); }));
 
     function fresh() {
-      task = generate(level, crout, rng(newSeed()));
+      task = generate(level, crout, rng(newSeed()), nums);
       n = task.A.length;
       const ref = decompose(task.A, crout);
       task.L = ref.L; task.U = ref.U;

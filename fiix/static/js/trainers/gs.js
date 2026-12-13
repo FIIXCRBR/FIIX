@@ -114,11 +114,12 @@
   function generate(level, side, rnd) {
     for (let tries = 0; tries < 500; tries++) {
       let nm = 4, nw = 4;
-      if (level >= 2) { if (rnd() < 0.5) nm = 5; else nw = 5; }
-      const men = "ABCDE".slice(0, nm).split(""), women = "PRSTU".slice(0, nw).split("");
+      if (level === 4) { nm = nw = 6; if (rnd() < 0.5) { if (rnd() < 0.5) nm = 5; else nw = 5; } }
+      else if (level >= 2) { if (rnd() < 0.5) nm = 5; else nw = 5; }
+      const men = "ABCDEF".slice(0, nm).split(""), women = "PRSTUV".slice(0, nw).split("");
       const list = (others) => {
         let l = shuffle(others.slice(), rnd);
-        if (level === 3) { const drop = Math.floor(rnd() * 3); l = l.slice(0, Math.max(2, l.length - drop)); }
+        if (level >= 3) { const drop = Math.floor(rnd() * 3); l = l.slice(0, Math.max(2, l.length - drop)); }
         return l.join("");
       };
       const M = Object.fromEntries(men.map((m) => [m, list(women)]));
@@ -126,9 +127,9 @@
       const task = makeTask(M, W, side);
       const s = solve(task);
       const sts = s.rounds.flatMap((r) => Object.values(r.rows).map((x) => x.st));
-      if (s.rounds.length < 3 || s.rounds.length > 8) continue;
+      if (s.rounds.length < (level === 4 ? 5 : 3) || s.rounds.length > (level === 4 ? 12 : 8)) continue;
       if (!sts.includes("accept") || !sts.includes("reject")) continue;
-      if (level === 3 && !s.rounds.some((r) => Object.values(r.rows).some((x) => x.unacc))) continue;
+      if (level >= 3 && !s.rounds.some((r) => Object.values(r.rows).some((x) => x.unacc))) continue;
       return task;
     }
     return makeTask(PRESETS.vzor1.men, PRESETS.vzor1.women, side);
@@ -178,7 +179,7 @@
     let level = Number(opts.level) || 1, side = opts.side === "w" ? "w" : "m", preset = opts.preset || "";
     let task, sol, rounds = [], hints = 0;
 
-    const lvl = select(T("common.level"), [["1", T("gs.level1")], ["2", T("gs.level2")], ["3", T("gs.level3")], ["vzor1", T("gs.vzor1")], ["vzor2", T("gs.vzor2")]],
+    const lvl = select(T("common.level"), [["1", T("gs.level1")], ["2", T("gs.level2")], ["3", T("gs.level3")], ["4", T("gs.level4")], ["vzor1", T("gs.vzor1")], ["vzor2", T("gs.vzor2")]],
       preset || String(level), (v) => { if (v.startsWith("vzor")) { preset = v; } else { preset = ""; level = Number(v); } fresh(); });
     const sideSel = select(T("gs.side"), [["m", T("gs.side_m")], ["w", T("gs.side_w")]], side, (v) => { side = v; fresh(true); });
     ui.settings.append(lvl, sideSel);

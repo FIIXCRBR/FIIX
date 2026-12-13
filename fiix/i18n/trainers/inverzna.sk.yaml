@@ -4,6 +4,7 @@ hint: "Napíšte vedľa A jednotkovú maticu a upravujte riadky celej dvojice, k
 level1: "A 3 × 3"
 level2: "A 4 × 4"
 level3: "A 3 × 3, môže byť singulárna"
+level4: "A 4 × 4, môže byť singulárna"
 task: "Nájdite inverznú maticu k A Gauss-Jordanovou elimináciou."
 task_any: "Rozhodnite, či je A regulárna, a ak áno, nájdite A⁻¹ Gauss-Jordanovou elimináciou."
 s1: "1. Matica [A | I]"

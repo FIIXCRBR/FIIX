@@ -4,6 +4,7 @@ hint: "Pre sústavu A·x = b s det A ≠ 0 platí xᵢ = det Aᵢ / det A, kde A
 level1: "3 × 3"
 level2: "4 × 4"
 level3: "3 × 3, môže byť det A = 0"
+level4: "4 × 4, môže byť det A = 0"
 vzor: "vzor: 4 × 4"
 task: "Vyriešte sústavu Cramerovým pravidlom."
 s1: "1. Determinant sústavy"
