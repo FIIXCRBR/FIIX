@@ -1,0 +1,68 @@
+title:
+  sk: "Eulerovský, semieulerovský, alebo ani jedno?"
+  uk: "Ейлерів, напівейлерів чи ні те, ні інше?"
+source: "Materiál ADM G1, príklad 7"
+level: B
+parts:
+- id: a
+  kind: choice
+  prompt:
+    sk: "Königsberg (obrázok, stupne 5, 3, 3, 3)"
+    uk: "Кенігсберг (рисунок, степені 5, 3, 3, 3)"
+  options: ["eulerovský", "semieulerovský", "ani jedno"]
+  answer: "ani jedno"
+  option_labels:
+    uk: ["ейлерів", "напівейлерів", "ні те, ні інше"]
+- id: b
+  kind: choice
+  prompt: "K₄"
+  options: ["eulerovský", "semieulerovský", "ani jedno"]
+  answer: "ani jedno"
+  option_labels:
+    uk: ["ейлерів", "напівейлерів", "ні те, ні інше"]
+- id: c
+  kind: choice
+  prompt: "K₅"
+  options: ["eulerovský", "semieulerovský", "ani jedno"]
+  answer: "eulerovský"
+  option_labels:
+    uk: ["ейлерів", "напівейлерів", "ні те, ні інше"]
+- id: d
+  kind: choice
+  prompt: "K_(2,4)"
+  options: ["eulerovský", "semieulerovský", "ani jedno"]
+  answer: "eulerovský"
+  option_labels:
+    uk: ["ейлерів", "напівейлерів", "ні те, ні інше"]
+- id: e
+  kind: choice
+  prompt: "K_(2,3)"
+  options: ["eulerovský", "semieulerovský", "ani jedno"]
+  answer: "semieulerovský"
+  option_labels:
+    uk: ["ейлерів", "напівейлерів", "ні те, ні інше"]
+- id: f
+  kind: choice
+  prompt:
+    sk: "cesta P₅ (5 vrcholov za sebou)"
+    uk: "шлях P₅ (5 вершин поспіль)"
+  options: ["eulerovský", "semieulerovský", "ani jedno"]
+  answer: "semieulerovský"
+  option_labels:
+    uk: ["ейлерів", "напівейлерів", "ні те, ні інше"]
+- id: g
+  kind: choice
+  prompt:
+    sk: "domček z úlohy „Prechádzky v domčeku“"
+    uk: "будиночок із задачі «Маршрути в будиночку»"
+  options: ["eulerovský", "semieulerovský", "ani jedno"]
+  answer: "semieulerovský"
+  option_labels:
+    uk: ["ейлерів", "напівейлерів", "ні те, ні інше"]
+- id: h
+  kind: multi
+  prompt:
+    sk: "V ktorých vrcholoch môže začať ťah cez všetky hrany domčeka?"
+    uk: "У яких вершинах може починатися ланцюг через усі ребра будиночка?"
+  options: ["A", "B", "C", "D", "E"]
+  answer: ["A", "B"]

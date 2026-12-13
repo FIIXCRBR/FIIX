@@ -1,0 +1,38 @@
+title:
+  sk: "Vlastnosti determinantu"
+  uk: "Властивості визначника"
+source: "Materiál ADM 04, príklad 31"
+level: B
+parts:
+- id: a
+  kind: text
+  prompt: "[[d e f; g h i; a b c]]"
+  answer: ["-6", "−6"]
+- id: b
+  kind: text
+  prompt: "[[g h i; d e f; a b c]]"
+  answer: ["6"]
+- id: c
+  kind: text
+  prompt: "[[3a 3b 3c; −d −e −f; 4g 4h 4i]]"
+  answer: ["72"]
+- id: d
+  kind: text
+  prompt: "[[a+d b+e c+f; −d −e −f; g h i]]"
+  answer: ["6"]
+- id: e
+  kind: text
+  prompt: "[[a+g b+h c+i; d e f; g h i]]"
+  answer: ["-6", "−6"]
+- id: f
+  kind: text
+  prompt: "[[a b c; d e f; 2a 2b 2c]]"
+  answer: ["0"]
+- id: g
+  kind: text
+  prompt: "[[a b c; 2d 2e 2f; g+3a h+3b i+3c]]"
+  answer: ["-12", "−12"]
+- id: h
+  kind: text
+  prompt: "[[−3a −3b −3c; d e f; g−4d h−4e i−4f]]"
+  answer: ["18"]

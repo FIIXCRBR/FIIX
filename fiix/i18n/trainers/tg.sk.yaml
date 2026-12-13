@@ -1,0 +1,181 @@
+# Texty trenažérov teórie grafov (tg); {p0}, {p1} … dopĺňa JS.
+s001: Skontrolovať
+s002: Riešenie
+s003: Nový graf
+s004: Všetko správne! 🎉
+s005: 'Treba opraviť:'
+s006: bez zmeny
+s007: 'Inicializácia: W({p0}) = 0, ostatné W = ∞. Fixujeme <b>{p0}</b>.'
+s008: 'Z vrcholu <b>{p0}</b>:'
+s009: žiadni nefixovaní susedia
+s010: Najmenšie W má <b>{p0}</b> = {p1} → fixujeme.
+s011: Vrcholov
+s012: orientovaný
+s013: Nájdite najkratšiu cestu z vrcholu <b>{p0}</b> do vrcholu <b>{p1}</b>{p2}. Vyplňte tabuľku ({p3} riadkov).
+s014: fixujeme
+s015: Najkratšia cesta
+s016: dĺžka
+s017: 'nesprávne bunky v tabuľke: {p0}'
+s018: 'nesprávne zvolený fixovaný vrchol: {p0}× (vždy ten s najmenším W)'
+s019: cesta {p0} → {p1} nie je najkratšia alebo neexistuje
+s020: dĺžka cesty nesedí
+s021: Hodnotiace funkcie – všetky fázy (takto to píšte na písomke)
+s022: 'Cestu čítame odzadu cez predchodcov: {p0}.<br>Cesta({p1},{p2}) = <b>{p3}</b>, váha = {p4} = <b>{p5}</b>'
+s023: cyklus
+s024: Váha kostry
+s025: Kruskal
+s026: Prim
+s027: Borůvka
+s028: Algoritmus
+s029: koreň
+s030: Zadanie
+s031: graf
+s032: tabuľka
+s033: Späť
+s034: Poradie
+s035: 'Vybraté hrany: <b>{p0}</b> (treba {p1}) · váha: <b>{p2}</b>'
+s036: Nájdite minimálnu kostru {p0}. {p1} <b>v poradí, v akom ich algoritmus pridáva</b>; kontrola overí každý krok.
+s037: vytvorí cyklus
+s038: 'Kruskal berie najlacnejšiu hranu, ktorá nevytvorí cyklus; teraz má váhu {p0}: {p1}'
+s039: hrana nevychádza zo stromu T = {{p0}}
+s040: 'T = {{p0}}; najlacnejšia hrana z T von má váhu {p1}: {p2}'
+s041: v {p0}. kole berie každý komponent svoju najlacnejšiu hranu von; {p1} nie je najlacnejšia pre žiadny komponent, ktorý ešte nemá hranu (napr. {p2})
+s042: '{p0}. krok ({p1}) nezodpovedá algoritmu {p2}: {p3}'
+s043: zatiaľ všetky kroky sedia, ale kostra ešte nie je hotová (treba n − 1 = {p0} hrán)
+s044: výsledok je minimálna kostra (váha {p0}), ale poradie krokov nie je {p1}
+s045: Postup je {p0}, váha {p1}.
+s046: Váš postup
+s047: (nehodnotené, chyba je skôr)
+s048: najbližší sused (nearest neighbor)
+s049: opakovaný najbližší sused
+s050: najlacnejšia hrana (cheapest link)
+s051: najbližšie vloženie (nearest insertion)
+s052: hrubá sila (všetky možnosti)
+s053: Nearest neighbor (najbližší sused)
+s054: Repetitive NN (opakovaný)
+s055: Cheapest link (najlacnejšia hrana)
+s056: Nearest insertion (najbližšie vloženie)
+s057: Hrubá sila
+s058: kružnica
+s059: cesta
+s060: 'Z <b>{p0}</b>: najlacnejšia hrana k nenavštívenému vrcholu je {p0}{p1}{p2} ({p3})'
+s061: '<b>Cesta</b> (všetky vrcholy navštívené, nevraciame sa): {p0} = {p1}'
+s062: '<b>Kružnica</b>: uzavrieme hranou {p0}{p1}{p2} ({p3}): {p4} = {p5}'
+s063: 'Najlepšia kružnica ({p0}), zapísaná od {p1}: <b>{p2}</b>; najlepšia cesta: <b>{p3}</b> = {p4}'
+s064: z {p0} už jedna šípka vychádza
+s065: do {p0} už jedna šípka vchádza
+s066: vrchol by mal 3 hrany
+s067: predčasne by uzavrela cyklus
+s068: ← máme n − 1 hrán = hamiltonovská <b>cesta</b>
+s069: ← uzavrie <b>kružnicu</b>
+s070: '<b>Cesta</b>: {p0} = {p1}; <b>kružnica</b>: {p2} = {p3}'
+s071: 'Najlacnejšia hrana: {p0}–{p1} ({p2})'
+s072: → trojuholník {p0}
+s073: '→ vložíme {p0} medzi {p1} a {p2}: {p3}'
+s074: '<b>Kružnica</b>: {p0} = {p1}'
+s075: '<b>Cesta</b>: z kružnice vynecháme najdrahšiu hranu → {p0} = {p1}'
+s076: 'Rôznych kružníc: {p0} = {p1}'
+s077: 'Optimum – kružnica: <b>{p0}</b> = {p1}; cesta: <b>{p2}</b> = {p3}'
+s078: digraf (orientovaný)
+s079: štart
+s080: Nové váhy
+s081: kružnica (cycle)
+s082: váha
+s083: cesta (path)
+s084: ' v orientovanom grafe (digrafe)'
+s085: Nájdite hamiltonovskú <b>kružnicu</b> (cycle) aj <b>cestu</b> (path){p0} metódou <b>{p1}</b>{p2}. Zapíšte poradie vrcholov a váhy.
+s086: kružnica musí prejsť všetkými {p0} vrcholmi práve raz
+s087: tento algoritmus dá inú kružnicu
+s088: váha kružnice nesedí
+s089: cesta musí prejsť všetkými {p0} vrcholmi práve raz (bez návratu)
+s090: tento algoritmus dá inú cestu
+s091: váha cesty nesedí
+s092: 'Kritické časy počítame odzadu: End = [0], úloha = jej čas + max. kritický čas nasledovníkov.'
+s093: Kritická cesta
+s094: Priemerný čas
+s095: časov
+s096: počet procesorov
+s097: dolný odhad
+s098: Prioritný zoznam (kritický čas zostupne)
+s099: Rozvrh
+s100: procesor čaká
+s101: trvá
+s102: = dolný odhad → rozvrh <b>je optimálny</b>.
+s103: '&gt; dolný odhad {p0} → optimalitu nevieme potvrdiť (lepší rozvrh môže, ale nemusí existovať).'
+s104: Procesorov
+s105: Úloha
+s106: Čas
+s107: Predchodcovia
+s108: 'Rozvrh: do každej bunky napíšte úlohu, ktorú pracovník robí v danej jednotke času; × (alebo X) = čaká, prázdne = koniec.'
+s109: Nové zadanie
+s110: skryť graf (ako na písomke)
+s111: Kritický čas projektu
+s112: Priemerný čas Σ/p
+s113: Úloh
+s114: zadanie len tabuľkou
+s115: Dĺžka rozvrhu
+s116: Je rozvrh optimálny?
+s117: áno
+s118: nedá sa potvrdiť
+s119: Krit. čas
+s120: 'nesprávne kritické časy: {p0}'
+s121: kritický čas projektu nesedí
+s122: priemerný čas nesedí
+s123: 'nesprávne bunky rozvrhu: {p0}'
+s124: dĺžka rozvrhu (algoritmus kritickej cesty) nesedí
+s125: vyhodnotenie optimality nesedí
+s126: Nepárne vrcholy
+s127: Typ grafu
+s128: eulerovský
+s129: semieulerovský
+s130: ani jeden
+s131: 'Eulerizácia: min. pridaná váha'
+s132: Semieulerizácia
+s133: nepárne vrcholy nesedia (spočítaj stupne)
+s134: typ grafu nesedí
+s135: pridaná váha pri eulerizácii nesedí
+s136: pridaná váha pri semieulerizácii nesedí
+s137: 'Stupne: {p0}'
+s138: Všetky stupne sú párne → graf je eulerovský, nič netreba pridávať.
+s139: 'Eulerizácia – najlepšie spárovanie (červená prerušovaná): {p0} → <b>+{p1}</b>'
+s140: 'Semieulerizácia: graf už je semieulerovský (ťah {p0} → {p1}) → <b>+0</b>'
+s141: 'Semieulerizácia: necháme {p0} nepárne (štart a cieľ), spárujeme {p1} → <b>+{p2}</b>'
+s142: 'navštívime <b>{p0}</b>{p1}; zásobník: [{p2}]'
+s143: '{p0}: všetci susedia navštívení → návrat'
+s144: 'štart: front [{p0}]'
+s145: vyberieme <b>{p0}</b>, pridáme {p1} → front [{p2}]
+s146: do hĺbky
+s147: do šírky
+s148: Prehľadajte graf zo štartu <b>{p0}</b> do hĺbky (DFS) aj do šírky (BFS). Susedov berieme v abecednom poradí.
+s149: poradie DFS nesedí
+s150: poradie BFS nesedí
+s151: 'Nepárne vrcholy: <b>{p0}</b> ({p1})'
+s152: Eulerizácia (najlepšie spárovanie)
+s153: Dĺžka pochôdzky = váha grafu {p0} + {p1} = <b>{p2}</b>
+s154: Trasa poštára z j (Hierholzer na eulerizovanom grafe)
+s155: 'Semieulerizácia: necháme {p0} nepárne'
+s156: 'Náklady: {p0} km × 15 000 € = <b>{p1} €</b>'
+s157: Postup krok po kroku
+dij_start: 'Začiatok: W({s}) = 0, ostatné vrcholy ∞. Klikaj ▶.'
+dij_from: 'Z vrcholu <b>{v}</b> aktualizujeme susedov: {up}.'
+dij_none: nič sa nezlepšilo
+dij_fix: Najmenšie W má <b>{v}</b> ({d}) → fixujeme ho.
+dij_done: 'Hotovo. Cestu čítame odzadu: {back}. Najkratšia cesta {s} → {t}: <b>{path}</b> = {d}.'
+kr_add: 'Hrana <b>{e}</b> ({w}): spája dve rôzne časti → pridáme ✓. Váha zatiaľ: {tot}.'
+kr_skip: 'Hrana <b>{e}</b> ({w}): vytvorila by cyklus → preskočíme ✗. Váha zatiaľ: {tot}.'
+prim_pick: najmenšia je <b>{e} ({w})</b>, pridáme vrchol <b>{v}</b>.
+bor_round: '<b>{r}. kolo</b> – každý komponent vyberie najlacnejšiu hranu von:'
+round: '{r}. kolo'
+mst_done: 'Hotovo: {m} hrán = n − 1. Váha kostry = {sum} = <b>{total}</b>.'
+intro_kruskal: Hrany berieme od najmenšej váhy. Zelená = v kostre, červená prerušovaná = cyklus. Klikaj ▶.
+intro_prim: Začneme v koreni. Oranžové = množina S (hrany z T von), červená = vybraná. Klikaj ▶.
+intro_boruvka: Na začiatku je každý vrchol samostatný komponent. Klikaj ▶.
+in_directed: 'v orientovanom grafe'
+by_prim: 'Primovým algoritmom s koreňom <b>{rt}</b>'
+by_kruskal: 'Kruskalovým algoritmom'
+by_boruvka: 'Borůvkovým algoritmom'
+click_cells: 'Graf je zadaný tabuľkou – klikaj na bunky s váhami'
+click_edges: 'Klikaj na hrany'
+from_marked: 'so štartom vo vyznačenom vrchole <b>{v}</b>'
+and: ' a '
+from_par: '(z {v})'

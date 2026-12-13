@@ -1,0 +1,24 @@
+title:
+  sk: "Kedy matice komutujú"
+  uk: "Коли матриці комутують"
+source: "Materiál ADM 03, príklad 7"
+level: B
+parts:
+- id: a
+  kind: choice
+  prompt:
+    sk: "A a B komutujú práve vtedy, keď"
+    uk: "A і B комутують тоді й лише тоді, коли"
+  options: ["c = 0 a a = d (b ľubovoľné)", "b = 0 a a = d (c ľubovoľné)", "b = c = 0", "pre všetky a, b, c, d"]
+  answer: "c = 0 a a = d (b ľubovoľné)"
+  option_labels:
+    uk: ["c = 0 і a = d (b будь−яке)", "b = 0 і a = d (c будь−яке)", "b = c = 0", "для всіх a, b, c, d"]
+- id: b
+  kind: choice
+  prompt:
+    sk: "A a C komutujú práve vtedy, keď"
+    uk: "A і C комутують тоді й лише тоді, коли"
+  options: ["c = 0 a a = d (b ľubovoľné)", "b = 0 a a = d (c ľubovoľné)", "b = c = 0", "pre všetky a, b, c, d"]
+  answer: "b = 0 a a = d (c ľubovoľné)"
+  option_labels:
+    uk: ["c = 0 і a = d (b будь−яке)", "b = 0 і a = d (c будь−яке)", "b = c = 0", "для всіх a, b, c, d"]

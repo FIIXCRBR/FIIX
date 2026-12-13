@@ -1,0 +1,79 @@
+# Písomka nanečisto (pisomka.js).
+kicker: Písomka nanečisto
+title: Písomka z ADM
+lead: "Vyberte témy, náročnosť a čas. Každá téma je jedna úloha s novými číslami. Počas písania nie je nápoveda ani kontrola: výsledok, body a riešenia uvidíte až po odovzdaní."
+running: "Máte rozpísanú písomku ({n} úloh)."
+resume: Pokračovať v písomke
+resume_paused: "▶ Pokračovať (písomka je pozastavená)"
+discard: Zahodiť a začať odznova
+discard_q: "Rozpísaná písomka sa stratí. Pokračovať?"
+last_result: Výsledok poslednej písomky
+ask_yes: Áno
+ask_no: Nie
+
+s_topics: 1. Témy
+preset_exam: Len témy skúšky
+preset_all: Všetky témy
+preset_none: Nič
+group_exam: Témy skúšky
+group_more: Ďalšie témy (pridajte podľa potreby)
+pts: "{n} b"
+s_mode: 2. Náročnosť
+mode_easy: Ľahšia
+mode_easy_d: "menšie matice a grafy, na rozcvičku"
+mode_real: Ako na skúške
+mode_real_d: "Gauss 4 × 4, nerovnaký počet pri párovaní, grafy s 10 vrcholmi"
+mode_hard: Ťažšia
+mode_hard_d: "najťažšie varianty: možné singulárne matice, neakceptovateľní partneri, 12 vrcholov"
+s_time: 3. Čas
+min: "{n} min"
+no_limit: bez limitu
+time_custom: "vlastný (min):"
+rule1: "Nápoveda, kontrola ani riešenie sa počas písania nezobrazujú. Pripravte si papier, pero a kalkulačku."
+rule2: "Odpovede sa priebežne ukladajú v tomto prehliadači; po obnovení stránky pokračujete tam, kde ste skončili. Kresby v úlohe o hamiltonovskej kružnici sa neukladajú."
+rule3: "Čas beží aj po zatvorení stránky. Pauza čas zastaví a úlohy skryje. Keď čas vyprší, písomka sa odovzdá sama."
+rule4: "Body za úlohu sa delia rovným dielom medzi jej časti. Známka: A ≥ 92 %, B ≥ 83 %, C ≥ 74 %, D ≥ 65 %, E ≥ 56 %, inak FX."
+summary: "Vybrané: {n} úloh, spolu {p} bodov."
+pick_one: Vyberte aspoň jednu tému.
+start: Začať písomku
+
+left: "Zostáva"
+elapsed: "Čas"
+pause: Pauza
+continue: Pokračovať
+submit: Odovzdať
+submit_q: "Naozaj odovzdať?"
+paused: "<b>Písomka je pozastavená.</b> Úlohy sú skryté a čas stojí."
+
+result: Výsledok
+points: bodov
+net_time: čistý čas bez prestávok
+scale: "A ≥ 92 %, B ≥ 83 %, C ≥ 74 %, D ≥ 65 %, E ≥ 56 %, inak FX"
+given: vaša odpoveď
+correct: správne
+solution: Riešenie krok za krokom
+new: Nová písomka
+history: Posledné pokusy
+h_date: dátum
+h_mode: náročnosť
+h_pts: body
+h_pc: "%"
+h_grade: známka
+h_time: čas
+
+t_gauss: Sústava rovníc Gaussovou-Jordanovou elimináciou
+t_cramer: Cramerovo pravidlo
+t_lu: LU rozklad (sústava alebo inverzná matica)
+t_transformacie: Transformácie v 3D (bez rotácie)
+t_toky: Maximálny tok v sieti
+t_gale-shapley: Stabilné párovanie (Gale–Shapley)
+t_dijkstra: Dijkstrov algoritmus
+t_prehladavanie: Prehľadávanie do hĺbky a do šírky
+t_steiner: Fermatov bod a Steinerova sieť
+t_inverzna: Inverzná matica
+t_determinant: Determinant rozvojom
+t_nasobenie: Násobenie matíc
+t_vlastne-cisla: Vlastné čísla a diagonalizácia
+t_kostra: Minimálna kostra
+t_hamilton: Hamiltonovská kružnica (NN a cheapest link)
+t_kriticka-cesta: Kritická cesta a rozvrh

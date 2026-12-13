@@ -1,0 +1,69 @@
+title:
+  sk: "Úvahy o determinantoch"
+  uk: "Міркування про визначники"
+source: "Materiál ADM 04, príklady 17–24 a 37"
+level: A+
+parts:
+- id: a
+  kind: choice
+  prompt:
+    sk: "17) [[a b; 0 c]] a [[d e; 0 f]] komutujú práve vtedy, keď"
+    uk: "17) [[a b; 0 c]] і [[d e; 0 f]] комутують тоді й лише тоді, коли"
+  options: ["[[b a−c; e d−f]] = 0", "ad = cf", "b = e"]
+  answer: "[[b a−c; e d−f]] = 0"
+- id: b
+  kind: choice
+  prompt:
+    sk: "18) d₁ = [[a b c; d 1 f; g 0 1]], d₂ = [[a+λ b c; d 1 f; g 0 1]]. Vzťah:"
+    uk: "18) d₁ = [[a b c; d 1 f; g 0 1]], d₂ = [[a+λ b c; d 1 f; g 0 1]]. Співвідношення:"
+  options: ["d₂ = d₁ + λ", "d₂ = λ d₁", "d₂ = d₁"]
+  answer: "d₂ = d₁ + λ"
+- id: c
+  kind: choice
+  prompt:
+    sk: "19) Pre každú 2 × 2 maticu platí detA = 1/2[[trA 1; trA² trA]], lebo"
+    uk: "19) Для кожної матриці 2 × 2 справджується detA = 1/2[[trA 1; trA² trA]], бо"
+  options: ["(trA)² − trA² = 2(ad − bc)", "trA² = (trA)²", "neplatí to vždy"]
+  answer: "(trA)² − trA² = 2(ad − bc)"
+  option_labels:
+    uk: ["(trA)² − trA² = 2(ad − bc)", "trA² = (trA)²", "це не завжди так"]
+- id: d
+  kind: choice
+  prompt:
+    sk: "20) Determinant matice n × n samých jednotiek je"
+    uk: "20) Визначник матриці n × n із самих одиниць дорівнює"
+  options: ["1 pre n = 1 a 0 pre n ≥ 2 (rovnaké riadky)", "vždy 1", "n"]
+  answer: "1 pre n = 1 a 0 pre n ≥ 2 (rovnaké riadky)"
+  option_labels:
+    uk: ["1 для n = 1 і 0 для n ≥ 2 (однакові рядки)", "завжди 1", "n"]
+- id: e
+  kind: text
+  prompt:
+    sk: "21) maximálny počet núl v matici 3 × 3 s nenulovým determinantom"
+    uk: "21) максимальна кількість нулів у матриці 3 × 3 з ненульовим визначником"
+  answer: ["6"]
+- id: f
+  kind: choice
+  prompt:
+    sk: "22) Prečo je determinant celočíselnej matice celé číslo?"
+    uk: "22) Чому визначник цілочисельної матриці — ціле число?"
+  options: ["je to súčet súčinov prvkov so znamienkami ±1", "lebo sa dá invertovať", "nie je to pravda"]
+  answer: "je to súčet súčinov prvkov so znamienkami ±1"
+  option_labels:
+    uk: ["це сума добутків елементів зі знаками ±1", "бо її можна обернути", "це неправда"]
+- id: g
+  kind: choice
+  prompt:
+    sk: "23) Body (xᵢ, yᵢ) sú kolineárne práve vtedy, keď [[x₁ y₁ 1; x₂ y₂ 1; x₃ y₃ 1]] = 0, lebo"
+    uk: "23) Точки (xᵢ, yᵢ) колінеарні тоді й лише тоді, коли [[x₁ y₁ 1; x₂ y₂ 1; x₃ y₃ 1]] = 0, бо"
+  options: ["determinant je dvojnásobok (orientovaného) obsahu trojuholníka s týmito vrcholmi", "determinant je súčet súradníc", "body sú vždy kolineárne"]
+  answer: "determinant je dvojnásobok (orientovaného) obsahu trojuholníka s týmito vrcholmi"
+  option_labels:
+    uk: ["визначник — це подвоєна (орієнтована) площа трикутника з цими вершинами", "визначник — це сума координат", "точки завжди колінеарні"]
+- id: h
+  kind: choice
+  prompt:
+    sk: "37) B vznikne z A (n × n) zapísaním riadkov v opačnom poradí. Potom"
+    uk: "37) B утворюється з A (n × n) записом рядків у зворотному порядку. Тоді"
+  options: ["detB = (−1)^(n(n−1)/2)detA", "detB = −detA", "detB = detA"]
+  answer: "detB = (−1)^(n(n−1)/2)detA"

@@ -1,0 +1,36 @@
+title:
+  sk: "Orientovaný graf, 12 vrcholov"
+  uk: "Орієнтований граф, 12 вершин"
+source: "Materiál ADM G4"
+level: B
+parts:
+- id: a
+  kind: text
+  prompt:
+    sk: "dĺžka najkratšej cesty x → y"
+    uk: "довжина найкоротшого шляху x → y"
+  answer: ["21"]
+- id: b
+  kind: text
+  prompt:
+    sk: "najkratšia cesta"
+    uk: "найкоротший шлях"
+  answer: ["x f j i d y", "x – f – j – i – d – y", "x, f, j, i, d, y", "x,f,j,i,d,y", "x-f-j-i-d-y", "xfjidy", "x–f–j–i–d–y"]
+- id: c
+  kind: text
+  prompt:
+    sk: "konečné W(e)"
+    uk: "кінцеве W(e)"
+  answer: ["20"]
+- id: d
+  kind: text
+  prompt:
+    sk: "konečné W(c)"
+    uk: "кінцеве W(c)"
+  answer: ["19"]
+- id: e
+  kind: text
+  prompt:
+    sk: "koľký v poradí sa fixuje vrchol b"
+    uk: "яким за порядком фіксується вершина b"
+  answer: ["6"]

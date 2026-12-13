@@ -1,0 +1,24 @@
+title:
+  sk: "Rozmer matice z charakteristického polynómu"
+  uk: "Розмір матриці з характеристичного многочлена"
+source: "Materiál ADM 07, príklad 28"
+level: B
+parts:
+- id: a
+  kind: text
+  prompt:
+    sk: "(λ−1)(λ+3)(λ−5): rozmer matice n"
+    uk: "(λ−1)(λ+3)(λ−5): розмір матриці n"
+  answer: ["3"]
+- id: c
+  kind: text
+  prompt: "λ²(λ−1)(λ−2)³: n"
+  answer: ["6"]
+- id: f
+  kind: text
+  prompt: "λ³(λ² − 5λ − 6): n"
+  answer: ["5"]
+- id: h
+  kind: text
+  prompt: "λ³ − 3λ² + 3λ − 1: n"
+  answer: ["3"]

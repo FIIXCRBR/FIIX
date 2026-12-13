@@ -6,7 +6,7 @@ from flask import (Blueprint, abort, current_app, g, get_template_attribute, mak
 from markupsafe import Markup
 
 from . import progress
-from .answers import check_part, expected_answers
+from .answers import check_part, expected_answers, option_label
 from .auth import RateLimiter, check_csrf, json_error, safe_next
 from .content import content_signature, load_catalog
 from .i18n import LANGS, current_lang, t
@@ -180,9 +180,10 @@ def api_answers(subj_id, task_id):
         if wanted is not None and part["id"] != wanted:
             continue
         values = expected_answers(part)
+        lang = current_lang()
         answers[part["id"]] = {
             "values": values,
-            "html": " / ".join(str(md_inline(v)) for v in values),
+            "html": " / ".join(str(md_inline(option_label(part, v, lang))) for v in values),
         }
     if wanted is not None and not answers:
         return json_error("not found", 404)

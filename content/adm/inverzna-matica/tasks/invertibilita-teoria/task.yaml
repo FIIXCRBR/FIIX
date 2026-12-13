@@ -1,0 +1,42 @@
+title:
+  sk: "Kedy je matica invertibilná"
+  uk: "Коли матриця оборотна"
+source: "Materiál ADM 03, príklady 10–13"
+level: A+
+parts:
+- id: a
+  kind: choice
+  prompt:
+    sk: "10) A² + 2A + I = 0. Potom A⁻¹ ="
+    uk: "10) A² + 2A + I = 0. Тоді A⁻¹ ="
+  options: ["−A − 2I", "A + 2I", "neexistuje", "−1/2A"]
+  answer: "−A − 2I"
+  option_labels:
+    uk: ["−A − 2I", "A + 2I", "не існує", "−1/2A"]
+- id: b
+  kind: choice
+  prompt:
+    sk: "11) p(A) = 0, kde p má nenulový konštantný člen c₀. Prečo je A invertibilná?"
+    uk: "11) p(A) = 0, де p має ненульовий вільний член c₀. Чому A оборотна?"
+  options: ["A q(A) = −c₀I, teda A⁻¹ = −1/c₀q(A)", "lebo detA = c₀", "nemusí byť invertibilná"]
+  answer: "A q(A) = −c₀I, teda A⁻¹ = −1/c₀q(A)"
+  option_labels:
+    uk: ["A q(A) = −c₀I, тобто A⁻¹ = −1/c₀q(A)", "бо detA = c₀", "не обов'язково оборотна"]
+- id: c
+  kind: choice
+  prompt:
+    sk: "12) Môže byť A³ = I, ak A nie je invertibilná?"
+    uk: "12) Чи може бути A³ = I, якщо A необоротна?"
+  options: ["nie — z A·A² = I vyplýva A⁻¹ = A²", "áno, napr. nulová matica", "áno, ak je A nečtvorcová"]
+  answer: "nie — z A·A² = I vyplýva A⁻¹ = A²"
+  option_labels:
+    uk: ["ні — з A·A² = I випливає A⁻¹ = A²", "так, напр. нульова матриця", "так, якщо A неквадратна"]
+- id: d
+  kind: choice
+  prompt:
+    sk: "13) Môže mať matica s nulovým riadkom inverznú maticu?"
+    uk: "13) Чи може матриця з нульовим рядком мати обернену?"
+  options: ["nie — AB má pre každé B nulový riadok, takže nikdy nie je I", "áno, ak sú ostatné riadky nenulové", "áno, ak je nulový riadok posledný"]
+  answer: "nie — AB má pre každé B nulový riadok, takže nikdy nie je I"
+  option_labels:
+    uk: ["ні — AB для кожної B має нульовий рядок, тож ніколи не дорівнює I", "так, якщо решта рядків ненульові", "так, якщо нульовий рядок останній"]

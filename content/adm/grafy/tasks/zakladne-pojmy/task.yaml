@@ -1,0 +1,68 @@
+title:
+  sk: "Základné pojmy"
+  uk: "Основні поняття"
+source: "Materiál ADM G1, príklad 1"
+level: B
+parts:
+- id: a
+  kind: text
+  prompt:
+    sk: "rád grafu"
+    uk: "порядок графа"
+  answer: ["6"]
+- id: b
+  kind: text
+  prompt:
+    sk: "veľkosť grafu"
+    uk: "розмір графа"
+  answer: ["7"]
+- id: c
+  kind: multi
+  prompt:
+    sk: "izolované vrcholy"
+    uk: "ізольовані вершини"
+  options: ["A", "B", "C", "D", "E", "F"]
+  answer: ["F"]
+- id: d
+  kind: multi
+  prompt:
+    sk: "vrcholy susedné s D"
+    uk: "вершини, суміжні з D"
+  options: ["A", "B", "C", "D", "E", "F"]
+  answer: ["A", "C", "E"]
+- id: e
+  kind: choice
+  prompt:
+    sk: "typ grafu"
+    uk: "тип графа"
+  options: ["jednoduchý graf", "multigraf (bez slučiek)", "pseudograf", "triviálny graf"]
+  answer: "pseudograf"
+  option_labels:
+    uk: ["простий граф", "мультиграф (без петель)", "псевдограф", "тривіальний граф"]
+- id: f
+  kind: choice
+  prompt:
+    sk: "Ak odstránime slučku, graf bude"
+    uk: "Якщо видалити петлю, граф буде"
+  options: ["jednoduchý graf", "multigraf (bez slučiek)", "pseudograf", "triviálny graf"]
+  answer: "multigraf (bez slučiek)"
+  option_labels:
+    uk: ["простий граф", "мультиграф (без петель)", "псевдограф", "тривіальний граф"]
+- id: g
+  kind: choice
+  prompt:
+    sk: "Je graf súvislý?"
+    uk: "Чи граф зв'язний?"
+  options: ["áno", "nie"]
+  answer: "nie"
+  option_labels:
+    uk: ["так", "ні"]
+- id: h
+  kind: choice
+  prompt:
+    sk: "Je G = (A, ∅) graf?"
+    uk: "Чи є G = (A, ∅) графом?"
+  options: ["áno, graf môže nemať hrany", "nie, chýbajú hrany"]
+  answer: "áno, graf môže nemať hrany"
+  option_labels:
+    uk: ["так, граф може не мати ребер", "ні, бракує ребер"]

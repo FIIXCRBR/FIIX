@@ -1,0 +1,28 @@
+title:
+  sk: "Adjungovaná matica a Cramerovo pravidlo"
+  uk: "Приєднана матриця і правило Крамера"
+source: "Materiál ADM 04"
+level: B
+parts:
+- id: b
+  kind: text
+  prompt: "detA"
+  answer: ["152"]
+- id: d
+  kind: text
+  prompt:
+    sk: "Cramer: det matice sústavy"
+    uk: "Крамер: det матриці системи"
+  answer: ["52"]
+- id: e
+  kind: text
+  prompt: "detA₁"
+  answer: ["156"]
+- id: f
+  kind: text
+  prompt: "detA₂"
+  answer: ["52"]
+- id: g
+  kind: text
+  prompt: "detA₃"
+  answer: ["104"]

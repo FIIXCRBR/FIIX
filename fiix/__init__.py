@@ -18,7 +18,9 @@ def create_app(overrides=None):
 
     from . import admin, auth, views
     from .cli import fiix_cli
-    from .i18n import LANG_NAMES, LANGS, current_lang, js_strings, loc, t
+    from .i18n import LANG_NAMES, LANGS, current_lang, js_strings, loc, t, trainer_strings
+    from .lesson import trainers_in
+    from .trainers import assets as trainer_asset_list
     from .lesson import Renderer
 
     app.register_blueprint(auth.bp)
@@ -29,8 +31,10 @@ def create_app(overrides=None):
     app.before_request(auth.load_user)
 
     # глобальные функции доступны и в макросах, которые рендерятся без контекста (встроенные задачи)
-    app.jinja_env.globals.update(t=t, loc=loc, js_strings=js_strings, csrf_token=auth.csrf_token, LANGS=LANGS,
-                                 LANG_NAMES=LANG_NAMES, THEMES=THEMES)
+    app.jinja_env.globals.update(t=t, loc=loc, current_lang=current_lang, js_strings=js_strings, csrf_token=auth.csrf_token, LANGS=LANGS,
+                                 LANG_NAMES=LANG_NAMES, THEMES=THEMES,
+                                 trainer_strings=trainer_strings, trainers_in=trainers_in,
+                                 trainer_asset_list=trainer_asset_list)
 
     @app.context_processor
     def request_globals():
@@ -42,7 +46,7 @@ def create_app(overrides=None):
     @app.template_filter("md_inline")
     def md_inline(text):
         from markupsafe import Markup
-        return Markup(Renderer(t).md.renderInline(str(text or "")))
+        return Markup(Renderer(t).render_inline(str(text or "")))
 
     @app.errorhandler(400)
     @app.errorhandler(403)

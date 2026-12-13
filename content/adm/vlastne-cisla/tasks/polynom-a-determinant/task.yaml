@@ -1,0 +1,29 @@
+title:
+  sk: "Charakteristický polynóm, determinant, stopa"
+  uk: "Характеристичний многочлен, визначник, слід"
+source: "Materiál ADM 07, príklady 14, 15, 17, 20"
+level: A+
+parts:
+- id: a
+  kind: text
+  prompt: "14 a) p(λ) = λ³ − 2λ² + λ + 5: detA"
+  answer: ["-5", "−5"]
+- id: b
+  kind: text
+  prompt: "14 b) p(λ) = λ⁴ − λ³ + 7: detA"
+  answer: ["7"]
+- id: c
+  kind: text
+  prompt:
+    sk: "15) p(λ) = (λ−1)(λ−3)²(λ−4)³: rozmer matice"
+    uk: "15) p(λ) = (λ−1)(λ−3)²(λ−4)³: розмір матриці"
+  answer: ["6"]
+- id: d
+  kind: choice
+  prompt:
+    sk: "15) Je táto matica invertibilná?"
+    uk: "15) Чи оборотна ця матриця?"
+  options: ["áno — 0 nie je vlastné číslo", "nie", "nedá sa určiť"]
+  answer: "áno — 0 nie je vlastné číslo"
+  option_labels:
+    uk: ["так — 0 не є власним числом", "ні", "визначити неможливо"]

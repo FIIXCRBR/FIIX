@@ -1,0 +1,28 @@
+# Algebra a diskrétna matematika. Lineárna algebra, potom teória grafov; v každom oddiele lekcia + trenažér.
+title:
+  sk: Algebra a diskrétna matematika
+  uk: Алгебра та дискретна математика
+summary:
+  sk: Lineárna algebra a teória grafov. Pri každej téme trenažér, v ktorom počítate krok za krokom sami.
+  uk: Лінійна алгебра й теорія графів. До кожної теми тренажер, де ви самі рахуєте крок за кроком.
+icon: ADM
+order: 20
+units:
+  - matice
+  - linearne-systemy
+  - inverzna-matica
+  - determinanty
+  - transformacie
+  - lu-rozklad
+  - vlastne-cisla
+  - grafy
+  - eulerizacia
+  - hamilton
+  - dijkstra
+  - kostra
+  - prehladavanie
+  - kriticka-cesta
+  - steiner
+  - parovanie
+  - toky
+  - pisomka

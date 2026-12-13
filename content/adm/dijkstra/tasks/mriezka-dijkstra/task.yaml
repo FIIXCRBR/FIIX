@@ -1,0 +1,30 @@
+title:
+  sk: "Mriežka"
+  uk: "Сітка"
+source: "Materiál ADM G4"
+level: B
+parts:
+- id: a
+  kind: text
+  prompt:
+    sk: "dĺžka najkratšej cesty x → y"
+    uk: "довжина найкоротшого шляху x → y"
+  answer: ["12"]
+- id: b
+  kind: text
+  prompt:
+    sk: "najkratšia cesta"
+    uk: "найкоротший шлях"
+  answer: ["x h g f e m y", "x – h – g – f – e – m – y", "x, h, g, f, e, m, y", "x,h,g,f,e,m,y", "x-h-g-f-e-m-y", "xhgfemy", "x–h–g–f–e–m–y"]
+- id: c
+  kind: text
+  prompt:
+    sk: "konečné W(d)"
+    uk: "кінцеве W(d)"
+  answer: ["12"]
+- id: d
+  kind: text
+  prompt:
+    sk: "konečné W(m)"
+    uk: "кінцеве W(m)"
+  answer: ["9"]

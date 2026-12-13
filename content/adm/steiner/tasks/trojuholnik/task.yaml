@@ -1,0 +1,21 @@
+title:
+  sk: "Sieť pre tri body bez merania"
+  uk: "Мережа для трьох точок без вимірювання"
+source: "Materiál ADM G8"
+level: B
+parts:
+- id: a
+  kind: text
+  prompt:
+    sk: "1: obsah S"
+    uk: "1: площа S"
+  answer: ["15"]
+- id: c
+  kind: choice
+  prompt:
+    sk: "2: uhol pri C je"
+    uk: "2: кут при C"
+  options: ["menší ako 120°", "aspoň 120°, Fermatov bod je C"]
+  answer: "aspoň 120°, Fermatov bod je C"
+  option_labels:
+    uk: ["менший за 120°", "щонайменше 120°, точка Ферма – це C"]

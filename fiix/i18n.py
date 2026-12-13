@@ -49,7 +49,62 @@ def js_strings():
     return {key: t(key) for key in JS_KEYS}
 
 
+def _flatten(data, prefix=""):
+    out = {}
+    for k, v in (data or {}).items():
+        key = f"{prefix}{k}"
+        if isinstance(v, dict):
+            out.update(_flatten(v, key + "."))
+        else:
+            out[key] = str(v)
+    return out
+
+
+@lru_cache(maxsize=None)
+def trainer_texts(lang, group=None):
+    """Тексты тренажёров из i18n/trainers/<группа>.<lang>.yaml как {"<группа>.<ключ>": текст}.
+    group=None — все группы."""
+    out = {}
+    for path in sorted((_DIR / "trainers").glob(f"*.{lang}.yaml")):
+        stem = path.name[: -len(f".{lang}.yaml")]
+        if group is None or stem == group:
+            out.update(_flatten(yaml.safe_load(path.read_text(encoding="utf-8")), stem + "."))
+    return out
+
+
+def trainer_strings(groups):
+    """Тексты названных групп на текущем языке (с откатом на sk) — для <script id="trainer-i18n">."""
+    lang = current_lang()
+    out = {}
+    for group in groups:
+        own = trainer_texts(lang, group)
+        out.update({k: own.get(k) or v for k, v in trainer_texts(DEFAULT_LANG, group).items()})
+    return out
+
+
+def bad_keys():
+    """Ключи YAML, которые не строки (yes/no/on/off/true YAML читает как bool): [(файл, ключ)]."""
+    out = []
+
+    def walk(data, path, prefix=""):
+        for k, v in (data or {}).items():
+            if not isinstance(k, str):
+                out.append((path, f"{prefix}{k}"))
+            if isinstance(v, dict):
+                walk(v, path, f"{prefix}{k}.")
+
+    for path in sorted(_DIR.glob("*.yaml")) + sorted((_DIR / "trainers").glob("*.yaml")):
+        walk(yaml.safe_load(path.read_text(encoding="utf-8")), path.relative_to(_DIR.parent).as_posix())
+    return out
+
+
 def missing_keys():
-    """Ключи, которые есть в sk, но не переведены в остальных языках."""
-    base = set(strings(DEFAULT_LANG))
-    return {lang: sorted(base - set(strings(lang))) for lang in LANGS if lang != DEFAULT_LANG}
+    """Ключи, которые есть в sk, но не переведены в остальных языках (UI и тренажёры)."""
+    out = {}
+    for lang in LANGS:
+        if lang == DEFAULT_LANG:
+            continue
+        ui = sorted(set(strings(DEFAULT_LANG)) - set(strings(lang)))
+        tr = sorted(set(trainer_texts(DEFAULT_LANG)) ^ set(trainer_texts(lang)))
+        out[lang] = ui + [f"trainers:{k}" for k in tr]
+    return out

@@ -1,0 +1,33 @@
+title:
+  sk: "Gale–Shapley: príklad"
+  uk: "Гейл–Шеплі: приклад"
+source: "Materiál ADM G10"
+level: B
+parts:
+- id: a
+  kind: choice
+  prompt:
+    sk: "Ponuky dávajú muži. Partner Anne:"
+    uk: "Пропозиції роблять чоловіки. Партнер Anne:"
+  options: ["R", "S", "T", "W"]
+  answer: "R"
+- id: b
+  kind: choice
+  prompt:
+    sk: "Ponuky dávajú muži. Partner Diany:"
+    uk: "Пропозиції роблять чоловіки. Партнер Diana:"
+  options: ["R", "S", "T", "W"]
+  answer: "T"
+- id: c
+  kind: text
+  prompt:
+    sk: "Koľko kôl má algoritmus, keď ponuky dávajú muži?"
+    uk: "Скільки раундів має алгоритм, коли пропозиції роблять чоловіки?"
+  answer: ["3"]
+- id: d
+  kind: choice
+  prompt:
+    sk: "Ponuky dávajú ženy. Partner Diany:"
+    uk: "Пропозиції роблять жінки. Партнер Diana:"
+  options: ["R", "S", "T", "W"]
+  answer: "R"

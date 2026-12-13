@@ -1,0 +1,37 @@
+title:
+  sk: "K₅: najlacnejšia hrana"
+  uk: "K₅: найдешевше ребро"
+source: "Materiál ADM G3"
+level: B
+parts:
+- id: a
+  kind: choice
+  prompt:
+    sk: "prvá zamietnutá hrana"
+    uk: "перше відкинуте ребро"
+  options: ["B–E (5)", "B–C (13)", "D–E (15)", "A–D (16)"]
+  answer: "B–E (5)"
+- id: b
+  kind: text
+  prompt:
+    sk: "hamiltonovská cesta (po n − 1 hranách)"
+    uk: "гамільтонів шлях (після n − 1 ребер)"
+  answer: ["C E A B D", "C – E – A – B – D", "C, E, A, B, D", "C,E,A,B,D", "C-E-A-B-D", "CEABD", "C–E–A–B–D"]
+- id: c
+  kind: text
+  prompt:
+    sk: "váha cesty"
+    uk: "вага шляху"
+  answer: ["23"]
+- id: d
+  kind: text
+  prompt:
+    sk: "hamiltonovská kružnica"
+    uk: "гамільтонів цикл"
+  answer: ["A B D C E", "A – B – D – C – E", "A, B, D, C, E", "A,B,D,C,E", "A-B-D-C-E", "ABDCE", "A–B–D–C–E"]
+- id: e
+  kind: text
+  prompt:
+    sk: "váha kružnice"
+    uk: "вага циклу"
+  answer: ["40"]

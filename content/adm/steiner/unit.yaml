@@ -1,0 +1,11 @@
+title:
+  sk: "Fermatov bod a Steinerova sieť"
+  uk: "Точка Ферма й мережа Штейнера"
+summary:
+  sk: "Najkratšia sieť, Fermatov bod trojuholníka, Steinerova sieť (1. iterácia)."
+  uk: "Найкоротша мережа, точка Ферма трикутника, мережа Штейнера (1-ша ітерація)."
+sources:
+- "Materiál ADM G8: Steinerova sieť"
+tasks:
+- styri-body
+- trojuholnik

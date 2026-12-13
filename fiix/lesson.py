@@ -6,6 +6,8 @@
     ::: cards [название]      тренажёр-карточки: строки `лицевая сторона | обратная сторона`
     ::: task <id>             встроенная задача (одна строка, без закрывающего :::)
     ::: audio <файл>          аудиоплеер для файла из папки media/ (одна строка)
+    ::: trainer <имя> [k=v]   интерактивный тренажёр (одна строка), имена в TRAINERS
+    [[1 2 | 3; 4 5 | 6]]      матрица в строке текста: строки через `;`, `|` отделяет правую часть
 
 Файлы раздела и задачи лежат в их папке media/ и указываются как `media/obrazok.png`; renderer
 переписывает такие ссылки в абсолютные (base), чтобы они работали и во встроенных задачах.
@@ -25,7 +27,11 @@ SLOT = "FIIXSLOT{}X"
 SLOT_RE = re.compile(r"(?:<p>)?FIIXSLOT(\d+)X(?:</p>)?")
 OPTION = re.compile(r"^\s*[-*]\s+\[([ xX])\]\s+(.*)$")
 BOXES = ("tip", "note")
-SINGLE_LINE = ("task", "audio")
+SINGLE_LINE = ("task", "audio", "trainer")
+from .trainers import TRAINERS
+MATRIX = re.compile(r"\[\[(.+?)\]\]")
+INLINE_SLOT = "FIIXINL{}X"
+INLINE_SLOT_RE = re.compile(r"FIIXINL(\d+)X")
 MEDIA_ATTR = re.compile(r'\b(src|href)="(?:\./)?media/')
 MEDIA_REF = re.compile(r"(?<![\w/.-])media/([^\s)\"'<>]+)")
 MEDIA_EXT = {".png", ".jpg", ".jpeg", ".gif", ".svg", ".webp", ".mp3", ".ogg", ".wav", ".m4a"}
@@ -71,6 +77,7 @@ class Renderer:
         # слоты могут содержать слоты (вложенные блоки), поэтому подставляем до неподвижной точки
         for _ in range(10):
             new = SLOT_RE.sub(lambda m: self.slots[int(m.group(1))], out)
+            new = INLINE_SLOT_RE.sub(lambda m: self.slots[int(m.group(1))], new)
             if new == out:
                 break
             out = new
@@ -90,12 +97,13 @@ class Renderer:
                 fence = None if fence == f.group(1) else (fence or f.group(1))
             m = OPEN.match(line) if fence is None else None
             if not m:
-                out.append(line)
+                out.append(self._inline_matrices(line) if fence is None and not f else line)
                 i += 1
                 continue
             name, arg = m.group(1), (m.group(2) or "").strip()
             if name in SINGLE_LINE:
-                out.append(self._slot(self._task(arg) if name == "task" else self._audio(arg)))
+                single = {"task": self._task, "audio": self._audio, "trainer": self._trainer}[name]
+                out.append(self._slot(single(arg)))
                 i += 1
                 continue
             body, i = self._collect(lines, i + 1, name)
@@ -130,8 +138,40 @@ class Renderer:
             return self._cards(arg, body)
         raise LessonError(f"neznámy blok '::: {name}'")
 
+    def render_inline(self, text):
+        """Одна строка без абзаца (подписи, варианты): Markdown inline + матрицы [[...]]."""
+        out = self.md.renderInline(self._inline_matrices(text))
+        return INLINE_SLOT_RE.sub(lambda m: self.slots[int(m.group(1))], out)
+
     def render_inner(self, text):
         return self._media(self.md.render(self._blocks(text)))
+
+    def _inline_matrices(self, line):
+        """[[...]] вне `кода` -> матрица (HTML через слот, чтобы Markdown её не трогал)."""
+        if "[[" not in line:
+            return line
+        parts = line.split("`")
+        for k in range(0, len(parts), 2):
+            parts[k] = MATRIX.sub(lambda m: self._inline_slot(matrix_html(m.group(1))), parts[k])
+        return "`".join(parts)
+
+    def _inline_slot(self, html_text):
+        self.slots.append(html_text)
+        return INLINE_SLOT.format(len(self.slots) - 1)
+
+    def _trainer(self, arg):
+        name, *opts = arg.split()
+        if name not in TRAINERS:
+            raise LessonError(f"neznámy tréner '{name}' (známe: {', '.join(TRAINERS)})")
+        data = {}
+        for opt in opts:
+            key, sep, value = opt.partition("=")
+            if not sep or not re.fullmatch(r"[a-z]+", key) or not value:
+                raise LessonError(f"trainer {name}: parameter '{opt}' nemá tvar kľúč=hodnota")
+            data[key] = value
+        attrs = "".join(f' data-opt-{k}="{html.escape(v)}"' for k, v in data.items())
+        return (f'<div class="trainer" data-trainer="{name}"{attrs}>'
+                f'<p class="muted">{self.t("trainer.needs_js")}</p></div>')
 
     def _audio(self, arg):
         if not arg:
@@ -164,7 +204,7 @@ class Renderer:
         name = f"quiz{self.quiz_no}"
         items = "".join(
             f'<li><label class="quiz-option" data-ok="{int(ok)}">'
-            f'<input type="{kind}" name="{name}"> <span>{self.md.renderInline(text)}</span></label></li>'
+            f'<input type="{kind}" name="{name}"> <span>{self.md.renderInline(self._inline_matrices(text))}</span></label></li>'
             for ok, text in options
         )
         hint = self.t("quiz.pick_many") if kind == "checkbox" else ""
@@ -210,6 +250,56 @@ class Renderer:
                            f' data-back-label="{html.escape(self.t("cards.back"))}">'
                            f'<div class="quiz-label">{label}</div>'
                            f'<ol class="cards-list">{items}</ol>{stage}</section>')
+
+def _cell(text):
+    """Ячейка матрицы: минус как −, дробь a/b как маленькая дробь."""
+    text = text.replace("-", "−")
+    m = re.fullmatch(r"(−?)([^/\s]+)/([^/\s]+)", text)
+    if m:
+        return (f'{m.group(1)}<span class="fr"><span>{html.escape(m.group(2))}</span>'
+                f'<span>{html.escape(m.group(3))}</span></span>')
+    return html.escape(text)
+
+
+def matrix_html(body):
+    rows = [r.split() for r in body.split(";")]
+    rows = [r for r in rows if r]
+    if not rows:
+        raise LessonError("matica [[ ]] je prázdna")
+    bar = None
+    grid = []
+    for r in rows:
+        cells = [c for c in r if c != "|"]
+        if "|" in r:
+            pos = r.index("|")
+            if bar not in (None, pos):
+                raise LessonError(f"matica [[{body}]]: zvislá čiara nie je v každom riadku na rovnakom mieste")
+            bar = pos
+        grid.append(cells)
+    cols = len(grid[0])
+    if any(len(r) != cols for r in grid):
+        raise LessonError(f"matica [[{body}]]: riadky majú rôzny počet prvkov")
+    cells = "".join(
+        f'<span class="mx-c{" mx-bar" if bar is not None and j == bar else ""}">{_cell(c)}</span>'
+        for r in grid for j, c in enumerate(r))
+    return f'<span class="mx" role="math" style="--mx-cols:{cols}">{cells}</span>'
+
+
+TRAINER_RE = re.compile(r'data-trainer="([a-z0-9-]+)"')
+
+
+def trainers_in(*html_parts):
+    """Имена тренажёров в готовом HTML (по порядку, без повторов) — какие скрипты подключить."""
+    names = []
+    for part in html_parts:
+        for name in TRAINER_RE.findall(str(part or "")):
+            if name not in names:
+                names.append(name)
+        # obrázky grafov zo staršieho projektu (<div class="tgw">…) kreslí ten istý skript
+        if 'class="tgw' in str(part or "") and "graf" not in names:
+            names.append("graf")
+    return names
+
 
 def render_markdown(text, t, embed_task=None, base=None):
     return Renderer(t, embed_task, base).render(text)

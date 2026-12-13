@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% import "_macros.html" as m %}
+{% block head %}{{ m.trainer_assets(trainers_in(lesson)) }}{% endblock %}
 {% block title %}{{ loc(unit.title) }}{% endblock %}
 {% block main_class %}page page-with-rail{% endblock %}
 {% block crumbs %}{{ m.crumbs([(url_for('main.subject', subj_id=subject.id), loc(subject.title)), (None, loc(unit.title))]) }}{% endblock %}

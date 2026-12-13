@@ -1,0 +1,16 @@
+title:
+  sk: "Inverzná matica"
+  uk: "Обернена матриця"
+summary:
+  sk: "Vlastnosti operácií, inverzná matica, elementárne matice, výpočet inverzie elimináciou [A | I]."
+  uk: "Властивості операцій, обернена матриця, елементарні матриці, обчислення оберненої виключенням [A | I]."
+sources:
+- "Materiál ADM 03: inverzná matica"
+tasks:
+- komutujuce-matice
+- zjednodusenie
+- elementarne-matice
+- polynom-a-rozklad
+- vzorce-pre-matice
+- invertibilita-teoria
+- matica-5x5

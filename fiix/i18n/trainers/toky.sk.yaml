@@ -1,0 +1,61 @@
+# Trenažér: Fordov–Fulkersonov algoritmus (maximálny tok).
+title: Maximálny tok – Ford–Fulkerson cestu po ceste
+hint: "Hrana má zápis <b>f/c</b> (tok/kapacita). Zapíšte hornú hranicu toku, potom zväčšujúce cesty: vrcholy oddeľte medzerou (<code>s a d t</code>). Smer hrany (→ dopredu, ← dozadu) sa určí sám. Po každej ceste sa sieť prekreslí podľa vášho toku."
+net: Sieť
+gen: náhodná sieť
+vzor1: "Vzor 1: 7 vrcholov, |f| = 78"
+vzor2: "Vzor 2: tok menší ako hranica"
+task: "Nájdite maximálny tok zo zdroja <b>s</b> do výpustu <b>t</b>. Na začiatku je tok všade 0."
+s1: 1. Horná hranica
+bound: horná hranica
+bound_label: "0 ≤ |f| ≤ min{c⁺(s), c⁻(t)} ="
+s2: 2. Zväčšujúce cesty
+s2_help: "Hrana dopredu (u → v) sa dá použiť, ak c − f > 0; hrana proti smeru (u ← v), ak f > 0. c(p) je najmenšia z týchto rezerv. Na hranách dopredu sa tok zvýši o c(p), na hranách dozadu zníži."
+add: + ďalšia cesta
+remove: − posledná cesta
+s3: 3. Záver
+no_more: Ďalšia zväčšujúca cesta neexistuje.
+max: maximálny tok
+max_label: "Maximálny tok |f| ="
+cut: rez
+cut_label: "Minimálny rez (hrany s → strana t):"
+cut_ph: napr. sd, bt
+bound_empty: Doplňte hornú hranicu toku.
+bound_bad: Horná hranica nesedí.
+err_empty: "Cesta {k}: nie je zapísaná."
+err_ends: "Cesta {k}: musí začínať v s a končiť v t."
+err_repeat: "Cesta {k}: vrchol sa opakuje."
+err_vertex: "Cesta {k}: vrchol {x} v sieti nie je."
+err_edge: "Cesta {k}: medzi {x} a {y} nie je hrana."
+err_full: "Cesta {k}: hranu medzi {x} a {y} nemožno použiť (dopredu je plná, dozadu bez toku)."
+cp_empty: "Cesta {k}: doplňte c(p)."
+cp_bad: "Cesta {k}: c(p) nesedí."
+f_empty: "Cesta {k}: doplňte |f|."
+f_bad: "Cesta {k}: |f| nesedí."
+more_paths: Ešte existuje zväčšujúca cesta, tok nie je maximálny.
+tick_end: Potvrďte, že ďalšia zväčšujúca cesta neexistuje.
+not_end: Ďalšia zväčšujúca cesta ešte existuje.
+max_empty: Doplňte maximálny tok.
+max_bad: Maximálny tok nesedí.
+cut_empty: Doplňte minimálny rez.
+cut_syntax: "Hrana {e} v sieti nie je (píšte napr. sd)."
+cut_sep: Tieto hrany neoddelia s od t.
+cut_cap: "Rez má kapacitu {cap}, minimálny rez má kapacitu rovnú maximálnemu toku."
+goal_done: Všetko je vyplnené, skontrolujte riešenie.
+goal_bound: "Sčítajte kapacity hrán zo zdroja (c⁺(s)) a hrán do výpustu (c⁻(t)). Tok nemôže byť väčší ako menší z týchto súčtov."
+goal_path: "Ešte existuje zväčšujúca cesta. Jedna začína hranou s → {x}."
+goal_nopath: Zväčšujúca cesta už neexistuje.
+goal_cp: "c(p) je minimum rezerv na ceste: pri hrane dopredu c − f, pri hrane dozadu f."
+goal_f: "Nové |f| = predchádzajúce |f| + c(p)."
+goal_tick: Hľadajte cestu z s, kde každá hrana má rezervu. Ak sa do t dostať nedá, tok je maximálny. Zaškrtnite to.
+goal_max: Maximálny tok je |f| po poslednej ceste.
+goal_cut: "Vyznačte vrcholy, do ktorých sa z s ešte dá dostať po hranách s rezervou. Rez tvoria hrany z nich von. Všetky sú plné a ich kapacity dávajú spolu |f|."
+sol_bound: "Horná hranica: c⁺(s) = {out}, c⁻(t) = {in} → 0 ≤ |f| ≤ <b>{b}</b>."
+sol_verify: "Overenie: v každom vnútornom vrchole sa prítok rovná odtoku (f⁻(v) = f⁺(v)):"
+sol_cut: "Z s sa po hranách s rezervou dostaneme do {{S}}. Rez: {cut} = <b>{v}</b> = |f|, tok je teda maximálny."
+tip1: "Začnite hornou hranicou: ak ju tok dosiahne, viete hneď, že je maximálny."
+tip2: "Pri hľadaní cesty si pri každej hrane pýtajte: dopredu ešte niečo pustí (c − f > 0)? Dozadu sa dá niečo vrátiť (f > 0)?"
+tip3: "Hrana proti smeru neznamená, že tok tečie dozadu. Časť toku z tejto hrany sa presmeruje inou cestou."
+tip4: "Po každej ceste prepíšte hodnoty f na všetkých hranách cesty. Väčšina chýb vzniká v starých číslach."
+tip5: "Na konci si overte zákon zachovania: v každom vrchole okrem s a t vtečie toľko, koľko vytečie."
+tip6: "Keď je tok menší ako horná hranica, dokážte maximálnosť rezom: hrany z vrcholov dosiahnuteľných z s do ostatných musia byť plné a ich súčet je |f|."

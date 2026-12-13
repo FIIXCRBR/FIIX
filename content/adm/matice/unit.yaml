@@ -1,0 +1,15 @@
+title:
+  sk: "Vektory a matice"
+  uk: "Вектори й матриці"
+summary:
+  sk: "Operácie s maticami, transpozícia, stopa, násobenie matíc, špeciálne matice."
+  uk: "Дії з матрицями, транспонування, слід, множення матриць, спеціальні матриці."
+sources:
+- "Materiál ADM 01: vektory a matice"
+tasks:
+- stopa
+- nasobenie
+- typy-matic
+- komutativnost
+- rovnosti
+- vlastnosti-sucinu

@@ -1,0 +1,13 @@
+title:
+  sk: "Párovanie a stabilné párovanie"
+  uk: "Паросполучення й стабільне паросполучення"
+summary:
+  sk: "Bipartitné grafy, maximálne párovanie, augmentujúca cesta, Hallova veta, Gale–Shapleyho algoritmus. Na skúške."
+  uk: "Двочасткові графи, максимальне паросполучення, збільшувальний шлях, теорема Холла, алгоритм Гейла–Шеплі. Є на іспиті."
+sources:
+- "Materiál ADM G10: párovanie"
+- "Materiál ADM: párovanie s preferenciami, s. 6–10"
+tasks:
+- augmentujuca-cesta
+- gale-shapley
+- hall

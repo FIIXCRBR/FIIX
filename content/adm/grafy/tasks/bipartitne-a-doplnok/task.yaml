@@ -1,0 +1,51 @@
+title:
+  sk: "Bipartitnosť a doplnok"
+  uk: "Дводольність і доповнення"
+source: "Materiál ADM G1"
+level: A+
+parts:
+- id: a
+  kind: text
+  prompt:
+    sk: "Najviac koľko hrán má jednoduchý bipartitný graf s 10 vrcholmi?"
+    uk: "Щонайбільше скільки ребер має простий дводольний граф з 10 вершинами?"
+  answer: ["25"]
+- id: b
+  kind: text
+  prompt:
+    sk: "Jednoduchý graf so 6 vrcholmi má o 3 hrany viac ako jeho doplnok. Koľko hrán má?"
+    uk: "Простий граф із 6 вершинами має на 3 ребра більше, ніж його доповнення. Скільки в нього ребер?"
+  answer: ["9"]
+- id: c
+  kind: text
+  prompt:
+    sk: "Koľko rôznych jednoduchých grafov existuje na 4 pevne označených vrcholoch?"
+    uk: "Скільки різних простих графів існує на 4 фіксовано позначених вершинах?"
+  answer: ["64"]
+- id: d
+  kind: multi
+  prompt:
+    sk: "Ktoré grafy sú bipartitné?"
+    uk: "Які графи дводольні?"
+  options: ["cyklus C₇", "kocka (8 vrcholov, 12 hrán)", "hviezda K_(1,5)", "K₃"]
+  answer: ["kocka (8 vrcholov, 12 hrán)", "hviezda K_(1,5)"]
+  option_labels:
+    uk: ["цикл C₇", "куб (8 вершин, 12 ребер)", "зірка K_(1,5)", "K₃"]
+- id: e
+  kind: choice
+  prompt:
+    sk: "Doplnok cyklu C₅ je"
+    uk: "Доповнення циклу C₅ — це"
+  options: ["opäť C₅", "K₅", "dva trojuholníky", "K_(2,3)"]
+  answer: "opäť C₅"
+  option_labels:
+    uk: ["знову C₅", "K₅", "два трикутники", "K_(2,3)"]
+- id: f
+  kind: choice
+  prompt:
+    sk: "Je K_(2,n) planárny pre každé n?"
+    uk: "Чи K_(2,n) планарний для кожного n?"
+  options: ["áno", "nie, od n = 3"]
+  answer: "áno"
+  option_labels:
+    uk: ["так", "ні, від n = 3"]

@@ -1,0 +1,31 @@
+title:
+  sk: "Kruskal aj Prim"
+  uk: "Крускал і Прим"
+source: "Materiál ADM G5"
+level: B
+parts:
+- id: a
+  kind: text
+  prompt:
+    sk: "váha minimálnej kostry"
+    uk: "вага мінімального остова"
+  answer: ["28"]
+- id: b
+  kind: text
+  prompt:
+    sk: "počet hrán kostry"
+    uk: "кількість ребер остова"
+  answer: ["9"]
+- id: c
+  kind: choice
+  prompt:
+    sk: "prvá hrana, ktorú Kruskal zamietne (cyklus)"
+    uk: "перше ребро, яке Крускал відкидає (цикл)"
+  options: ["ae (4)", "de (5)", "gy (5)", "xb (4)"]
+  answer: "ae (4)"
+- id: d
+  kind: text
+  prompt:
+    sk: "Prim s koreňom x: poradie, v akom pribúdajú vrcholy do T"
+    uk: "Прим із коренем x: порядок, у якому вершини додаються до T"
+  answer: ["x a f e b g d h y c", "x – a – f – e – b – g – d – h – y – c", "x, a, f, e, b, g, d, h, y, c", "x,a,f,e,b,g,d,h,y,c", "x-a-f-e-b-g-d-h-y-c", "xafebgdhyc", "x–a–f–e–b–g–d–h–y–c"]

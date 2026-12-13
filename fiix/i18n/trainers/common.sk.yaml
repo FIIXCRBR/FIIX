@@ -1,0 +1,11 @@
+# Spoločné texty trenažérov.
+trainer: Trenažér
+tips: Rady k riešeniu
+level: Úroveň
+check: Skontrolovať
+hint: Kam ďalej?
+solution: Riešenie
+new: Nový príklad
+all_ok: Všetko správne!
+fix: "Treba opraviť:"
+cell: "riadok {i}, stĺpec {j}"

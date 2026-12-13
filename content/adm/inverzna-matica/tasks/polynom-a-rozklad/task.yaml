@@ -1,0 +1,20 @@
+title:
+  sk: "Rozklad polynómu matice"
+  uk: "Розклад многочлена від матриці"
+source: "Materiál ADM 03, príklady 8"
+level: A+
+parts:
+- id: a
+  kind: choice
+  prompt:
+    sk: "Na čom dôkaz stojí?"
+    uk: "На чому тримається доведення?"
+  options: ["mocniny A a I navzájom komutujú, takže súčin roznásobíme ako pri číslach", "A musí byť invertibilná", "A musí byť diagonálna"]
+  answer: "mocniny A a I navzájom komutujú, takže súčin roznásobíme ako pri číslach"
+  option_labels:
+    uk: ["степені A і I комутують між собою, тож добуток розкриваємо як для чисел", "A має бути оборотною", "A має бути діагональною"]
+- id: b
+  kind: choice
+  prompt: "(A+3I)(A−3I) ="
+  options: ["A² − 9I", "A² − 9", "A² + 6A − 9I"]
+  answer: "A² − 9I"

@@ -1,0 +1,22 @@
+title:
+  sk: "Overenie vlastného vektora"
+  uk: "Перевірка власного вектора"
+source: "Materiál ADM 07, príklad 8"
+level: B
+parts:
+- id: a
+  kind: text
+  prompt: "[[1 2; 3 2]], x = [[1 −1]]ᵀ: λ ="
+  answer: ["-1", "−1"]
+- id: b
+  kind: text
+  prompt: "[[4 0 1; 2 3 2; 1 0 4]], x = [[1 2 1]]ᵀ: λ ="
+  answer: ["5"]
+- id: c
+  kind: text
+  prompt: "[[5 −1; 1 3]], x = [[1 1]]ᵀ: λ ="
+  answer: ["4"]
+- id: d
+  kind: text
+  prompt: "[[2 −1 −1; −1 2 −1; −1 −1 2]], x = [[1 1 1]]ᵀ: λ ="
+  answer: ["0"]

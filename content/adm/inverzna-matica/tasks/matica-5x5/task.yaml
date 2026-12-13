@@ -1,0 +1,21 @@
+title:
+  sk: "Invertibilita pre ľubovoľné konštanty"
+  uk: "Оборотність для будь-яких сталих"
+source: "Materiál ADM 03, príklady 28"
+level: A+
+parts:
+- id: a
+  kind: text
+  prompt:
+    sk: "detA = (výraz v a, …, h)"
+    uk: "detA = (вираз від a, …, h)"
+  answer: ["0"]
+- id: b
+  kind: choice
+  prompt:
+    sk: "Záver"
+    uk: "Висновок"
+  options: ["detA je súčin nenulových čísel, teda ≠ 0 a A je invertibilná", "A je singulárna, lebo má veľa núl"]
+  answer: "detA je súčin nenulových čísel, teda ≠ 0 a A je invertibilná"
+  option_labels:
+    uk: ["detA — добуток ненульових чисел, тобто ≠ 0, і A оборотна", "A вироджена, бо має багато нулів"]

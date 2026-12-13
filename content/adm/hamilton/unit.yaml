@@ -1,0 +1,15 @@
+title:
+  sk: "Hamiltonovské grafy a obchodný cestujúci"
+  uk: "Гамільтонові графи й задача комівояжера"
+summary:
+  sk: "Hamiltonovská kružnica, Diracova veta, problém obchodného cestujúceho, heuristiky."
+  uk: "Гамільтонів цикл, теорема Дірака, задача комівояжера, евристики."
+sources:
+- "Materiál ADM G3: hamiltonovské grafy"
+- "Materiál ADM: príprava na písomku z grafov"
+tasks:
+- k4-hruba-sila
+- k5-nn
+- k5-cheapest-link
+- k5-insertion
+- podmienky

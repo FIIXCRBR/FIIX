@@ -180,6 +180,18 @@ class _Loader:
                     self.issue("error", path, f"pole '{key}' nemá jazyk '{lang}'")
         return value
 
+    @staticmethod
+    def part_texts(raw):
+        """Texty časti, ktoré sa renderujú (zadanie, možnosti, ich preklady)."""
+        prompt = raw.get("prompt")
+        texts = list(prompt.values()) if isinstance(prompt, dict) else [prompt]
+        texts += list(raw.get("options") or [])
+        labels = raw.get("option_labels")
+        if isinstance(labels, dict):
+            for items in labels.values():
+                texts += list(items) if isinstance(items, list) else []
+        return [str(t) for t in texts if t is not None]
+
     def text_files(self, folder, stem, required=True):
         sk = folder / f"{stem}.{DEFAULT_LANG}.md"
         if not sk.exists():
@@ -337,6 +349,11 @@ class _Loader:
                 self.localized(path, raw, "prompt")
             for msg in answers.validate_part(raw):
                 self.issue("error", path, f"časť '{pid}': {msg}")
+            for text in self.part_texts(raw):
+                try:
+                    Renderer(lambda key: key).render_inline(text)
+                except LessonError as exc:
+                    self.issue("error", path, f"časť '{pid}': {exc}")
             parts.append(dict(raw, id=pid))
         if not parts:
             self.issue("error", path, "úloha nemá žiadne časti (parts)")

@@ -1,0 +1,1 @@
+Rozhodnite podľa nutných podmienok a Diracovej vety.

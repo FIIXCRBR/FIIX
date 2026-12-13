@@ -1,0 +1,36 @@
+title:
+  sk: "Z h do a"
+  uk: "З h в a"
+source: "Materiál ADM G4, vzorová písomka, úloha 4"
+level: B
+parts:
+- id: a
+  kind: text
+  prompt:
+    sk: "dĺžka najkratšej cesty h → a"
+    uk: "довжина найкоротшого шляху h → a"
+  answer: ["11"]
+- id: b
+  kind: text
+  prompt:
+    sk: "najkratšia cesta"
+    uk: "найкоротший шлях"
+  answer: ["h g e a", "h – g – e – a", "h, g, e, a", "h,g,e,a", "h-g-e-a", "hgea", "h–g–e–a"]
+- id: c
+  kind: text
+  prompt:
+    sk: "poradie, v akom sa vrcholy fixujú"
+    uk: "порядок, у якому фіксуються вершини"
+  answer: ["h y g d e c f a b x", "h – y – g – d – e – c – f – a – b – x", "h, y, g, d, e, c, f, a, b, x", "h,y,g,d,e,c,f,a,b,x", "h-y-g-d-e-c-f-a-b-x", "hygdecfabx", "h–y–g–d–e–c–f–a–b–x"]
+- id: d
+  kind: text
+  prompt:
+    sk: "konečné W(x)"
+    uk: "кінцеве W(x)"
+  answer: ["13"]
+- id: e
+  kind: text
+  prompt:
+    sk: "počet riadkov tabuľky"
+    uk: "кількість рядків таблиці"
+  answer: ["10"]

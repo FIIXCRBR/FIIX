@@ -1,0 +1,24 @@
+title:
+  sk: "Optická sieť medzi mestami"
+  uk: "Оптична мережа між містами"
+source: "Materiál ADM G5"
+level: B
+parts:
+- id: a
+  kind: text
+  prompt:
+    sk: "dĺžka siete v km"
+    uk: "довжина мережі в км"
+  answer: ["108"]
+- id: b
+  kind: text
+  prompt:
+    sk: "náklady v €"
+    uk: "витрати в €"
+  answer: ["1620000"]
+- id: c
+  kind: text
+  prompt:
+    sk: "počet káblov (hrán)"
+    uk: "кількість кабелів (ребер)"
+  answer: ["5"]

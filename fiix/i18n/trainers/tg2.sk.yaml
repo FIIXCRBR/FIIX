@@ -1,0 +1,196 @@
+# Texty trenažérov teórie grafov (tg2); {p0}, {p1} … dopĺňa JS.
+s001: Najbližší sused (nearest neighbor)
+s002: Najlacnejšia hrana (cheapest link)
+s003: Najbližšie vloženie (nearest insertion)
+s004: 'Z <b>{p0}</b> k nenavštíveným: '
+s005: Všetky vrcholy sú navštívené → uzavrieme kružnicu hranou <b>{p0}{p1} ({p2})</b>
+s006: 3. hrana vo vrchole
+s007: predčasná kružnica
+s008: ' → n − 1 hrán = hamiltonovská cesta'
+s009: ' → kružnica je uzavretá'
+s010: 'Najlacnejšia hrana: <b>{p0}{p1} ({p2})</b>'
+s011: ' → trojuholník <b>{p0}{p1}{p2}</b>'
+s012: 'Najmenší prírastok: {p0}{p1} + {p1}{p2} − {p0}{p2} = {p3} + {p4} − {p5} = {p6} → vložíme <b>{p1}</b> medzi {p0} a {p2}'
+s013: režim prečiarknutia
+s014: Vymazať
+s015: kružnica
+s016: váha
+s017: cesta
+s018: Tabuľka váh (prejdite myšou po hrane, váhe alebo bunke)
+s019: štart
+s020: krok
+s021: Kružnica
+s022: Cesta
+s023: '{p0}: nesprávne kroky {p1} z {p2}'
+s024: '{p0}: kružnica nesedí'
+s025: '{p0}: váha kružnice nesedí'
+s026: '{p0}: cesta nesedí'
+s027: '{p0}: váha cesty nesedí'
+s028: 1. stĺpec
+s029: 2. stĺpec
+s030: Nové váhy
+s031: 'Body: {p0}. Najprv nájdeme minimálnu kostru (Kruskal) – vzdialenosť bodov je √(Δx² + Δy²).'
+s032: 'Kruskal: '
+s033: Kostra
+s034: (iný uhol trojuholníka ≥ 120°) ✗
+s035: . Žiadny uhol nie je menší ako 120°, kostra sa nedá skrátiť.
+s036: 'Uhly medzi hranami kostry v jednom vrchole: {p0}. Vyberieme trojuholník <b>{p1}{p2}{p3}</b>, v ňom bude Fermatov bod.'
+s037: Na strane {p0}{p1} zostrojíme rovnostranný trojuholník smerom von (od {p2}); nový vrchol {p1}' ≈ [{p3}; {p4}]. Spojíme {p1}' s protiľahlým vrcholom {p2}.
+s038: To isté na strane {p0}{p1} (vrchol {p1}'), spojíme {p1}' s {p2}. Priesečník je <b>Fermatov bod F ≈ [{p3}; {p4}]</b>; z neho vidno každú stranu pod uhlom 120°.
+s039: 'Hrany {p0}{p1} a {p0}{p2} nahradíme hranami do F: {p3}; spolu {p4} (= |{p1}''{p2}| = {p5}). Predtým {p6}, úspora {p7}.<br><b>Steinerova sieť po 1. iterácii = {p8} − {p7} = {p9}</b>'
+s040: Nové body
+s041: Dĺžka minimálnej kostry
+s042: Vrchol, v ktorom sa stretnú vybrané hrany
+s043: Sieť v trojuholníku cez F
+s044: Steinerova sieť po 1. iterácii
+s045: 'Body {p0} (súradnice v cm). Nájdite minimálnu kostru, potom urobte 1. iteráciu Steinerovej siete: v trojuholníku s uhlom menším ako 120° nájdite Fermatov bod F a vypočítajte novú dĺžku siete (na 2 desatinné miesta).'
+s046: dĺžka kostry nesedí
+s047: vrchol nesedí
+s048: dĺžka siete v trojuholníku nesedí
+s049: dĺžka Steinerovej siete nesedí
+s050: Začneme s párovaním M = {{p0}}. U = nesaturované vrcholy z X = {{p1}}.
+s051: Z vrcholu <b>{p0}</b> (N({p0}) = {{p1}}) nevedie žiadna striedavá cesta do nesaturovaného vrcholu → {p0} zostane nesaturovaný.
+s052: 'Vrchol <b>{p0}</b>: sused {p1} je nesaturovaný → pridáme hranu {p0}{p1}.'
+s053: 'Vrchol <b>{p0}</b>: striedavá (augmentujúca) cesta <b>{p1}</b> – hrany mimo M a v M sa striedajú, koniec {p2} je nesaturovaný. Vymeníme ich → párovanie sa zväčší o 1.'
+s054: 'Hotovo: maximálne párovanie má <b>{p0}</b> hrán: {{p1}}. {p2}'
+s055: Existuje X-matching?
+s056: áno
+s057: nie
+s058: Klikaním na hrany vytvorte <b>maximálne párovanie</b> (žiadne dve hrany nemajú spoločný vrchol, hrán je čo najviac). Rozhodnite, či existuje X-matching (Hallova veta).
+s059: 'Vybraté hrany: <b>{p0}</b>'
+s060: dve vybraté hrany majú spoločný vrchol – to nie je párovanie
+s061: párovanie sa dá zväčšiť (hľadajte augmentujúcu cestu)
+s062: odpoveď o X-matchingu nesedí
+s063: Hallova podmienka neplatí
+s064: Hallova podmienka |S| ≤ |N(S)| platí pre každú S ⊆ X.
+s065: drží
+s066: ponechá
+s067: odmietne
+s068: Ponuky dávajú ľavé (navrhujúce) strany, každý najprv svojej 1. voľbe.
+s069: kolo
+s070: Stabilné párovanie
+s071: Nové preferencie
+s072: 'Gale–Shapley: ponuky dávajú A, B, C, D. Ku každému priraďte partnera zo stabilného párovania.'
+s073: 'nesprávne dvojice: {p0}'
+s074: Áno
+s075: Nie
+s076: nedá sa potvrdiť
+s077: Hamiltonovská kružnica
+s078: 'V grafe K<sub>6</sub> nájdite hamiltonovskú kružnicu dvoma metódami: v ľavom stĺpci <b>nearest neighbor</b> so štartom v <b>{p0}</b>, v pravom <b>cheapest link</b>. Každú iteráciu kreslite do novej kópie grafu inou farbou.'
+s079: 'kružnica NN:'
+s080: 'jej váha:'
+s081: 'kružnica cheapest link:'
+s082: Dijkstrov algoritmus
+s083: Nájdite najkratšiu cestu z <b>{p0}</b> do <b>{p1}</b>. Všetky fázy opíšte pomocou hodnotiacich funkcií. Do tabuľky píšte predchodcu a W (napr. <code>C7</code>), v poslednom stĺpci vyberte fixovaný vrchol – tento stĺpec sa hodnotí ako úloha 2a.
+s084: 'cesta {p0} → {p1}:'
+s085: 'dĺžka:'
+s086: Kritická cesta (CPM)
+s087: Úlohy, ich časy a závislosti sú v tabuľke. Doplňte kritické časy (úloha 3a), nájdite kritickú cestu a vyplňte rozvrh pre <b>dvoch pracovníkov</b> algoritmom kritickej cesty (riadky P1 a P2 sú úlohy 3c a 3d). Keď sú voľní obaja, P1 vyberá prvý.
+s088: 'kritická cesta (bez Start/End):'
+s089: 'dĺžka rozvrhu:'
+s090: rozvrh je
+s091: optimálny (= dolný odhad)
+s092: optimalitu nevieme potvrdiť
+s093: Minimálna kostra
+s094: Nájdite minimálnu kostru grafu Primovým algoritmom s koreňom <b>{p0}</b> (zapíšte poradie pridávania vrcholov) a overte ju Kruskalovým algoritmom.
+s095: 'poradie vrcholov (Prim):'
+s096: 'váha kostry:'
+s097: 'koľko hrán Kruskal preskočí (cyklus):'
+s098: Fermatov bod a Steinerova sieť
+s099: Body {p0} (súradnice v cm). Nájdite minimálnu kostru a urobte <b>1. iteráciu</b> Steinerovej siete. Dĺžky na 2 desatinné miesta.
+s100: 'dĺžka kostry:'
+s101: Fermatov bod pridáme k hranám z vrcholu
+s102: 'sieť v trojuholníku cez F:'
+s103: 'Steinerova sieť po 1. iterácii:'
+s104: Hodnotiace funkcie – všetky fázy
+s105: Kritická cesta
+s106: Steinerova sieť
+s107: Generovaná písomka – 90 minút
+s108: 5 úloh po 20 bodov, rovnaký typ ako na skutočnej písomke; každá nová písomka má iné grafy a čísla, ale rovnakú náročnosť.
+s109: Čas beží v prehliadači, obnovenie stránky ho nezastaví. Odpovede sa ukladajú priebežne; kreslenie v úlohe 1 sa pri obnovení stratí.
+s110: 'Písomku môžete pozastaviť (⏸): čas sa zastaví a zadanie sa skryje, kým nebudete pokračovať.'
+s111: Výsledky a správne riešenia uvidíte až po odovzdaní.
+s112: Pripravte si papier, pero, farebné perá, pravítko a kalkulačku (Steinerova sieť).
+s113: Pokračovať v pozastavenej písomke
+s114: Pokračovať v rozpísanej písomke
+s115: Výsledok poslednej písomky
+s116: Spustiť novú písomku
+s117: Písomka z teórie grafov
+s118: Zostáva
+s119: Pauza
+s120: Odovzdať
+s121: Písomka je pozastavená.
+s122: Čas stojí a zadanie je skryté. Odpovede ostávajú uložené.
+s123: Pokračovať
+s124: Príklad
+s125: vaša odpoveď
+s126: správne
+s127: bodov
+s128: Čas riešenia
+s129: Nová písomka
+s130: Späť
+s131: Riešenie krok za krokom
+s132: Zahodiť rozpísanú písomku a začať novú?
+s133: Odovzdať písomku?
+s134: Fleuryho algoritmus
+s135: Hierholzerov algoritmus
+s136: Vrcholov
+s137: Graf
+s138: eulerovský (okruh)
+s139: semieulerovský (ťah)
+s140: Algoritmus
+s141: Znova
+s142: 'Nepárne vrcholy: {p0}. '
+s143: '<b>{p0}</b>: klikaj na vrcholy v poradí, prvý klik je štart{p1}. Choď, kým sa nezasekneš{p2}. Potom klikni na vrchol, ktorý už je na okruhu a má nepoužité hrany: začne ďalší okruh novou farbou. Na konci sa okruhy vložia do seba.'
+s144: '<b>{p0}</b>: klikaj na vrcholy v poradí ťahu, prvý klik je štart{p1}. Po moste zvyšku grafu choď len vtedy, keď z vrchola nevedie iná hrana.'
+s145: ' Všetky stupne sú párne, preto eulerovský ťah je zároveň okruh.'
+s146: 'Použité hrany: <b>{p0}</b> / {p1}'
+s147: ' · aktuálny vrchol <b>{p0}</b>'
+s148: '{p0}. {p1}'
+s149: Ťah
+s150: Z {p0} do {p1} nevedie nepoužitá hrana.
+s151: Všetky hrany sú použité.
+s152: 'Ťah sa zasekol v {p0}, ale niektoré hrany ostali nepoužité: niekde ste prešli po moste priskoro. Vráťte sa tlačidlom Späť.'
+s153: Nový okruh musí začať vo vrchole, ktorý už je na okruhu a má nepoužité hrany.
+s154: Začnite kliknutím na štartový vrchol.
+s155: 'Graf má nepárne vrcholy {p0}: ťah musí začať v jednom z nich, nie v {p1}.'
+s156: '{p0}–{p1} je most zvyšku grafu, z {p0} vedie aj {p2}'
+s157: '{p0}. hrana: '
+s158: (nehodnotené, chyba je skôr)
+s159: okruh
+s160: ťah
+s161: z
+s162: hrán
+s163: Použitých {p0} z {p1} hrán, ťah ešte nie je hotový.
+s164: Eulerovský {p0} má {p1} hrán.
+s165: vložíme okruh {p0} na miesto {p1}
+s166: Poradie hrán
+s167: Váš postup
+s168: 2025/26
+s169: 2023/24 – skupina A
+s170: 2023/24 – skupina B
+s171: 2023/24 – skupina C
+s172: Eulerovský ťah a okruh (Fleury, Hierholzer)
+s173: Vypíšte zoznam vrcholov a zoznam hrán grafu. Fleuryho a Hierholzerovým algoritmom nájdite eulerovský ťah (trail) a okruh (circuit). Poradie hrán vyznačte farebne, pre ťah aj okruh iné farby.
+s174: Hamiltonovská cesta a kružnica v K₆
+s175: Nájdite hamiltonovskú cestu (path) a kružnicu (cycle) pre úplný ohodnotený graf metódou nearest insertion a metódou cheapest link. Kružnicu a cestu vyznačte rôznymi farbami, napíšte dĺžku najkratšej cesty a kružnice.
+s176: Nájdite hamiltonovskú cestu (path) a kružnicu (cycle) metódou nearest neighbor (štart vo vyznačenom vrchole <b>{p0}</b>) a metódou cheapest link. Kružnicu a cestu vyznačte rôznymi farbami.
+s177: Graf je neorientovaný. Na písomke treba všetky fázy riadne popísať hodnotiacimi funkciami (pod tabuľku).
+s178: Kritická cesta a rozvrh
+s179: 'Navrhnite realizáciu projektu daného tabuľkou pre dvoch pracovníkov hľadaním kritickej cesty. Nakreslite graf projektu so vzťahmi a vyznačte kritickú cestu (bonus: optimalizujte projekt a uveďte hodnotu OPT).'
+s180: Nájdite kritickú cestu a navrhnite workflow pre 3 procesory. Vyhodnoťte, či je zároveň optimálna. Výsledok zakreslite s popisom hodnotiacich funkcií.
+s181: 'Kostra: Kruskal a Prim'
+s182: Nájdite kostru (spanning tree) grafu Kruskalovým a Primovým algoritmom{p0}.
+s183: Kruskalov algoritmus
+s184: Primov algoritmus
+s185: Písomka
+s186: Úloha
+is_xm: 'Každý vrchol X je saturovaný → je to X-matching.'
+not_xm: 'Nie je to X-matching.'
+none: 'žiadne'
+must_odd: '(musí to byť nepárny vrchol)'
+only_start: '(v eulerovskom grafe len v štarte)'
+and: ' a '
+circuit: 'okruh'
+trail: 'ťah'
+prim_root: '(Prim začína v <b>{v}</b>)'

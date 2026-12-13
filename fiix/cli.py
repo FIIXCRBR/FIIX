@@ -12,7 +12,7 @@ from werkzeug.security import generate_password_hash
 
 from .content import FRONT_MATTER, load_catalog, source_hash
 from .db import connect
-from .i18n import DEFAULT_LANG, missing_keys
+from .i18n import DEFAULT_LANG, bad_keys, missing_keys
 
 fiix_cli = AppGroup("fiix", help="Nástroje FIIX.")
 
@@ -26,7 +26,9 @@ def check():
     for lang, keys in missing_keys().items():
         for key in keys:
             click.echo(f"[error] i18n/ui.{lang}.yaml: chýba kľúč '{key}'")
-    errors = len(cat.errors) + sum(map(len, missing_keys().values()))
+    for path, key in bad_keys():
+        click.echo(f"[error] {path}: kľúč '{key}' nie je text (yes/no/on/off YAML číta ako áno/nie), dajte ho do úvodzoviek alebo premenujte")
+    errors = len(cat.errors) + sum(map(len, missing_keys().values())) + len(bad_keys())
     warnings = len(cat.issues) - len(cat.errors)
     tasks = len(cat.tasks)
     units = sum(len(s.units) for s in cat.subjects)

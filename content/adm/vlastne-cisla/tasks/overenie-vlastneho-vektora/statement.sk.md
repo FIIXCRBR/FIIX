@@ -1,0 +1,1 @@
+Potvrďte výpočtom Ax, že x je vlastný vektor, a nájdite vlastné číslo.

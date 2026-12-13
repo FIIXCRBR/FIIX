@@ -1,0 +1,59 @@
+title:
+  sk: "Vlastnosti vlastných čísel"
+  uk: "Властивості власних чисел"
+source: "Materiál ADM 07, príklady 16, 18, 19, 21–24"
+level: A+
+parts:
+- id: a
+  kind: choice
+  prompt:
+    sk: "16) Ľavé vlastné vektory (xᵀA = μxᵀ) sú"
+    uk: "16) Ліві власні вектори (xᵀA = μxᵀ) — це"
+  options: ["vlastné vektory Aᵀ; vlastné čísla μ sú rovnaké ako pre A", "vždy rovnaké ako pravé vlastné vektory", "vlastné vektory A⁻¹"]
+  answer: "vlastné vektory Aᵀ; vlastné čísla μ sú rovnaké ako pre A"
+  option_labels:
+    uk: ["власні вектори Aᵀ; власні числа μ такі самі, як для A", "завжди такі самі, як праві власні вектори", "власні вектори A⁻¹"]
+- id: b
+  kind: choice
+  prompt:
+    sk: "18) Matica 2 × 2 má dve rôzne reálne vlastné čísla práve vtedy, keď"
+    uk: "18) Матриця 2 × 2 має два різні дійсні власні числа тоді й лише тоді, коли"
+  options: ["(a−d)² + 4bc > 0", "(a−d)² + 4bc = 0", "ad − bc > 0"]
+  answer: "(a−d)² + 4bc > 0"
+- id: c
+  kind: choice
+  prompt:
+    sk: "18) Ak (a−d)² + 4bc < 0, vlastné čísla sú"
+    uk: "18) Якщо (a−d)² + 4bc < 0, власні числа"
+  options: ["komplexne združené", "dve rovnaké reálne", "nulové"]
+  answer: "komplexne združené"
+  option_labels:
+    uk: ["комплексно спряжені", "два однакові дійсні", "нульові"]
+- id: d
+  kind: choice
+  prompt:
+    sk: "21) Ak a + b = c + d, potom [[a b; c d]] má celočíselné vlastné čísla, lebo"
+    uk: "21) Якщо a + b = c + d, то [[a b; c d]] має цілі власні числа, бо"
+  options: ["(1, 1) je vlastný vektor s λ = a + b a druhé je tr − (a+b) = d − b", "matica je symetrická", "determinant je 0"]
+  answer: "(1, 1) je vlastný vektor s λ = a + b a druhé je tr − (a+b) = d − b"
+  option_labels:
+    uk: ["(1, 1) — власний вектор із λ = a + b, а друге дорівнює tr − (a+b) = d − b", "матриця симетрична", "визначник дорівнює 0"]
+- id: e
+  kind: choice
+  prompt:
+    sk: "22) Ak Ax = λx a A je invertibilná, potom"
+    uk: "22) Якщо Ax = λx і A оборотна, то"
+  options: ["A⁻¹x = 1/(\\)lambdax", "A⁻¹x = λx", "A⁻¹x = −λx"]
+  answer: "A⁻¹x = 1/(\\)lambdax"
+- id: f
+  kind: choice
+  prompt: "23) (A − sI)x ="
+  options: ["(λ − s)x", "λx − s", "(λ + s)x"]
+  answer: "(λ − s)x"
+- id: g
+  kind: choice
+  prompt:
+    sk: "24) Vlastné číslo matice sA k vektoru x je"
+    uk: "24) Власне число матриці sA для вектора x дорівнює"
+  options: ["sλ", "λ + s", "λ^(s)"]
+  answer: "sλ"

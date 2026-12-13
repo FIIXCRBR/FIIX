@@ -1,0 +1,12 @@
+title:
+  sk: "Maticové transformácie"
+  uk: "Матричні перетворення"
+summary:
+  sk: "Lineárne transformácie, reflexie, projekcie, rotácie, škálovanie, posun a homogénne súradnice, skladanie. Na skúške (3D bez rotácie)."
+  uk: "Лінійні перетворення, відображення, проєкції, повороти, масштабування, зсув і однорідні координати, композиція. Є на іспиті (3D без повороту)."
+sources:
+- "Materiál ADM 06: maticové transformácie"
+- "Materiál ADM: príprava na písomku z algebry"
+tasks:
+- komutujuce-operatory
+- vlastnosti-operatorov

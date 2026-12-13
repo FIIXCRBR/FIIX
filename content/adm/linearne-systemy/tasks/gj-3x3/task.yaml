@@ -1,0 +1,18 @@
+title:
+  sk: Gauss-Jordan pre sústavu 3 × 3
+  uk: Гаусс–Жордан для системи 3 × 3
+source: "Materiál L2, príklad 13"
+level: B
+parts:
+- id: a
+  kind: text
+  prompt: "x₁ ="
+  answer: ["3"]
+- id: b
+  kind: text
+  prompt: "x₂ ="
+  answer: ["1"]
+- id: c
+  kind: text
+  prompt: "x₃ ="
+  answer: ["2"]

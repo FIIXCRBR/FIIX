@@ -1,0 +1,33 @@
+title:
+  sk: "Je graf hamiltonovský?"
+  uk: "Чи граф гамільтонів?"
+source: "Materiál ADM G3"
+level: B
+parts:
+- id: a
+  kind: choice
+  prompt:
+    sk: "súvislý graf s vrcholom stupňa 1"
+    uk: "зв’язний граф із вершиною степеня 1"
+  options: ["je hamiltonovský", "nie je hamiltonovský", "nedá sa rozhodnúť"]
+  answer: "nie je hamiltonovský"
+  option_labels:
+    uk: ["гамільтонів", "не гамільтонів", "визначити не можна"]
+- id: b
+  kind: choice
+  prompt:
+    sk: "graf s 8 vrcholmi, každý má stupeň aspoň 4"
+    uk: "граф із 8 вершинами, кожна має степінь щонайменше 4"
+  options: ["je hamiltonovský", "nie je hamiltonovský", "nedá sa rozhodnúť"]
+  answer: "je hamiltonovský"
+  option_labels:
+    uk: ["гамільтонів", "не гамільтонів", "визначити не можна"]
+- id: c
+  kind: choice
+  prompt:
+    sk: "čo hovorí Diracova veta o kružnici C₆"
+    uk: "що каже теорема Дірака про цикл C₆"
+  options: ["je hamiltonovská", "nie je hamiltonovská", "nič, podmienka d(v) ≥ n/2 neplatí"]
+  answer: "nič, podmienka d(v) ≥ n/2 neplatí"
+  option_labels:
+    uk: ["він гамільтонів", "він не гамільтонів", "нічого, умова d(v) ≥ n/2 не виконана"]

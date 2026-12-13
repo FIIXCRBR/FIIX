@@ -1,0 +1,1 @@
+podobnosť a diagonalizovateľnosť

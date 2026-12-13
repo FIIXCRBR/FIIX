@@ -1,0 +1,30 @@
+title:
+  sk: "Graf z x do y"
+  uk: "Граф: з x в y"
+source: "Materiál ADM G4"
+level: B
+parts:
+- id: a
+  kind: text
+  prompt:
+    sk: "dĺžka najkratšej cesty x → y"
+    uk: "довжина найкоротшого шляху x → y"
+  answer: ["15"]
+- id: b
+  kind: text
+  prompt:
+    sk: "najkratšia cesta"
+    uk: "найкоротший шлях"
+  answer: ["x a e g y", "x – a – e – g – y", "x, a, e, g, y", "x,a,e,g,y", "x-a-e-g-y", "xaegy", "x–a–e–g–y"]
+- id: c
+  kind: text
+  prompt:
+    sk: "konečné W(h)"
+    uk: "кінцеве W(h)"
+  answer: ["13"]
+- id: d
+  kind: text
+  prompt:
+    sk: "predchodca vrcholu h na konci"
+    uk: "попередник вершини h наприкінці"
+  answer: ["g"]

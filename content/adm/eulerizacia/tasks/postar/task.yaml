@@ -1,0 +1,36 @@
+title:
+  sk: "Poštár z vrcholu j"
+  uk: "Листоноша з вершини j"
+source: "Materiál ADM G2"
+level: B
+parts:
+- id: a
+  kind: text
+  prompt:
+    sk: "počet nepárnych vrcholov"
+    uk: "кількість непарних вершин"
+  answer: ["8"]
+- id: b
+  kind: text
+  prompt:
+    sk: "minimálna pridaná váha pri eulerizácii"
+    uk: "мінімальна додана вага при ейлеризації"
+  answer: ["10"]
+- id: c
+  kind: text
+  prompt:
+    sk: "dĺžka pochôdzky z j späť do j (váha grafu je 68)"
+    uk: "довжина обходу з j назад у j (вага графа 68)"
+  answer: ["78"]
+- id: d
+  kind: text
+  prompt:
+    sk: "minimálna pridaná váha pri semieulerizácii"
+    uk: "мінімальна додана вага при напівейлеризації"
+  answer: ["6"]
+- id: e
+  kind: text
+  prompt:
+    sk: "koncové vrcholy trasy pri semieulerizácii"
+    uk: "кінцеві вершини маршруту при напівейлеризації"
+  answer: ["j m", "j – m", "j, m", "j,m", "j-m", "jm", "j–m"]

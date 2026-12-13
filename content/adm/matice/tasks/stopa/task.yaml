@@ -1,0 +1,18 @@
+title:
+  sk: "Lineárne kombinácie a stopa"
+  uk: "Лінійні комбінації і слід"
+source: "Materiál ADM 01, príklad 2"
+level: B
+parts:
+- id: i
+  kind: text
+  prompt: "tr(D)"
+  answer: ["5"]
+- id: j
+  kind: text
+  prompt: "tr(D−3E)"
+  answer: ["-25", "−25"]
+- id: k
+  kind: text
+  prompt: "4tr(7B)"
+  answer: ["168"]

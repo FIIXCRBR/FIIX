@@ -1,0 +1,22 @@
+title:
+  sk: "Násobenie matíc"
+  uk: "Множення матриць"
+source: "Materiál ADM 01, príklad 4"
+level: B
+parts:
+- id: i
+  kind: text
+  prompt: "tr(DDᵀ)"
+  answer: ["61"]
+- id: j
+  kind: text
+  prompt: "tr(4Eᵀ−D)"
+  answer: ["35"]
+- id: k
+  kind: text
+  prompt: "tr(CᵀAᵀ+2Eᵀ)"
+  answer: ["28"]
+- id: l
+  kind: text
+  prompt: "tr((ECᵀ)ᵀA)"
+  answer: ["99"]

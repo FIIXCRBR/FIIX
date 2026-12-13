@@ -1,0 +1,13 @@
+title:
+  sk: "Najkratšia cesta: Dijkstrov algoritmus"
+  uk: "Найкоротший шлях: алгоритм Дейкстри"
+summary:
+  sk: "Dijkstrov algoritmus v tabuľke, hodnotiace funkcie, orientované grafy. Na skúške."
+  uk: "Алгоритм Дейкстри в таблиці, оцінювальні функції, орієнтовані графи. Є на іспиті."
+sources:
+- "Materiál ADM G4: Dijkstrov algoritmus"
+tasks:
+- orientovany
+- h-a
+- mriezka-dijkstra
+- x-y

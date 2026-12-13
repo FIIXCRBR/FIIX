@@ -1,0 +1,1 @@
+Teoretické otázky k násobeniu matíc. Pri každej si odpoveď zdôvodnite.

@@ -1,0 +1,1 @@
+Všetko vyplýva z vety Σdeg v = 2|E|.

@@ -1,0 +1,11 @@
+title:
+  sk: "LU rozklad"
+  uk: "LU-розклад"
+summary:
+  sk: "Rozklad A = LU (Doolittle, Crout), riešenie sústav Ly = b, Ux = y, inverzia cez LU. Na skúške."
+  uk: "Розклад A = LU (Дулітл, Краут), розв’язування систем Ly = b, Ux = y, обернена через LU. Є на іспиті."
+sources:
+- "Materiál ADM 07: LU rozklad"
+- "Materiál ADM: príprava na písomku z algebry"
+tasks:
+- determinant-lu

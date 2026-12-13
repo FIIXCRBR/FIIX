@@ -1,0 +1,24 @@
+title:
+  sk: "Hrubá sila na K₄"
+  uk: "Повний перебір на K₄"
+source: "Materiál ADM G3"
+level: B
+parts:
+- id: a
+  kind: text
+  prompt:
+    sk: "počet rôznych hamiltonovských kružníc"
+    uk: "кількість різних гамільтонових циклів"
+  answer: ["3"]
+- id: b
+  kind: text
+  prompt:
+    sk: "najlacnejšia kružnica (napr. A-…-A)"
+    uk: "найдешевший цикл (напр. A-…-A)"
+  answer: ["A D B C", "A – D – B – C", "A, D, B, C", "A,D,B,C", "A-D-B-C", "ADBC", "A–D–B–C"]
+- id: c
+  kind: text
+  prompt:
+    sk: "jej váha"
+    uk: "його вага"
+  answer: ["12"]

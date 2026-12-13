@@ -1,0 +1,1 @@
+Súvislý graf s 2k vrcholmi nepárneho stupňa sa dá nakresliť k ťahmi a menej sa nedá.

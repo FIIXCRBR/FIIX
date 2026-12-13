@@ -1,0 +1,18 @@
+title:
+  sk: "Mriežka: Kruskal"
+  uk: "Сітка: Крускал"
+source: "Materiál ADM G5"
+level: B
+parts:
+- id: a
+  kind: text
+  prompt:
+    sk: "váha minimálnej kostry"
+    uk: "вага мінімального остова"
+  answer: ["33"]
+- id: b
+  kind: text
+  prompt:
+    sk: "počet hrán kostry"
+    uk: "кількість ребер остова"
+  answer: ["14"]

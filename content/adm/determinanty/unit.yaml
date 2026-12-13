@@ -1,0 +1,20 @@
+title:
+  sk: "Determinanty a Cramerovo pravidlo"
+  uk: "Визначники та правило Крамера"
+summary:
+  sk: "Sarrus, minory a kofaktory, rozvoj, riadková redukcia, adjungovaná matica, Cramerovo pravidlo. Na skúške (Cramer)."
+  uk: "Саррюс, мінори й алгебраїчні доповнення, розклад, зведення за рядками, приєднана матриця, правило Крамера. Є на іспиті (Крамер)."
+sources:
+- "Materiál ADM 04: determinanty"
+- "Materiál ADM: príprava na písomku z algebry"
+tasks:
+- mnemotechnika
+- minory-kofaktory
+- rozvoj
+- spamati
+- riadkova-redukcia
+- vlastnosti-determinantu
+- blokove-matice
+- adjungovana-cramer
+- teoria-determinantov
+- identity-a-vandermonde

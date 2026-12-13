@@ -1,0 +1,40 @@
+title:
+  sk: "Inverzné a ortogonálne operátory"
+  uk: "Обернені й ортогональні оператори"
+source: "Materiál ADM 06"
+level: A+
+parts:
+- id: a
+  kind: choice
+  prompt:
+    sk: "Inverzia rotácie R_θ je"
+    uk: "Обернений до повороту R_θ — це"
+  options: ["R_(−θ) = R_θᵀ", "−R_θ", "neexistuje"]
+  answer: "R_(−θ) = R_θᵀ"
+  option_labels:
+    uk: ["R_(−θ) = R_θᵀ", "−R_θ", "не існує"]
+- id: b
+  kind: choice
+  prompt:
+    sk: "Ktorý operátor **nie je** invertibilný?"
+    uk: "Який оператор **не є** оборотним?"
+  options: ["ortogonálna projekcia na os x", "reflexia podľa osi x", "rotácia o 90°", "dilatácia s k = 2"]
+  answer: "ortogonálna projekcia na os x"
+  option_labels:
+    uk: ["ортогональна проєкція на вісь x", "відбиття відносно осі x", "поворот на 90°", "розтяг із k = 2"]
+- id: c
+  kind: choice
+  prompt:
+    sk: "det matice reflexie v R² je"
+    uk: "det матриці відбиття в R² дорівнює"
+  options: ["−1", "1", "0"]
+  answer: "−1"
+- id: d
+  kind: choice
+  prompt:
+    sk: "Rotácia o α a potom o β je"
+    uk: "Поворот на α, а потім на β — це"
+  options: ["rotácia o α + β (rotácie v rovine komutujú)", "rotácia o αβ", "reflexia"]
+  answer: "rotácia o α + β (rotácie v rovine komutujú)"
+  option_labels:
+    uk: ["поворот на α + β (повороти на площині комутують)", "поворот на αβ", "відбиття"]

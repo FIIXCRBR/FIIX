@@ -1,0 +1,24 @@
+title:
+  sk: "Fleuryho algoritmus"
+  uk: "Алгоритм Флері"
+source: "Materiál ADM G1, príklad 8"
+level: B
+parts:
+- id: b
+  kind: choice
+  prompt:
+    sk: "Graf je"
+    uk: "Граф"
+  options: ["eulerovský", "semieulerovský", "ani jedno"]
+  answer: "eulerovský"
+  option_labels:
+    uk: ["ейлерів", "напівейлерів", "ні те, ні інше"]
+- id: e
+  kind: choice
+  prompt:
+    sk: "Most (hranu, ktorej odstránenie rozpojí zvyšok grafu) Fleuryho algoritmus použije"
+    uk: "Міст (ребро, видалення якого роз'єднує решту графа) алгоритм Флері використає"
+  options: ["len vtedy, keď z aktuálneho vrchola nevedie iná nepoužitá hrana", "vždy ako prvý", "nikdy"]
+  answer: "len vtedy, keď z aktuálneho vrchola nevedie iná nepoužitá hrana"
+  option_labels:
+    uk: ["лише тоді, коли з поточної вершини не веде жодне інше невикористане ребро", "завжди першим", "ніколи"]

@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 {% import "_macros.html" as m %}
 {% from "_task.html" import task_form %}
+{% block head %}{{ m.trainer_assets(trainers_in(statement, solution)) }}{% endblock %}
 {% block title %}{{ loc(task.title) }}{% endblock %}
 {% block crumbs %}{{ m.crumbs([
   (url_for('main.subject', subj_id=subject.id), loc(subject.title)),

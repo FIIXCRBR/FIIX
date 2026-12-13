@@ -1,0 +1,69 @@
+title:
+  sk: "Je matica elementárna?"
+  uk: "Чи є матриця елементарною?"
+source: "Materiál ADM 03, príklad 16"
+level: B
+parts:
+- id: a
+  kind: choice
+  prompt: "[[1 0; −5 1]]"
+  options: ["nie je elementárna", "výmena dvoch riadkov", "vynásobenie riadku nenulovým číslom", "pripočítanie násobku riadku k inému riadku"]
+  answer: "pripočítanie násobku riadku k inému riadku"
+  option_labels:
+    uk: ["не є елементарною", "перестановка двох рядків", "множення рядка на ненульове число", "додавання кратного рядка до іншого рядка"]
+- id: b
+  kind: choice
+  prompt: "[[−5 1; 1 0]]"
+  options: ["nie je elementárna", "výmena dvoch riadkov", "vynásobenie riadku nenulovým číslom", "pripočítanie násobku riadku k inému riadku"]
+  answer: "nie je elementárna"
+  option_labels:
+    uk: ["не є елементарною", "перестановка двох рядків", "множення рядка на ненульове число", "додавання кратного рядка до іншого рядка"]
+- id: c
+  kind: choice
+  prompt: "[[1 0; 0 √3]]"
+  options: ["nie je elementárna", "výmena dvoch riadkov", "vynásobenie riadku nenulovým číslom", "pripočítanie násobku riadku k inému riadku"]
+  answer: "vynásobenie riadku nenulovým číslom"
+  option_labels:
+    uk: ["не є елементарною", "перестановка двох рядків", "множення рядка на ненульове число", "додавання кратного рядка до іншого рядка"]
+- id: d
+  kind: choice
+  prompt: "[[1 1 0; 0 0 1; 0 0 0]]"
+  options: ["nie je elementárna", "výmena dvoch riadkov", "vynásobenie riadku nenulovým číslom", "pripočítanie násobku riadku k inému riadku"]
+  answer: "nie je elementárna"
+  option_labels:
+    uk: ["не є елементарною", "перестановка двох рядків", "множення рядка на ненульове число", "додавання кратного рядка до іншого рядка"]
+- id: e
+  kind: choice
+  prompt: "[[0 0 1; 0 1 0; 1 0 0]]"
+  options: ["nie je elementárna", "výmena dvoch riadkov", "vynásobenie riadku nenulovým číslom", "pripočítanie násobku riadku k inému riadku"]
+  answer: "výmena dvoch riadkov"
+  option_labels:
+    uk: ["не є елементарною", "перестановка двох рядків", "множення рядка на ненульове число", "додавання кратного рядка до іншого рядка"]
+- id: f
+  kind: choice
+  prompt: "[[1 0 0; 0 1 9; 0 0 1]]"
+  options: ["nie je elementárna", "výmena dvoch riadkov", "vynásobenie riadku nenulovým číslom", "pripočítanie násobku riadku k inému riadku"]
+  answer: "pripočítanie násobku riadku k inému riadku"
+  option_labels:
+    uk: ["не є елементарною", "перестановка двох рядків", "множення рядка на ненульове число", "додавання кратного рядка до іншого рядка"]
+- id: g
+  kind: choice
+  prompt: "[[−1 0 0; 0 0 1; 0 1 0]]"
+  options: ["nie je elementárna", "výmena dvoch riadkov", "vynásobenie riadku nenulovým číslom", "pripočítanie násobku riadku k inému riadku"]
+  answer: "nie je elementárna"
+  option_labels:
+    uk: ["не є елементарною", "перестановка двох рядків", "множення рядка на ненульове число", "додавання кратного рядка до іншого рядка"]
+- id: h
+  kind: choice
+  prompt: "[[2 0 0 2; 0 1 0 0; 0 0 1 0; 0 0 0 1]]"
+  options: ["nie je elementárna", "výmena dvoch riadkov", "vynásobenie riadku nenulovým číslom", "pripočítanie násobku riadku k inému riadku"]
+  answer: "nie je elementárna"
+  option_labels:
+    uk: ["не є елементарною", "перестановка двох рядків", "множення рядка на ненульове число", "додавання кратного рядка до іншого рядка"]
+- id: i
+  kind: choice
+  prompt: "[[2 0 0 0; 0 1 0 0; 0 −2 1 0; 0 0 0 1]]"
+  options: ["nie je elementárna", "výmena dvoch riadkov", "vynásobenie riadku nenulovým číslom", "pripočítanie násobku riadku k inému riadku"]
+  answer: "nie je elementárna"
+  option_labels:
+    uk: ["не є елементарною", "перестановка двох рядків", "множення рядка на ненульове число", "додавання кратного рядка до іншого рядка"]

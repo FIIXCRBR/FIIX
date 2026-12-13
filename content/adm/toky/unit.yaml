@@ -1,0 +1,10 @@
+title:
+  sk: "Toky v sieťach: Ford–Fulkerson"
+  uk: "Потоки в мережах: Форд–Фалкерсон"
+summary:
+  sk: "Sieť, kapacita, tok a jeho objem, horný odhad, Fordov–Fulkersonov algoritmus, spätné hrany, rez. Na skúške."
+  uk: "Мережа, пропускна здатність, потік і його величина, верхня оцінка, алгоритм Форда–Фалкерсона, зворотні ребра, розріз. Є на іспиті."
+sources:
+- "Materiál ADM: toky v sieťach, s. 3–5"
+tasks:
+- odhad-a-maximum

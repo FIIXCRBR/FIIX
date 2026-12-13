@@ -1,0 +1,57 @@
+title:
+  sk: "Podobnosť a diagonalizovateľnosť"
+  uk: "Подібність і діагоналізовність"
+source: "Materiál ADM 07, príklady 34–39"
+level: A+
+parts:
+- id: a
+  kind: choice
+  prompt:
+    sk: "34) Ak A ∼ B a B ∼ C, potom"
+    uk: "34) Якщо A ∼ B і B ∼ C, то"
+  options: ["A ∼ C (s maticou PQ)", "nemusí platiť A ∼ C", "A = C"]
+  answer: "A ∼ C (s maticou PQ)"
+  option_labels:
+    uk: ["A ∼ C (з матрицею PQ)", "A ∼ C може не справджуватися", "A = C"]
+- id: b
+  kind: choice
+  prompt:
+    sk: "35) Je štvorcová matica podobná sama sebe?"
+    uk: "35) Чи подібна квадратна матриця сама до себе?"
+  options: ["áno, P = I", "nie", "len diagonálna"]
+  answer: "áno, P = I"
+  option_labels:
+    uk: ["так, P = I", "ні", "лише діагональна"]
+- id: c
+  kind: choice
+  prompt:
+    sk: "36) Matica podobná nulovej matici je"
+    uk: "36) Матриця, подібна до нульової, — це"
+  options: ["nulová matica (P⁻¹0P = 0)", "ľubovoľná singulárna", "jednotková"]
+  answer: "nulová matica (P⁻¹0P = 0)"
+  option_labels:
+    uk: ["нульова матриця (P⁻¹0P = 0)", "будь-яка вироджена", "одинична"]
+- id: d
+  kind: choice
+  prompt:
+    sk: "37) Môže byť nesingulárna matica podobná singulárnej?"
+    uk: "37) Чи може невироджена матриця бути подібною до виродженої?"
+  options: ["nie — podobné matice majú rovnaký determinant", "áno", "len pre n = 2"]
+  answer: "nie — podobné matice majú rovnaký determinant"
+  option_labels:
+    uk: ["ні — подібні матриці мають однаковий визначник", "так", "лише для n = 2"]
+- id: f
+  kind: text
+  prompt:
+    sk: "38 b) ak je A diagonalizovateľná, dimenzia vlastného priestoru pre λ = 4"
+    uk: "38 b) якщо A діагоналізовна, вимірність власного підпростору для λ = 4"
+  answer: ["3"]
+- id: g
+  kind: choice
+  prompt:
+    sk: "39) Prečo je [[a b; c d]] s (a−d)² + 4bc > 0 diagonalizovateľná?"
+    uk: "39) Чому [[a b; c d]] при (a−d)² + 4bc > 0 діагоналізовна?"
+  options: ["má dve rôzne reálne vlastné čísla, teda dva nezávislé vlastné vektory", "je symetrická", "má nenulový determinant"]
+  answer: "má dve rôzne reálne vlastné čísla, teda dva nezávislé vlastné vektory"
+  option_labels:
+    uk: ["має два різні дійсні власні числа, а отже два незалежні власні вектори", "вона симетрична", "має ненульовий визначник"]

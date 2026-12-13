@@ -109,3 +109,5 @@ error.403: Sem nemáte prístup.
 error.404: Stránka neexistuje.
 error.500: Nastala chyba na serveri.
 error.home: Na úvod
+
+trainer.needs_js: Tréner potrebuje zapnutý JavaScript.

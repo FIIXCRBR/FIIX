@@ -1,0 +1,46 @@
+title:
+  sk: "Rozvoj podľa riadku alebo stĺpca"
+  uk: "Розклад за рядком або стовпцем"
+source: "Materiál ADM 04, príklady 10–13"
+level: B
+parts:
+- id: a
+  kind: text
+  prompt: "10) detA"
+  answer: ["156"]
+- id: c
+  kind: text
+  prompt: "10) detB"
+  answer: ["-4", "−4"]
+- id: e
+  kind: text
+  prompt: "11a) det[[−3 0 7; 2 5 1; −1 0 5]]"
+  answer: ["-40", "−40"]
+- id: f
+  kind: text
+  prompt: "11b) det[[3 3 1; 1 0 −4; 1 −3 5]]"
+  answer: ["-66", "−66"]
+- id: g
+  kind: text
+  prompt: "12a) det[[5 2 1 0; −1 3 5 2; 4 1 0 2; 0 2 3 0]]"
+  answer: ["0"]
+- id: h
+  kind: text
+  prompt: "12b) det[[0 5 4 0; 4 1 −2 7; −1 0 3 0; 0 2 1 5]]"
+  answer: ["-251", "−251"]
+- id: i
+  kind: text
+  prompt: "12c) det[[2 1 9 7; 0 −1 3 8; 0 0 5 2; 0 0 0 6]]"
+  answer: ["-60", "−60"]
+- id: j
+  kind: text
+  prompt: "12d) det[[3 3 0 5; 2 −2 0 −2; 4 1 −3 0; 2 10 3 2]]"
+  answer: ["-528", "−528"]
+- id: k
+  kind: text
+  prompt: "13a) det[[0 4 1 3 −2; 2 2 3 −1 0; 3 1 2 −5 1; 1 0 −4 0 0; 0 3 0 0 2]]"
+  answer: ["352"]
+- id: l
+  kind: text
+  prompt: "13b) det[[0 2 3 4 −1; 0 1 0 0 −3; 1 4 2 0 −3; 1 0 2 1 2; 0 0 1 −2 0]]"
+  answer: ["75"]

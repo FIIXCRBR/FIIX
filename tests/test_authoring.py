@@ -64,3 +64,35 @@ def test_stamp(app, content_dir):
     assert app.test_cli_runner().invoke(args=["fiix", "stamp", str(uk)]).exit_code == 0
     assert not load_catalog(content_dir).subject("demo").unit("u1").lesson("uk").stale
     assert "# Урок" in uk.read_text(encoding="utf-8")
+
+
+def test_option_labels_and_bad_prompt(client, content_dir):
+    task = content_dir / "demo/u1/tasks/t-text/task.yaml"
+    task.write_text(
+        "title: {sk: Test, uk: Тест}\nsource: test fixture\nparts:\n"
+        "  - {id: a, kind: choice, prompt: 'Platí?', options: [áno, nie], answer: áno,\n"
+        "     option_labels: {uk: [так, ні]}}\n"
+        "  - {id: b, kind: text, prompt: '[[1 2; 3]]', answer: '4'}\n",
+        encoding="utf-8")
+    errors = " | ".join(str(i) for i in load_catalog(content_dir).errors)
+    assert "časť 'b'" in errors and "časť 'a'" not in errors
+
+
+def test_option_labels_shown_in_language(client, content_dir):
+    from conftest import csrf
+    task = content_dir / "demo/u1/tasks/t-text/task.yaml"
+    task.write_text(
+        "title: {sk: Test, uk: Тест}\nsource: test fixture\nparts:\n"
+        "  - {id: a, kind: choice, prompt: 'Platí?', options: [áno, nie], answer: áno,\n"
+        "     option_labels: {uk: [так, ні]}}\n",
+        encoding="utf-8")
+    client.get("/lang/uk?next=/")
+    page = client.get("/demo/u1/t-text/").data.decode()
+    assert "так" in page and 'value="áno"' in page
+    resp = client.post("/api/answers/demo/t-text", json={"part": "a"}, headers={"X-CSRF-Token": csrf(client)})
+    assert resp.get_json()["answers"]["a"]["html"] == "так"
+
+
+def test_yaml_keys_are_strings():
+    from fiix.i18n import bad_keys
+    assert bad_keys() == []
