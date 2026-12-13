@@ -10,20 +10,21 @@
   const TG2 = window.TG2;
   const LS = "fiix.adm.pisomka", LS_HIST = "fiix.adm.pisomka.hist";
 
-  // id, tréner alebo úloha z grafov, body, téma skúšky, úroveň pre [ľahšia, ako na skúške, ťažšia]
+  // id, tréner alebo úloha z grafov, body, téma skúšky, úroveň pre [ľahšia, ako na skúške, ťažšia];
+  // v ťažšej písomke majú tréneri algebry veľké čísla (nums: "l") a hard prepíše ďalšie nastavenia
   const TASKS = [
-    { id: "gauss", tr: "gauss", pts: 4, exam: true, lv: ["1", "2", "3"] },
-    { id: "cramer", tr: "cramer", pts: 4, exam: true, lv: ["1", "2", "3"] },
+    { id: "gauss", tr: "gauss", pts: 4, exam: true, lv: ["1", "2", "4"] },
+    { id: "cramer", tr: "cramer", pts: 4, exam: true, lv: ["1", "2", "4"] },
     { id: "lu", tr: "lu", pts: 4, exam: true, lv: ["1", "1", "2"], opts: (r) => ({ mode: r.next() < 0.5 ? "sys" : "inv" }) },
-    { id: "transformacie", tr: "transformacie", pts: 3, exam: true, lv: ["1", "2", "2"], opts: () => ({ dim: "3" }) },
-    { id: "toky", tr: "toky", pts: 4, exam: true, lv: ["1", "1", "1"] },
-    { id: "gale-shapley", tr: "gale-shapley", pts: 3, exam: true, lv: ["1", "2", "3"] },
+    { id: "transformacie", tr: "transformacie", pts: 3, exam: true, lv: ["1", "2", "3"], opts: () => ({ dim: "3" }) },
+    { id: "toky", tr: "toky", pts: 4, exam: true, lv: ["1", "1", "1"], hard: { preset: "gen2" } },
+    { id: "gale-shapley", tr: "gale-shapley", pts: 3, exam: true, lv: ["1", "2", "4"] },
     { id: "dijkstra", g: "dijkstra", pts: 3, exam: true, lv: [1, 2, 3] },
     { id: "prehladavanie", g: "prehladavanie", pts: 3, exam: true, lv: [1, 2, 3] },
     { id: "steiner", g: "steiner", pts: 2, exam: true, lv: [1, 2, 3] },
-    { id: "inverzna", tr: "inverzna", pts: 3, lv: ["1", "2", "3"] },
-    { id: "determinant", tr: "determinant", pts: 2, lv: ["1", "2", "3"] },
-    { id: "nasobenie", tr: "nasobenie", pts: 2, lv: ["1", "2", "2"] },
+    { id: "inverzna", tr: "inverzna", pts: 3, lv: ["1", "2", "4"] },
+    { id: "determinant", tr: "determinant", pts: 2, lv: ["1", "3", "4"] },
+    { id: "nasobenie", tr: "nasobenie", pts: 2, lv: ["1", "2", "3"] },
     { id: "vlastne-cisla", tr: "vlastne-cisla", pts: 4, lv: ["1", "2", "3"] },
     { id: "kostra", g: "kostra", pts: 3, lv: [1, 2, 3] },
     { id: "hamilton", g: "hamilton", pts: 3, lv: [1, 2, 3] },
@@ -67,7 +68,8 @@
     const seed = hashSeed(st.seed, t.id), lvl = t.lv[MODES.indexOf(st.mode)];
     if (t.tr) {
       const el = h("div", { class: "trainer", "data-trainer": t.tr });
-      const opts = Object.assign({ level: lvl }, t.opts ? t.opts(rng(seed ^ 0x5bd1e995)) : {});
+      const hard = st.mode === "hard";
+      const opts = Object.assign({ level: lvl }, hard ? { nums: "l" } : {}, hard && t.hard ? t.hard : {}, t.opts ? t.opts(rng(seed ^ 0x5bd1e995)) : {});
       for (const [k, v] of Object.entries(opts)) el.dataset["opt" + k[0].toUpperCase() + k.slice(1)] = v;
       box.append(el);
       withSeed(seed, () => FT.mount(box));

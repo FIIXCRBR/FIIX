@@ -4,7 +4,7 @@
    a obrazy bodov X' = T·X. */
 (function () {
   "use strict";
-  const { T, F, h, rng, newSeed, shell, select, feedback, matrixView, matrixInput, numHTML, la, sub } = window.FT;
+  const { T, F, h, rng, newSeed, shell, select, NUMS, numsOf, numsSelect, feedback, matrixView, matrixInput, numHTML, la, sub } = window.FT;
   const tipsOf = (g) => { const t = []; for (let i = 1; T(`${g}.tip${i}`) !== `${g}.tip${i}`; i++) t.push(T(`${g}.tip${i}`)); return t; };
   const AX = ["x", "y", "z"];
 
@@ -32,7 +32,7 @@
     return "";
   }
 
-  function randomOp(R, d, allowMove) {
+  function randomOp(R, d, allowMove, tr = [-3, 3]) {
     const kinds = ["refl", "scale", "axis", "proj"];
     if (allowMove) kinds.push("move", "move");
     if (d === 2) kinds.push("swap");
@@ -42,15 +42,16 @@
     if (kind === "proj") return { kind, axis: R.int(0, d - 1) };
     if (kind === "scale") return { kind, k: kval() };
     if (kind === "axis") return { kind, axis: R.int(0, d - 1), k: kval() };
-    if (kind === "move") { const t = Array.from({ length: d }, () => F(R.int(-3, 3))); if (t.every((v) => v.isZero())) t[0] = F(2); return { kind, t }; }
+    if (kind === "move") { const t = Array.from({ length: d }, () => F(R.int(tr[0], tr[1]))); if (t.every((v) => v.isZero())) t[0] = F(2); return { kind, t }; }
     return { kind };
   }
 
-  function generate(level, d, R) {
-    const k = level === "1" ? 2 : 3, npts = level === "1" ? 1 : 3;
+  function generate(level, d, R, nums = "s") {
+    const k = level === "1" ? 2 : level === "3" ? 4 : 3, npts = level === "1" ? 1 : level === "3" ? 4 : 3;
+    const tr = nums === "s" ? [-3, 3] : nums === "m" ? [-10, 10] : [-20, 30], pr = nums === "s" ? [-3, 4] : NUMS[nums];
     for (let t = 0; t < 2000; t++) {
       const ops = [];
-      for (let i = 0; i < k; i++) ops.push(randomOp(R, d, level !== "1" || i === k - 1));
+      for (let i = 0; i < k; i++) ops.push(randomOp(R, d, level !== "1" || i === k - 1, tr));
       if (ops.filter((o) => o.kind === "proj").length > 1) continue;
       if (level !== "1" && !ops.some((o) => o.kind === "move")) continue;
       if (ops.some((o, i) => i && JSON.stringify(o) === JSON.stringify(ops[i - 1]))) continue;
@@ -58,7 +59,7 @@
       const Tm = Ms.reduce((acc, M) => la.mul(M, acc), la.I(d + 1));
       const rev = Ms.reduceRight((acc, M) => la.mul(M, acc), la.I(d + 1));
       if (la.eqM(Tm, rev)) continue; // nech na poradí záleží
-      const X = Array.from({ length: d + 1 }, (_, r) => Array.from({ length: npts }, () => F(r === d ? 1 : R.int(-3, 4))));
+      const X = Array.from({ length: d + 1 }, (_, r) => Array.from({ length: npts }, () => F(r === d ? 1 : R.int(pr[0], pr[1]))));
       return { d, ops, Ms, Tm, X };
     }
     throw new Error("generator");
@@ -66,13 +67,14 @@
 
   FT.register("transformacie", (el, opts) => {
     const ui = shell(el, { title: T("tr.title"), hint: T("tr.hint"), tips: tipsOf("tr") });
-    let level = opts.level === "2" ? "2" : "1", d = opts.dim === "2" ? 2 : 3, task, mIns, tIn, xIn;
+    let level = ["2", "3"].includes(opts.level) ? opts.level : "1", nums = numsOf(opts), d = opts.dim === "2" ? 2 : 3, task, mIns, tIn, xIn;
     ui.settings.append(
       select(T("tr.dim"), [["3", T("tr.dim3")], ["2", T("tr.dim2")]], String(d), (v) => { d = +v; fresh(); }),
-      select(T("common.level"), [["1", T("tr.level1")], ["2", T("tr.level2")]], level, (v) => { level = v; fresh(); }));
+      select(T("common.level"), ["1", "2", "3"].map((v) => [v, T("tr.level" + v)]), level, (v) => { level = v; fresh(); }),
+      numsSelect(nums, (v) => { nums = v; fresh(); }));
 
     function fresh() {
-      task = generate(level, d, rng(newSeed()));
+      task = generate(level, d, rng(newSeed()), nums);
       const n = d + 1, pts = task.X[0].length;
       ui.body.innerHTML = "";
       ui.body.append(h("p", { class: "ft-task", html: T(pts === 1 ? "tr.task1" : "tr.task3") }),

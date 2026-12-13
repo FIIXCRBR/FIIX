@@ -257,6 +257,43 @@
     hasNull: (M) => M.some((r) => r.some((v) => v === null)),
   };
 
+  // ---------- veľkosť čísel v generátoroch: s (ako v materiáloch), m (−10…10), l (−20…30) ----------
+  const NUMS = { s: [-3, 3], m: [-10, 10], l: [-20, 30] };
+  const numsOf = (opts) => (opts && NUMS[opts.nums] ? opts.nums : "s");
+  const numsSelect = (value, onchange) => select(T("common.nums"),
+    [["s", T("common.nums_s")], ["m", T("common.nums_m")], ["l", T("common.nums_l")]], value, onchange);
+
+  /** Celočíselná matica n×n s prvkami v [lo, hi] a determinantom z `dets`: P·L₁·U·L₂·Q
+      (L₁, L₂ dolné s jednotkami, U horná s diagonálou d₁…dₙ, P a Q permutácie). Inverzia aj riešenie
+      sústavy potom majú len malé menovatele. Vracia pole čísel alebo null. */
+  function niceMatrix(R, n, lo, hi, dets, tries = 3000) {
+    const k = Math.max(1, Math.round(Math.sqrt(Math.max(-lo, hi) / n)));
+    const big = Math.max(-lo, hi) / 2;
+    for (let t = 0; t < tries; t++) {
+      const d = R.pick(dets);
+      const diag = Array(n).fill(1);
+      // determinant rozložíme na diagonálu (napr. −6 = 2 · (−3))
+      let rest = Math.abs(d);
+      for (const p of [2, 3, 5, 7]) while (rest % p === 0) { diag[R.int(0, n - 1)] *= p; rest /= p; }
+      if (rest !== 1) diag[0] *= rest;
+      if (d < 0) diag[R.int(0, n - 1)] *= -1;
+      const tri = (lower) => Array.from({ length: n }, (_, i) => Array.from({ length: n }, (_, j) =>
+        (i === j ? 1 : (lower ? i > j : i < j) ? R.int(-k, k) : 0)));
+      const L1 = tri(true), L2 = tri(true), U = tri(false);
+      U.forEach((r, i) => { r[i] = diag[i]; });
+      const mul = (A, B) => A.map((r) => B[0].map((_, j) => r.reduce((s, a, q) => s + a * B[q][j], 0)));
+      let A = mul(mul(L1, U), L2);
+      const rows = R.shuffle([...Array(n).keys()]), cols = R.shuffle([...Array(n).keys()]);
+      A = rows.map((i) => cols.map((j) => A[i][j]));
+      const flat = A.flat();
+      if (flat.some((v) => v < lo || v > hi)) continue;
+      if (flat.filter((v) => v === 0).length > Math.floor(n / 2)) continue;
+      if (hi > 3 && flat.filter((v) => Math.abs(v) >= big).length < n - 1) continue;
+      return A;
+    }
+    return null;
+  }
+
   // ---------- регистрация и монтирование ----------
   const registry = {};
   function register(name, factory) { registry[name] = factory; }
@@ -274,5 +311,5 @@
   document.addEventListener("DOMContentLoaded", () => mount());
 
   window.FT = { la, T, Frac, F, gcd, parseNum, numMatches, rng, newSeed, h, esc, sub, numHTML, matrixView, matrixInput,
-    markInput, feedback, shell, select, register, mount };
+    markInput, feedback, shell, select, register, mount, NUMS, numsOf, numsSelect, niceMatrix };
 })();

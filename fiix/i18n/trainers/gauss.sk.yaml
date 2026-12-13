@@ -4,6 +4,8 @@ hint: "Úpravy vymýšľate vy. Pri každom kroku zapíšete operáciu a maticu,
 level1: sústava 3 × 3
 level2: sústava 4 × 4
 level3: "3 × 3: jedno, žiadne alebo nekonečne veľa riešení"
+level4: "4 × 4: jedno, žiadne alebo nekonečne veľa riešení"
+level5: sústava 5 × 5
 task: Vyriešte sústavu Gauss-Jordanovou elimináciou.
 task_any: "Vyriešte sústavu Gauss-Jordanovou elimináciou a určte, koľko má riešení."
 s1: "1. Augmentovaná matica [A | b]"

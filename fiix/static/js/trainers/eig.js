@@ -2,10 +2,29 @@
    bázy vlastných priestorov (uznáva sa každý nenulový vektor s A·v = λ·v) a diagonalizácia A·P = P·D. */
 (function () {
   "use strict";
-  const { T, F, h, rng, newSeed, shell, select, feedback, matrixView, matrixInput, numHTML, parseNum, markInput, la, sub } = window.FT;
+  const { T, F, h, rng, newSeed, shell, select, feedback, matrixView, matrixInput, numHTML, parseNum, markInput, la, sub, NUMS, numsOf, numsSelect } = window.FT;
   const tipsOf = (g) => { const t = []; for (let i = 1; T(`${g}.tip${i}`) !== `${g}.tip${i}`; i++) t.push(T(`${g}.tip${i}`)); return t; };
 
-  function generate(level, R) {
+  /** Väčšie čísla: A = P·D·P⁻¹ s det P = ±1, vlastné čísla a prvky A v rozsahu zvolených čísel. */
+  function generateBig(level, R, nums) {
+    const n = level === "1" ? 2 : 3, [lo, hi] = NUMS[nums], ev0 = nums === "l" ? [-10, 15] : [-6, 8];
+    for (let t = 0; t < 20000; t++) {
+      const P = la.fromInt(Array.from({ length: n }, () => Array.from({ length: n }, () => R.int(-3, 3))));
+      if (Math.abs(la.det(P).val()) !== 1) continue;
+      let ev;
+      if (level === "3") { const a = R.int(ev0[0], ev0[1]); let b = R.int(ev0[0], ev0[1]); if (b === a) b = a + 3; ev = [a, a, b]; }
+      else { ev = []; while (ev.length < n) { const v = R.int(ev0[0], ev0[1]); if (!ev.includes(v)) ev.push(v); } }
+      const D = la.I(n).map((r, i) => r.map((v, j) => (i === j ? F(ev[i]) : F(0))));
+      const A = la.mul(la.mul(P, D), la.inv(P)), flat = A.flat().map((v) => v.val());
+      if (flat.some((v) => v < lo || v > hi) || flat.filter((v) => v === 0).length > (n === 2 ? 1 : 3)) continue;
+      if (flat.filter((v) => Math.abs(v) >= hi / 3).length < n) continue;
+      return { A, n, ev: ev.slice().sort((a, b) => a - b) };
+    }
+    throw new Error("generator");
+  }
+
+  function generate(level, R, nums = "s") {
+    if (nums !== "s") return generateBig(level, R, nums);
     const n = level === "1" ? 2 : 3;
     for (let t = 0; t < 5000; t++) {
       const P = la.fromInt(Array.from({ length: n }, () => Array.from({ length: n }, () => R.int(-2, 2))));
@@ -87,13 +106,14 @@
 
   FT.register("vlastne-cisla", (el, opts) => {
     const ui = shell(el, { title: T("eig.title"), hint: T("eig.hint"), tips: tipsOf("eig") });
-    let level = ["1", "2", "3"].includes(opts.level) ? opts.level : "1", task, cIns, lIn, vecBox, vecIns, PIn, DIn;
-    ui.settings.append(select(T("common.level"), [["1", T("eig.level1")], ["2", T("eig.level2")], ["3", T("eig.level3")]], level, (v) => { level = v; fresh(); }));
+    let level = ["1", "2", "3"].includes(opts.level) ? opts.level : "1", nums = numsOf(opts), task, cIns, lIn, vecBox, vecIns, PIn, DIn;
+    ui.settings.append(select(T("common.level"), [["1", T("eig.level1")], ["2", T("eig.level2")], ["3", T("eig.level3")]], level, (v) => { level = v; fresh(); }),
+      numsSelect(nums, (v) => { nums = v; fresh(); }));
 
     const distinct = () => [...new Set(task.ev)];
 
     function fresh() {
-      task = generate(level, rng(newSeed()));
+      task = generate(level, rng(newSeed()), nums);
       const n = task.n;
       ui.body.innerHTML = "";
       ui.body.append(h("p", { class: "ft-task", text: T("eig.task") }), h("div", { class: "ft-row" }, h("span", { text: "A =" }), matrixView(task.A)));

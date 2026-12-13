@@ -1,6 +1,10 @@
 # Spoločné texty trenažérov.
 trainer: Тренажер
 tips: Поради до розв’язання
+nums: Числа
+nums_s: малі, як у матеріалах
+nums_m: середні, від −10 до 10
+nums_l: великі, від −20 до 30
 level: Рівень
 check: Перевірити
 hint: Що далі?

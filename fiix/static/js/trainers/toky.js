@@ -24,26 +24,28 @@
     return { pos: p.pos, V: Object.keys(p.pos), E };
   }
 
-  function generate(rnd) {
+  /** big: väčšia sieť (3–4 vrcholy v každej vrstve, kapacity do 30, viac zväčšujúcich ciest). */
+  function generate(rnd, big = false) {
     const int = (a, b) => a + Math.floor(rnd() * (b - a + 1));
-    for (let tries = 0; tries < 400; tries++) {
-      const n1 = int(2, 3), n2 = int(2, 3);
-      const L1 = "abc".slice(0, n1).split(""), L2 = "def".slice(0, n2).split("");
+    for (let tries = 0; tries < (big ? 2000 : 400); tries++) {
+      const n1 = big ? int(3, 4) : int(2, 3), n2 = big ? int(3, 4) : int(2, 3);
+      const L1 = (big ? "abcd" : "abc").slice(0, n1).split(""), L2 = (big ? "efgh" : "def").slice(0, n2).split("");
       const pos = { s: [0, 2], t: [6, 2] };
-      const ys = (n) => (n === 2 ? [0.7, 3.3] : [0.4, 2, 3.6]);
+      const ys = (n) => (n === 2 ? [0.7, 3.3] : n === 3 ? [0.4, 2, 3.6] : [0, 1.33, 2.67, 4]);
+      const cap = big ? (lo, hi) => int(lo + 3, Math.round(hi * 1.7)) : int;
       L1.forEach((v, i) => (pos[v] = [2, ys(n1)[i]]));
       L2.forEach((v, i) => (pos[v] = [4, ys(n2)[i]]));
       const E = [], has = new Set();
       const add = (u, v, c) => { if (has.has(u + v) || has.has(v + u)) return; has.add(u + v); E.push({ u, v, c }); };
-      L1.forEach((v) => add("s", v, int(4, 18)));
-      L2.forEach((v) => add(v, "t", int(4, 18)));
-      L1.forEach((u, i) => L2.forEach((v, j) => { if (Math.abs(i - j) <= 1 && rnd() < 0.75) add(u, v, int(2, 15)); }));
+      L1.forEach((v) => add("s", v, cap(4, 18)));
+      L2.forEach((v) => add(v, "t", cap(4, 18)));
+      L1.forEach((u, i) => L2.forEach((v, j) => { if (Math.abs(i - j) <= 1 && rnd() < 0.75) add(u, v, cap(2, 15)); }));
       // zvislé hrany v rámci vrstvy: dávajú príležitosť na spätné hrany
-      for (const L of [L1, L2]) for (let i = 0; i + 1 < L.length; i++) if (rnd() < 0.6) rnd() < 0.5 ? add(L[i], L[i + 1], int(2, 10)) : add(L[i + 1], L[i], int(2, 10));
+      for (const L of [L1, L2]) for (let i = 0; i + 1 < L.length; i++) if (rnd() < 0.6) rnd() < 0.5 ? add(L[i], L[i + 1], cap(2, 10)) : add(L[i + 1], L[i], cap(2, 10));
       const net = { pos, V: Object.keys(pos), E };
       if (L1.some((v) => !E.some((e) => e.u === v && e.v !== "s")) || L2.some((v) => !E.some((e) => e.v === v && e.u !== "t"))) continue;
       const sol = solve(net);
-      if (sol.paths.length < 3 || sol.paths.length > 6 || sol.value < 6) continue;
+      if (big ? sol.paths.length < 5 || sol.paths.length > 9 || sol.value < 20 : sol.paths.length < 3 || sol.paths.length > 6 || sol.value < 6) continue;
       return net;
     }
     return parseNet(PRESETS.vzor2);
@@ -202,7 +204,7 @@
     const ui = shell(el, { title: T("toky.title"), hint: T("toky.hint"), tips });
     let mode = opts.preset || "gen", net, sol, iters = [];
 
-    ui.settings.append(select(T("toky.net"), [["gen", T("toky.gen")], ["vzor1", T("toky.vzor1")], ["vzor2", T("toky.vzor2")]], mode, (v) => { mode = v; fresh(); }));
+    ui.settings.append(select(T("toky.net"), [["gen", T("toky.gen")], ["gen2", T("toky.gen2")], ["vzor1", T("toky.vzor1")], ["vzor2", T("toky.vzor2")]], mode, (v) => { mode = v; fresh(); }));
 
     const fig0 = h("div", { class: "tk-fig" });
     const bIn = h("input", { class: "ft-cell tk-num", inputmode: "numeric", autocomplete: "off", "aria-label": T("toky.bound") });
@@ -225,7 +227,7 @@
       h("label", { class: "ft-row" }, h("span", { html: T("toky.cut_label") }), cutIn));
 
     function fresh() {
-      net = mode === "gen" ? generate(rng(newSeed()).next) : parseNet(PRESETS[mode]);
+      net = mode === "gen" || mode === "gen2" ? generate(rng(newSeed()).next, mode === "gen2") : parseNet(PRESETS[mode]);
       sol = solve(net);
       fig0.innerHTML = draw(net, zero(net));
       itBox.innerHTML = ""; iters = [];

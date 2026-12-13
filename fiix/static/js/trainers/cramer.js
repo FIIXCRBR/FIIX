@@ -3,7 +3,7 @@
    Kontrola rozvoja ide podľa riadku/stĺpca, ktorý si zvolil študent. */
 (function () {
   "use strict";
-  const { T, F, h, rng, newSeed, shell, select, feedback, matrixView, numHTML, parseNum, numMatches, markInput, la, sub } = window.FT;
+  const { T, F, h, rng, newSeed, shell, select, feedback, matrixView, numHTML, parseNum, numMatches, markInput, la, sub, NUMS, numsOf, numsSelect, niceMatrix } = window.FT;
 
   const tipsOf = (g) => { const t = []; for (let i = 1; T(`${g}.tip${i}`) !== `${g}.tip${i}`; i++) t.push(T(`${g}.tip${i}`)); return t; };
   const numIn = (label, cls = "") => h("input", { class: "ft-cell " + cls, type: "text", autocomplete: "off", spellcheck: "false", "aria-label": label });
@@ -18,7 +18,24 @@
   }
 
   // ---------- determinant ----------
-  function genDet(level, R) {
+  /** Väčšie čísla: náhodné prvky v rozsahu (pri 5 × 5 s nulami, aby sa dalo rozvíjať). */
+  function genDetBig(level, R, nums) {
+    const n = level === "4" ? 5 : level === "1" ? 3 : 4, [lo, hi] = NUMS[nums] || [-4, 5];
+    const zeros = n === 5 ? 9 : level === "2" ? 5 : n === 3 ? 1 : 3;
+    const nz = () => { for (;;) { const v = R.int(Math.min(lo, -4), Math.max(hi, 5)); if (v) return v; } };
+    for (let t = 0; t < 4000; t++) {
+      const M = Array.from({ length: n }, () => Array.from({ length: n }, nz));
+      R.shuffle([...Array(n * n).keys()]).slice(0, zeros + R.int(0, 2)).forEach((k) => { M[Math.floor(k / n)][k % n] = 0; });
+      const A = la.fromInt(M);
+      if (A.flat().filter((v) => Math.abs(v.val()) >= Math.max(hi, 5) / 2).length < n - 1) continue;
+      if (la.det(A).isZero()) continue;
+      return A;
+    }
+    throw new Error("generator");
+  }
+
+  function genDet(level, R, nums = "s") {
+    if (nums !== "s" || level === "4") return genDetBig(level, R, nums);
     const n = level === "1" ? 3 : 4;
     for (let t = 0; t < 4000; t++) {
       const A = randMatrix(R, n, -4, 5, n === 3 ? 1 : level === "2" ? 5 : 3);
@@ -31,13 +48,14 @@
 
   FT.register("determinant", (el, opts) => {
     const ui = shell(el, { title: T("det.title"), hint: T("det.hint"), tips: tipsOf("det") });
-    let level = ["1", "2", "3"].includes(opts.level) ? opts.level : "1", A, n, line, rows = [], detIn;
-    ui.settings.append(select(T("common.level"), [["1", T("det.level1")], ["2", T("det.level2")], ["3", T("det.level3")]], level, (v) => { level = v; fresh(); }));
+    let level = ["1", "2", "3", "4"].includes(opts.level) ? opts.level : "1", nums = numsOf(opts), A, n, line, rows = [], detIn;
+    ui.settings.append(select(T("common.level"), ["1", "2", "3", "4"].map((v) => [v, T("det.level" + v)]), level, (v) => { level = v; fresh(); }),
+      numsSelect(nums, (v) => { nums = v; fresh(); }));
     const head = h("div", {}), lineBox = h("div", {}), body = h("div", {});
     ui.body.append(head, lineBox, body);
 
     function fresh() {
-      A = genDet(level, rng(newSeed()));
+      A = genDet(level, rng(newSeed()), nums);
       n = A.length;
       head.innerHTML = "";
       head.append(h("p", { class: "ft-task", text: T("det.task") }), h("div", { class: "ft-row" }, h("span", { text: "A =" }), matrixView(A)));
@@ -143,8 +161,28 @@
   // vzor z materiálu (s. 1–2)
   const VZOR = { A: [[-2, 0, 3, 0], [0, 1, 0, -3], [2, 3, -2, 0], [0, 0, -3, 2]], b: [14, 0, -1, -10] };
 
-  function genCramer(level, R) {
+  /** Väčšie čísla: regulárna A z FT.niceMatrix (det A deliteľný malými číslami), x celé. */
+  function genCramerBig(level, R, nums) {
+    const n = level === "2" || level === "4" ? 4 : 3, [lo, hi] = NUMS[nums] || [-4, 4];
+    const singular = (level === "3" || level === "4") && R.next() < 0.4;
+    const xr = nums === "l" ? 9 : 6, bmax = nums === "l" ? 300 : 120;
+    for (let t = 0; t < 400; t++) {
+      let M = niceMatrix(R, n, Math.min(lo, -4), Math.max(hi, 4), [1, -1, 2, -2, 3, -3, 4, -4, 5, -5, 6, -6, 8, -8, 10, -10, 12, -12], 60);
+      if (!M) continue;
+      if (singular) { const p = R.pick([-2, -1, 1, 2]); M[n - 1] = M[0].map((v, j) => p * v + M[1][j]); if (M[n - 1].some((v) => v < Math.min(lo, -8) || v > Math.max(hi, 8))) continue; M = R.shuffle(M); }
+      const A = la.fromInt(M);
+      if (singular !== la.det(A).isZero()) continue;
+      const x = Array.from({ length: n }, () => F(R.int(-xr, xr)));
+      const b = A.map((r) => r.reduce((s, a, j) => s.add(a.mul(x[j])), F(0)));
+      if (b.some((v) => Math.abs(v.val()) > bmax)) continue;
+      return { A, b };
+    }
+    throw new Error("generator");
+  }
+
+  function genCramer(level, R, nums = "s") {
     if (level === "vzor") return { A: la.fromInt(VZOR.A), b: VZOR.b.map((v) => F(v)) };
+    if (nums !== "s" || level === "4") return genCramerBig(level, R, nums);
     const n = level === "2" ? 4 : 3;
     const singular = level === "3" && R.next() < 0.4;
     for (let t = 0; t < 4000; t++) {
@@ -172,13 +210,14 @@
 
   FT.register("cramer", (el, opts) => {
     const ui = shell(el, { title: T("cramer.title"), hint: T("cramer.hint"), tips: tipsOf("cramer") });
-    let level = ["1", "2", "3", "vzor"].includes(opts.level) ? opts.level : "1", task, n, V, detIn, dIns, xIns, kindIn;
-    ui.settings.append(select(T("common.level"), [["1", T("cramer.level1")], ["2", T("cramer.level2")], ["3", T("cramer.level3")], ["vzor", T("cramer.vzor")]], level, (v) => { level = v; fresh(); }));
+    let level = ["1", "2", "3", "4", "vzor"].includes(opts.level) ? opts.level : "1", nums = numsOf(opts), task, n, V, detIn, dIns, xIns, kindIn;
+    ui.settings.append(select(T("common.level"), [...["1", "2", "3", "4"].map((v) => [v, T("cramer.level" + v)]), ["vzor", T("cramer.vzor")]], level, (v) => { level = v; fresh(); }),
+      numsSelect(nums, (v) => { nums = v; fresh(); }));
 
     const Ai = (i) => task.A.map((r, k) => r.map((v, j) => (j === i ? task.b[k] : v)));
 
     function fresh() {
-      task = genCramer(level, rng(newSeed()));
+      task = genCramer(level, rng(newSeed()), nums);
       n = task.A.length; V = VARS[n];
       ui.body.innerHTML = "";
       ui.body.append(h("p", { class: "ft-task", text: T("cramer.task") }),
@@ -289,4 +328,5 @@
   });
 
   window.FT.cramer = { genDet, genCramer, VZOR };
+  FT.gen = Object.assign(FT.gen || {}, { determinant: genDet, cramer: genCramer });
 })();

@@ -3,6 +3,7 @@ title: Maximálny tok – Ford–Fulkerson cestu po ceste
 hint: "Hrana má zápis <b>f/c</b> (tok/kapacita). Zapíšte hornú hranicu toku, potom zväčšujúce cesty: vrcholy oddeľte medzerou (<code>s a d t</code>). Smer hrany (→ dopredu, ← dozadu) sa určí sám. Po každej ceste sa sieť prekreslí podľa vášho toku."
 net: Sieť
 gen: náhodná sieť
+gen2: väčšia náhodná sieť, viac ciest
 vzor1: "Vzor 1: 7 vrcholov, |f| = 78"
 vzor2: "Vzor 2: tok menší ako hranica"
 task: "Nájdite maximálny tok zo zdroja <b>s</b> do výpustu <b>t</b>. Na začiatku je tok všade 0."
