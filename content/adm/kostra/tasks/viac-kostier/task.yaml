@@ -1,0 +1,24 @@
+title:
+  sk: "Viac minimálnych kostier"
+  uk: "Кілька мінімальних остовів"
+source: "Materiál ADM G5"
+level: B
+parts:
+- id: a
+  kind: text
+  prompt:
+    sk: "váha minimálnej kostry"
+    uk: "вага мінімального остова"
+  answer: ["17"]
+- id: b
+  kind: text
+  prompt:
+    sk: "počet rôznych minimálnych kostier"
+    uk: "кількість різних мінімальних остовів"
+  answer: ["3"]
+- id: c
+  kind: text
+  prompt:
+    sk: "Prim s koreňom a: poradie, v akom pribúdajú vrcholy"
+    uk: "Прим із коренем a: порядок, у якому додаються вершини"
+  answer: ["a f e b c d g", "a – f – e – b – c – d – g", "a, f, e, b, c, d, g", "a,f,e,b,c,d,g", "a-f-e-b-c-d-g", "afebcdg", "a–f–e–b–c–d–g"]

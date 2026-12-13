@@ -1,0 +1,39 @@
+title:
+  sk: "Typ grafu podľa stupňov"
+  uk: "Тип графа за степенями"
+source: "Materiál ADM G2"
+level: B
+parts:
+- id: a
+  kind: choice
+  prompt:
+    sk: "stupne 2, 4, 4, 6, 2"
+    uk: "степені 2, 4, 4, 6, 2"
+  options: ["eulerovský", "semieulerovský", "ani jedno"]
+  answer: "eulerovský"
+  option_labels:
+    uk: ["ейлерів", "напівейлерів", "ні те, ні інше"]
+- id: b
+  kind: choice
+  prompt:
+    sk: "stupne 3, 3, 2, 2, 4, 1, 1"
+    uk: "степені 3, 3, 2, 2, 4, 1, 1"
+  options: ["eulerovský", "semieulerovský", "ani jedno"]
+  answer: "ani jedno"
+  option_labels:
+    uk: ["ейлерів", "напівейлерів", "ні те, ні інше"]
+- id: c
+  kind: choice
+  prompt:
+    sk: "stupne 5, 3, 2, 2"
+    uk: "степені 5, 3, 2, 2"
+  options: ["eulerovský", "semieulerovský", "ani jedno"]
+  answer: "semieulerovský"
+  option_labels:
+    uk: ["ейлерів", "напівейлерів", "ні те, ні інше"]
+- id: d
+  kind: text
+  prompt:
+    sk: "koľko nepárnych vrcholov ostane po semieulerizácii grafu b)"
+    uk: "скільки непарних вершин залишиться після напівейлеризації графа b)"
+  answer: ["2"]

@@ -1,0 +1,37 @@
+title:
+  sk: "K₅: najbližšie vloženie"
+  uk: "K₅: найближча вставка"
+source: "Materiál ADM G3"
+level: B
+parts:
+- id: a
+  kind: choice
+  prompt:
+    sk: "tretí vrchol trojuholníka (k hrane A–B)"
+    uk: "третя вершина трикутника (до ребра A–B)"
+  options: ["C", "D", "E"]
+  answer: "E"
+- id: b
+  kind: text
+  prompt:
+    sk: "výsledná kružnica"
+    uk: "отриманий цикл"
+  answer: ["A B D C E", "A – B – D – C – E", "A, B, D, C, E", "A,B,D,C,E", "A-B-D-C-E", "ABDCE", "A–B–D–C–E"]
+- id: c
+  kind: text
+  prompt:
+    sk: "váha kružnice"
+    uk: "вага циклу"
+  answer: ["40"]
+- id: d
+  kind: text
+  prompt:
+    sk: "váha optimálnej kružnice (hrubá sila)"
+    uk: "вага оптимального циклу (повний перебір)"
+  answer: ["40"]
+- id: e
+  kind: text
+  prompt:
+    sk: "váha cesty, keď z kružnice vynecháme najdrahšiu hranu"
+    uk: "вага шляху, якщо з циклу прибрати найдорожче ребро"
+  answer: ["23"]

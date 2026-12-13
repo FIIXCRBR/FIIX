@@ -1,0 +1,1 @@
+Grafy sú súvislé, dané sú stupne ich vrcholov. Určte typ grafu.

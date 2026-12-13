@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% import "_macros.html" as m %}
+{% block head %}{{ m.trainer_assets(trainers_in(lesson)) }}{% endblock %}
 {% from "_ai.html" import ai_chat with context %}
 {% block title %}{{ loc(unit.title) }}{% endblock %}
 {% block main_class %}page page-with-rail{% endblock %}

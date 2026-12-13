@@ -1,0 +1,34 @@
+title:
+  sk: "Sedem mostov a úpravy grafu"
+  uk: "Сім мостів і зміни графа"
+source: "Materiál ADM G1, príklad 10"
+level: B
+parts:
+- id: b
+  kind: choice
+  prompt:
+    sk: "Graf je"
+    uk: "Граф"
+  options: ["eulerovský", "semieulerovský", "ani jedno"]
+  answer: "ani jedno"
+  option_labels:
+    uk: ["ейлерів", "напівейлерів", "ні те, ні інше"]
+- id: d
+  kind: text
+  prompt:
+    sk: "Najmenej koľko mostov treba pridať, aby bol graf semieulerovský?"
+    uk: "Щонайменше скільки мостів треба додати, щоб граф став напівейлеровим?"
+  answer: ["1"]
+- id: e
+  kind: text
+  prompt:
+    sk: "Najmenej koľko mostov treba pridať, aby bol graf eulerovský?"
+    uk: "Щонайменше скільки мостів треба додати, щоб граф став ейлеровим?"
+  answer: ["2"]
+- id: f
+  kind: multi
+  prompt:
+    sk: "Pridáme most BD. Kde môže začať ťah cez všetky mosty?"
+    uk: "Додамо міст BD. Де може починатися ланцюг через усі мости?"
+  options: ["A", "B", "C", "D"]
+  answer: ["A", "C"]

@@ -1,0 +1,48 @@
+title:
+  sk: "Ako urobiť graf eulerovským"
+  uk: "Як зробити граф ейлеровим"
+source: "Materiál ADM G1"
+level: A+
+parts:
+- id: a
+  kind: text
+  prompt:
+    sk: "Najmenej koľko hrán treba z K₆ odobrať, aby vznikol eulerovský graf?"
+    uk: "Щонайменше скільки ребер треба прибрати з K₆, щоб утворився ейлерів граф?"
+  answer: ["3"]
+- id: b
+  kind: text
+  prompt:
+    sk: "Najmenej koľko hrán treba z K₈ odobrať, aby vznikol eulerovský graf?"
+    uk: "Щонайменше скільки ребер треба прибрати з K₈, щоб утворився ейлерів граф?"
+  answer: ["4"]
+- id: c
+  kind: choice
+  prompt:
+    sk: "K_(m,n) je eulerovský práve vtedy, keď"
+    uk: "K_(m,n) ейлерів тоді й лише тоді, коли"
+  options: ["m aj n sú párne", "m + n je párne", "mn je párne"]
+  answer: "m aj n sú párne"
+  option_labels:
+    uk: ["m і n обидва парні", "m + n парне", "mn парне"]
+- id: d
+  kind: choice
+  prompt:
+    sk: "Kₙ (n ≥ 2) je eulerovský práve vtedy, keď"
+    uk: "Kₙ (n ≥ 2) ейлерів тоді й лише тоді, коли"
+  options: ["n je nepárne", "n je párne", "nikdy"]
+  answer: "n je nepárne"
+  option_labels:
+    uk: ["n непарне", "n парне", "ніколи"]
+- id: e
+  kind: text
+  prompt:
+    sk: "Súvislý graf má 10 vrcholov nepárneho stupňa. Najmenej koľkými ťahmi ho nakreslíme?"
+    uk: "Зв'язний граф має 10 вершин непарного степеня. Щонайменше скількома ланцюгами його намалюємо?"
+  answer: ["5"]
+- id: f
+  kind: text
+  prompt:
+    sk: "Najmenej koľkými ťahmi nakreslíme hrany kocky (8 vrcholov, každý stupňa 3)?"
+    uk: "Щонайменше скількома ланцюгами намалюємо ребра куба (8 вершин, кожна степеня 3)?"
+  answer: ["4"]

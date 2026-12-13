@@ -1,0 +1,13 @@
+title:
+  sk: "Kritická cesta a rozvrh"
+  uk: "Критичний шлях і розклад"
+summary:
+  sk: "Kritický čas úloh, kritická cesta, rozvrh pre viac pracovníkov, dolný odhad."
+  uk: "Критичний час завдань, критичний шлях, розклад для кількох виконавців, нижня оцінка."
+sources:
+- "Materiál ADM G6: kritická cesta"
+tasks:
+- zahrada
+- rozvrh-2
+- zadanie-grafom
+- zadanie-tabulkou

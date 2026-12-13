@@ -1,0 +1,30 @@
+title:
+  sk: "Zjednodušenie výrazov s inverziami"
+  uk: "Спрощення виразів з оберненими"
+source: "Materiál ADM 03, príklady 14 a 15"
+level: B
+parts:
+- id: a
+  kind: choice
+  prompt: "(AB)⁻¹(AC⁻¹)(D⁻¹C⁻¹)⁻¹D⁻¹ ="
+  options: ["B⁻¹", "A⁻¹", "B⁻¹C⁻¹D", "I"]
+  answer: "B⁻¹"
+- id: b
+  kind: choice
+  prompt: "(AC⁻¹)⁻¹(AC⁻¹)(AC⁻¹)⁻¹AD⁻¹ ="
+  options: ["CD⁻¹", "AD⁻¹", "C⁻¹D⁻¹", "D⁻¹C"]
+  answer: "CD⁻¹"
+- id: c
+  kind: choice
+  prompt:
+    sk: "CᵀB⁻¹A²BAC⁻¹DA⁻²BᵀC⁻² = Cᵀ, potom D ="
+    uk: "CᵀB⁻¹A²BAC⁻¹DA⁻²BᵀC⁻² = Cᵀ, тоді D ="
+  options: ["CA⁻¹B⁻¹A⁻²BC²(Bᵀ)⁻¹A²", "A²BᵀC²", "Cᵀ", "A⁻²BC⁻¹"]
+  answer: "CA⁻¹B⁻¹A⁻²BC²(Bᵀ)⁻¹A²"
+- id: d
+  kind: choice
+  prompt:
+    sk: "ABCᵀDBAᵀC = ABᵀ, potom D ="
+    uk: "ABCᵀDBAᵀC = ABᵀ, тоді D ="
+  options: ["(Cᵀ)⁻¹B⁻¹BᵀC⁻¹(Aᵀ)⁻¹B⁻¹", "BᵀB⁻¹", "A⁻¹BᵀC⁻¹", "(Cᵀ)⁻¹Bᵀ(Aᵀ)⁻¹"]
+  answer: "(Cᵀ)⁻¹B⁻¹BᵀC⁻¹(Aᵀ)⁻¹B⁻¹"

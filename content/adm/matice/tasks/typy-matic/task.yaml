@@ -1,0 +1,90 @@
+title:
+  sk: "Typy matíc"
+  uk: "Типи матриць"
+source: "Materiál ADM 01, príklad 7"
+level: B
+parts:
+- id: a
+  kind: multi
+  prompt: "A = [[−1 4; 0 1; 6 0]]"
+  options: ["štvorcová", "diagonálna", "horná trojuholníková", "dolná trojuholníková", "symetrická", "skoseno-symetrická", "žiadna"]
+  answer: ["žiadna"]
+  option_labels:
+    uk: ["квадратна", "діагональна", "верхня трикутна", "нижня трикутна", "симетрична", "кососиметрична", "жодна"]
+- id: b
+  kind: multi
+  prompt: "B = [[2 0; 0 −1]]"
+  options: ["štvorcová", "diagonálna", "horná trojuholníková", "dolná trojuholníková", "symetrická", "skoseno-symetrická", "žiadna"]
+  answer: ["štvorcová", "diagonálna", "horná trojuholníková", "dolná trojuholníková", "symetrická"]
+  option_labels:
+    uk: ["квадратна", "діагональна", "верхня трикутна", "нижня трикутна", "симетрична", "кососиметрична", "жодна"]
+- id: c
+  kind: multi
+  prompt: "C = [[−1 1; −1 1]]"
+  options: ["štvorcová", "diagonálna", "horná trojuholníková", "dolná trojuholníková", "symetrická", "skoseno-symetrická", "žiadna"]
+  answer: ["štvorcová"]
+  option_labels:
+    uk: ["квадратна", "діагональна", "верхня трикутна", "нижня трикутна", "симетрична", "кососиметрична", "жодна"]
+- id: e
+  kind: multi
+  prompt: "E = [[0 0 6; 0 −6 0; −6 0 0]]"
+  options: ["štvorcová", "diagonálna", "horná trojuholníková", "dolná trojuholníková", "symetrická", "skoseno-symetrická", "žiadna"]
+  answer: ["štvorcová"]
+  option_labels:
+    uk: ["квадратна", "діагональна", "верхня трикутна", "нижня трикутна", "симетрична", "кососиметрична", "жодна"]
+- id: f
+  kind: multi
+  prompt: "F = [[1 0 0 1; 0 0 1 1; 0 1 0 0; 1 1 0 1]]"
+  options: ["štvorcová", "diagonálna", "horná trojuholníková", "dolná trojuholníková", "symetrická", "skoseno-symetrická", "žiadna"]
+  answer: ["štvorcová", "symetrická"]
+  option_labels:
+    uk: ["квадратна", "діагональна", "верхня трикутна", "нижня трикутна", "симетрична", "кососиметрична", "жодна"]
+- id: g
+  kind: multi
+  prompt: "G = [[6 0 0; 0 6 0; 0 0 6]]"
+  options: ["štvorcová", "diagonálna", "horná trojuholníková", "dolná trojuholníková", "symetrická", "skoseno-symetrická", "žiadna"]
+  answer: ["štvorcová", "diagonálna", "horná trojuholníková", "dolná trojuholníková", "symetrická"]
+  option_labels:
+    uk: ["квадратна", "діагональна", "верхня трикутна", "нижня трикутна", "симетрична", "кососиметрична", "жодна"]
+- id: h
+  kind: multi
+  prompt: "H = [[0 −1 6 2; 1 0 −7 1; −6 7 0 −4; −2 −1 4 0]]"
+  options: ["štvorcová", "diagonálna", "horná trojuholníková", "dolná trojuholníková", "symetrická", "skoseno-symetrická", "žiadna"]
+  answer: ["štvorcová", "skoseno-symetrická"]
+  option_labels:
+    uk: ["квадратна", "діагональна", "верхня трикутна", "нижня трикутна", "симетрична", "кососиметрична", "жодна"]
+- id: k
+  kind: multi
+  prompt: "K = [[1 2 3 4; −2 1 5 6; −3 −5 1 7; −4 −6 −7 1]]"
+  options: ["štvorcová", "diagonálna", "horná trojuholníková", "dolná trojuholníková", "symetrická", "skoseno-symetrická", "žiadna"]
+  answer: ["štvorcová"]
+  option_labels:
+    uk: ["квадратна", "діагональна", "верхня трикутна", "нижня трикутна", "симетрична", "кососиметрична", "жодна"]
+- id: l
+  kind: multi
+  prompt: "L = [[1 1 1; 0 1 1; 0 0 1]]"
+  options: ["štvorcová", "diagonálna", "horná trojuholníková", "dolná trojuholníková", "symetrická", "skoseno-symetrická", "žiadna"]
+  answer: ["štvorcová", "horná trojuholníková"]
+  option_labels:
+    uk: ["квадратна", "діагональна", "верхня трикутна", "нижня трикутна", "симетрична", "кососиметрична", "жодна"]
+- id: m
+  kind: multi
+  prompt: "M = [[0 0 0; 1 0 0; 1 1 0]]"
+  options: ["štvorcová", "diagonálna", "horná trojuholníková", "dolná trojuholníková", "symetrická", "skoseno-symetrická", "žiadna"]
+  answer: ["štvorcová", "dolná trojuholníková"]
+  option_labels:
+    uk: ["квадратна", "діагональна", "верхня трикутна", "нижня трикутна", "симетрична", "кососиметрична", "жодна"]
+- id: n
+  kind: multi
+  prompt: "N = [[1 0 0; 0 1 0; 0 0 1]]"
+  options: ["štvorcová", "diagonálna", "horná trojuholníková", "dolná trojuholníková", "symetrická", "skoseno-symetrická", "žiadna"]
+  answer: ["štvorcová", "diagonálna", "horná trojuholníková", "dolná trojuholníková", "symetrická"]
+  option_labels:
+    uk: ["квадратна", "діагональна", "верхня трикутна", "нижня трикутна", "симетрична", "кососиметрична", "жодна"]
+- id: q
+  kind: multi
+  prompt: "Q = [[−2 0 0; 4 0 0; −1 2 3]]"
+  options: ["štvorcová", "diagonálna", "horná trojuholníková", "dolná trojuholníková", "symetrická", "skoseno-symetrická", "žiadna"]
+  answer: ["štvorcová", "dolná trojuholníková"]
+  option_labels:
+    uk: ["квадратна", "діагональна", "верхня трикутна", "нижня трикутна", "симетрична", "кососиметрична", "жодна"]

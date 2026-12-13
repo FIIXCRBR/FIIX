@@ -1,0 +1,59 @@
+title:
+  sk: "Prechádzky v domčeku"
+  uk: "Маршрути в будиночку"
+source: "Materiál ADM G1, príklad 6"
+level: B
+parts:
+- id: a
+  kind: choice
+  prompt: "A, B, D, E"
+  options: ["prechádzka, ale nie ťah", "ťah, ale nie cesta", "cesta", "okruh, ale nie cyklus", "cyklus"]
+  answer: "cesta"
+  option_labels:
+    uk: ["маршрут, але не ланцюг", "ланцюг, але не шлях", "шлях", "замкнений ланцюг, але не цикл", "цикл"]
+- id: b
+  kind: choice
+  prompt: "A, C, D, A, B"
+  options: ["prechádzka, ale nie ťah", "ťah, ale nie cesta", "cesta", "okruh, ale nie cyklus", "cyklus"]
+  answer: "ťah, ale nie cesta"
+  option_labels:
+    uk: ["маршрут, але не ланцюг", "ланцюг, але не шлях", "шлях", "замкнений ланцюг, але не цикл", "цикл"]
+- id: c
+  kind: choice
+  prompt: "A, B, D, C, A"
+  options: ["prechádzka, ale nie ťah", "ťah, ale nie cesta", "cesta", "okruh, ale nie cyklus", "cyklus"]
+  answer: "cyklus"
+  option_labels:
+    uk: ["маршрут, але не ланцюг", "ланцюг, але не шлях", "шлях", "замкнений ланцюг, але не цикл", "цикл"]
+- id: d
+  kind: choice
+  prompt: "C, D, E, C, A, D, B, C"
+  options: ["prechádzka, ale nie ťah", "ťah, ale nie cesta", "cesta", "okruh, ale nie cyklus", "cyklus"]
+  answer: "okruh, ale nie cyklus"
+  option_labels:
+    uk: ["маршрут, але не ланцюг", "ланцюг, але не шлях", "шлях", "замкнений ланцюг, але не цикл", "цикл"]
+- id: e
+  kind: choice
+  prompt: "A, C, A, B"
+  options: ["prechádzka, ale nie ťah", "ťah, ale nie cesta", "cesta", "okruh, ale nie cyklus", "cyklus"]
+  answer: "prechádzka, ale nie ťah"
+  option_labels:
+    uk: ["маршрут, але не ланцюг", "ланцюг, але не шлях", "шлях", "замкнений ланцюг, але не цикл", "цикл"]
+- id: f
+  kind: choice
+  prompt:
+    sk: "Platí: každá cesta je ťah."
+    uk: "Чи правда: кожен шлях є ланцюгом."
+  options: ["áno", "nie"]
+  answer: "áno"
+  option_labels:
+    uk: ["так", "ні"]
+- id: g
+  kind: choice
+  prompt:
+    sk: "Platí: každý ťah je cesta."
+    uk: "Чи правда: кожен ланцюг є шляхом."
+  options: ["áno", "nie"]
+  answer: "nie"
+  option_labels:
+    uk: ["так", "ні"]

@@ -1,0 +1,61 @@
+title:
+  sk: "Úplné, bipartitné a planárne grafy"
+  uk: "Повні, дводольні й планарні графи"
+source: "Materiál ADM G1, príklad 5"
+level: B
+parts:
+- id: a
+  kind: text
+  prompt: "|E(K₈)|"
+  answer: ["28"]
+- id: b
+  kind: text
+  prompt: "|E(K_(4,5))|"
+  answer: ["20"]
+- id: c
+  kind: text
+  prompt:
+    sk: "Graf má 8 vrcholov a 10 hrán. Koľko hrán má jeho doplnok?"
+    uk: "Граф має 8 вершин і 10 ребер. Скільки ребер має його доповнення?"
+  answer: ["18"]
+- id: d
+  kind: choice
+  prompt:
+    sk: "Ktorý graf **nie je** planárny?"
+    uk: "Який граф **не** планарний?"
+  options: ["K₄", "K_(2,3)", "K_(3,3)", "C₆"]
+  answer: "K_(3,3)"
+- id: e
+  kind: multi
+  prompt:
+    sk: "Ktoré grafy sú bipartitné?"
+    uk: "Які графи дводольні?"
+  options: ["C₄", "C₅", "K_(2,3)", "K₃"]
+  answer: ["C₄", "K_(2,3)"]
+- id: f
+  kind: choice
+  prompt:
+    sk: "Šesťuholník s uhlopriečkou AD je"
+    uk: "Шестикутник із діагоналлю AD"
+  options: ["bipartitný", "nie je bipartitný"]
+  answer: "bipartitný"
+  option_labels:
+    uk: ["дводольний", "не дводольний"]
+- id: g
+  kind: choice
+  prompt:
+    sk: "Šesťuholník s uhlopriečkou AC je"
+    uk: "Шестикутник із діагоналлю AC"
+  options: ["bipartitný", "nie je bipartitný"]
+  answer: "nie je bipartitný"
+  option_labels:
+    uk: ["дводольний", "не дводольний"]
+- id: h
+  kind: choice
+  prompt:
+    sk: "Graf a jeho doplnok spolu tvoria"
+    uk: "Граф і його доповнення разом утворюють"
+  options: ["úplný graf Kₙ", "bipartitný graf", "cyklus Cₙ"]
+  answer: "úplný graf Kₙ"
+  option_labels:
+    uk: ["повний граф Kₙ", "дводольний граф", "цикл Cₙ"]

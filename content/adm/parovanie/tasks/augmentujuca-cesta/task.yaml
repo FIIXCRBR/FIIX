@@ -1,0 +1,27 @@
+title:
+  sk: "Augmentujúca cesta"
+  uk: "Збільшувальний шлях"
+source: "Materiál ADM G10"
+level: B
+parts:
+- id: a
+  kind: text
+  prompt:
+    sk: "Augmentujúca cesta z vrcholu e (končí v nesaturovanom vrchole)"
+    uk: "Збільшувальний шлях з вершини e (закінчується в ненасиченій вершині)"
+  answer: ["e j d k f m", "e – j – d – k – f – m", "e, j, d, k, f, m", "e,j,d,k,f,m", "e-j-d-k-f-m", "ejdkfm", "e–j–d–k–f–m"]
+- id: b
+  kind: text
+  prompt:
+    sk: "Veľkosť maximálneho párovania"
+    uk: "Розмір максимального парування"
+  answer: ["6"]
+- id: c
+  kind: choice
+  prompt:
+    sk: "Existuje X-matching?"
+    uk: "Чи існує X-matching?"
+  options: ["áno", "nie, napr. S = {a, c} má N(S) = {h}"]
+  answer: "nie, napr. S = {a, c} má N(S) = {h}"
+  option_labels:
+    uk: ["так", "ні, напр. S = {a, c} має N(S) = {h}"]

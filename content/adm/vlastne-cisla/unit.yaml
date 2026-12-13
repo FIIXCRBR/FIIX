@@ -1,0 +1,16 @@
+title:
+  sk: "Vlastné čísla a diagonalizácia"
+  uk: "Власні числа й діагоналізація"
+summary:
+  sk: "Charakteristický polynóm, vlastné čísla a vektory, podobnosť, diagonalizácia, mocniny matice, mocninová metóda."
+  uk: "Характеристичний многочлен, власні числа й вектори, подібність, діагоналізація, степені матриці, степеневий метод."
+sources:
+- "Materiál ADM 07: vlastné čísla"
+- "Materiál ADM: príprava na písomku z algebry"
+tasks:
+- overenie-vlastneho-vektora
+- podobnost
+- polynom-a-rozmer
+- polynom-a-determinant
+- vlastnosti-vlastnych-cisel
+- podobnost-teoria

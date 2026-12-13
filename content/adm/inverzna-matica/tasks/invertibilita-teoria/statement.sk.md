@@ -1,0 +1,1 @@
+Teoretické otázky — zdôvodnite si každú odpoveď.

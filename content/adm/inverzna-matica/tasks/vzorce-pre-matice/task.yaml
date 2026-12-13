@@ -1,0 +1,36 @@
+title:
+  sk: "(A+B)(A−B) a ďalšie vzorce"
+  uk: "(A+B)(A−B) та інші формули"
+source: "Materiál ADM 03, príklady 9"
+level: A+
+parts:
+- id: b
+  kind: choice
+  prompt:
+    sk: "Kedy platí (A+B)(A−B) = A² − B²?"
+    uk: "Коли справджується (A+B)(A−B) = A² − B²?"
+  options: ["práve vtedy, keď AB = BA", "vždy", "len pre B = 0"]
+  answer: "práve vtedy, keď AB = BA"
+  option_labels:
+    uk: ["тоді й лише тоді, коли AB = BA", "завжди", "лише для B = 0"]
+- id: c
+  kind: choice
+  prompt:
+    sk: "Platná formula pre (A+B)(A−B)"
+    uk: "Правильна формула для (A+B)(A−B)"
+  options: ["A² − AB + BA − B²", "A² − 2AB − B²", "A² + AB − BA − B²"]
+  answer: "A² − AB + BA − B²"
+- id: d
+  kind: choice
+  prompt:
+    sk: "Platná formula pre (A+B)³"
+    uk: "Правильна формула для (A+B)³"
+  options: ["A³ + A²B + ABA + AB² + BA² + BAB + B²A + B³", "A³ + 3A²B + 3AB² + B³", "A³ + B³"]
+  answer: "A³ + A²B + ABA + AB² + BA² + BAB + B²A + B³"
+- id: e
+  kind: choice
+  prompt:
+    sk: "Platná formula pre A³ − B³, ak AB = BA"
+    uk: "Правильна формула для A³ − B³, якщо AB = BA"
+  options: ["(A−B)(A² + AB + B²)", "(A−B)³", "(A−B)(A² − B²)"]
+  answer: "(A−B)(A² + AB + B²)"

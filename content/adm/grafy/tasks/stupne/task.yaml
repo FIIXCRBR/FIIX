@@ -1,0 +1,23 @@
+title:
+  sk: "Stupne a veta o súčte stupňov"
+  uk: "Степені й теорема про суму степенів"
+source: "Materiál ADM G1, príklad 2"
+level: B
+parts:
+- id: b
+  kind: text
+  prompt: "Σ deg v"
+  answer: ["14"]
+- id: c
+  kind: multi
+  prompt:
+    sk: "vrcholy nepárneho stupňa"
+    uk: "вершини непарного степеня"
+  options: ["A", "B", "C", "D", "E", "F"]
+  answer: ["A", "B", "D", "E"]
+- id: d
+  kind: text
+  prompt:
+    sk: "stupeň C, ak by sme slučku nahradili hranou CF"
+    uk: "степінь C, якби петлю замінили ребром CF"
+  answer: ["3"]

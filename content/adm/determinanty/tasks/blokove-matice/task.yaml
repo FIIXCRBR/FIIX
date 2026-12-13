@@ -1,0 +1,28 @@
+title:
+  sk: "Blokové trojuholníkové matice"
+  uk: "Блочні трикутні матриці"
+source: "Materiál ADM 04, príklad 36"
+level: B
+parts:
+- id: a
+  kind: text
+  prompt:
+    sk: "a) detA (ľavý horný blok 3 × 3)"
+    uk: "a) detA (лівий верхній блок 3 × 3)"
+  answer: ["2"]
+- id: b
+  kind: text
+  prompt:
+    sk: "a) detB (pravý dolný blok 3 × 3)"
+    uk: "a) detB (правий нижній блок 3 × 3)"
+  answer: ["-12", "−12"]
+- id: c
+  kind: text
+  prompt: "a) detM"
+  answer: ["-24", "−24"]
+- id: d
+  kind: text
+  prompt:
+    sk: "b) detM (pozor: blok vľavo dole nie je nulový — rozviňte podľa vhodného riadku)"
+    uk: "b) detM (увага: блок унизу ліворуч не нульовий — розкладіть за відповідним рядком)"
+  answer: ["1"]

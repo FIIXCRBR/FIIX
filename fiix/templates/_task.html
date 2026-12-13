@@ -24,10 +24,11 @@
                {% if part.example %}placeholder="{{ t('task.example') }}: {{ part.example }}"{% endif %}>
       {% else %}
         <div class="choices">
+        {%- set labels = (part.option_labels or {}).get(current_lang()) or part.options %}
         {% for opt in part.options %}
           <label class="choice">
             <input type="{{ 'checkbox' if part.kind == 'multi' else 'radio' }}" name="{{ part.id }}" value="{{ opt }}">
-            <span>{{ opt|md_inline }}</span>
+            <span>{{ labels[loop.index0]|md_inline }}</span>
           </label>
         {% endfor %}
         </div>

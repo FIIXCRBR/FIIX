@@ -1,0 +1,48 @@
+title:
+  sk: "Komutatívne dvojice"
+  uk: "Комутативні пари"
+source: "Materiál ADM 01, príklad 9"
+level: B
+parts:
+- id: a
+  kind: choice
+  prompt: "L, M"
+  options: ["áno, XY = YX", "nie, XY ≠ YX", "aspoň jeden zo súčinov sa nedá vypočítať"]
+  answer: "nie, XY ≠ YX"
+  option_labels:
+    uk: ["так, XY = YX", "ні, XY ≠ YX", "хоча б один із добутків обчислити неможливо"]
+- id: b
+  kind: choice
+  prompt: "G, H"
+  options: ["áno, XY = YX", "nie, XY ≠ YX", "aspoň jeden zo súčinov sa nedá vypočítať"]
+  answer: "áno, XY = YX"
+  option_labels:
+    uk: ["так, XY = YX", "ні, XY ≠ YX", "хоча б один із добутків обчислити неможливо"]
+- id: c
+  kind: choice
+  prompt: "A, K"
+  options: ["áno, XY = YX", "nie, XY ≠ YX", "aspoň jeden zo súčinov sa nedá vypočítať"]
+  answer: "nie, XY ≠ YX"
+  option_labels:
+    uk: ["так, XY = YX", "ні, XY ≠ YX", "хоча б один із добутків обчислити неможливо"]
+- id: d
+  kind: choice
+  prompt: "N, P"
+  options: ["áno, XY = YX", "nie, XY ≠ YX", "aspoň jeden zo súčinov sa nedá vypočítať"]
+  answer: "áno, XY = YX"
+  option_labels:
+    uk: ["так, XY = YX", "ні, XY ≠ YX", "хоча б один із добутків обчислити неможливо"]
+- id: e
+  kind: choice
+  prompt: "F, Q"
+  options: ["áno, XY = YX", "nie, XY ≠ YX", "aspoň jeden zo súčinov sa nedá vypočítať"]
+  answer: "nie, XY ≠ YX"
+  option_labels:
+    uk: ["так, XY = YX", "ні, XY ≠ YX", "хоча б один із добутків обчислити неможливо"]
+- id: f
+  kind: choice
+  prompt: "R, J"
+  options: ["áno, XY = YX", "nie, XY ≠ YX", "aspoň jeden zo súčinov sa nedá vypočítať"]
+  answer: "nie, XY ≠ YX"
+  option_labels:
+    uk: ["так, XY = YX", "ні, XY ≠ YX", "хоча б один із добутків обчислити неможливо"]

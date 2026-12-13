@@ -1,0 +1,1 @@
+Zdôvodnite si každú odpoveď.

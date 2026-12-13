@@ -1,0 +1,36 @@
+title:
+  sk: "K₅: najbližší sused"
+  uk: "K₅: найближчий сусід"
+source: "Materiál ADM G3"
+level: B
+parts:
+- id: a
+  kind: text
+  prompt:
+    sk: "hamiltonovská cesta"
+    uk: "гамільтонів шлях"
+  answer: ["A B E C D", "A – B – E – C – D", "A, B, E, C, D", "A,B,E,C,D", "A-B-E-C-D", "ABECD", "A–B–E–C–D"]
+- id: b
+  kind: text
+  prompt:
+    sk: "váha cesty"
+    uk: "вага шляху"
+  answer: ["32"]
+- id: c
+  kind: text
+  prompt:
+    sk: "hamiltonovská kružnica"
+    uk: "гамільтонів цикл"
+  answer: ["A B E C D", "A – B – E – C – D", "A, B, E, C, D", "A,B,E,C,D", "A-B-E-C-D", "ABECD", "A–B–E–C–D"]
+- id: d
+  kind: text
+  prompt:
+    sk: "váha kružnice"
+    uk: "вага циклу"
+  answer: ["48"]
+- id: e
+  kind: text
+  prompt:
+    sk: "váha najlepšej kružnice pri opakovanom NN (zo všetkých vrcholov)"
+    uk: "вага найкращого циклу при повторному NN (з усіх вершин)"
+  answer: ["40"]

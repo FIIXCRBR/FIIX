@@ -1,0 +1,12 @@
+title:
+  sk: "Prehľadávanie do hĺbky a do šírky"
+  uk: "Пошук у глибину й у ширину"
+summary:
+  sk: "DFS a BFS, strom prehľadávania, poradie návštev. Na skúške."
+  uk: "DFS і BFS, дерево пошуку, порядок відвідування. Є на іспиті."
+sources:
+- "Materiál ADM G5: prehľadávanie grafu"
+- "Materiál ADM: prehľadávanie, s. 1–2"
+tasks:
+- graf-abecedne
+- strom-koren-3

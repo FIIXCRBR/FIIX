@@ -1,0 +1,57 @@
+/* Písomka nanečisto (pisomka.js). Farby len cez premenné tém z fiix.css. */
+.px-topics { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: .35rem .9rem; margin: .3rem 0 .6rem; }
+.px-topic { display: flex; align-items: center; gap: .5rem; padding: .35rem .5rem; border: 2px solid var(--soft-rule); background: var(--surface); cursor: pointer; }
+.px-topic:has(input:checked) { border-color: var(--accent); }
+.px-topic span:nth-of-type(1) { flex: 1; }
+.px-pts { font: 600 .8rem var(--mono); color: var(--muted); white-space: nowrap; }
+.px-group { margin: .8rem 0 .2rem; font-weight: 600; }
+.px-modes { display: grid; gap: .35rem; }
+.px-mode { display: flex; flex-wrap: wrap; align-items: baseline; gap: .5rem; cursor: pointer; }
+.px-times { align-items: center; }
+.px-times .btn.is-on { border-color: var(--accent); color: var(--accent); }
+.px-min { width: 5rem; }
+.px-rules { margin: 1rem 0 .4rem; padding-left: 1.2rem; font-size: .92rem; color: var(--muted); }
+.px-rules li + li { margin-top: .25rem; }
+.px-sum { font-weight: 600; }
+.px-note { margin: .6rem 0; padding: .6rem .9rem; border: 2px dashed var(--accent); background: var(--surface-2); }
+.px-note p { margin: 0 0 .5rem; }
+.px-ask { display: inline-flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin-left: .3rem; font-weight: 600; }
+
+.px-bar { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem;
+  margin: -.2rem 0 1rem; padding: .5rem .8rem; background: var(--surface); border: 2px solid var(--rule); box-shadow: var(--shadow); }
+.px-bar-btns { margin-left: auto; display: flex; gap: .5rem; }
+.px-time { font: 700 1.05rem var(--mono); }
+.px-time.px-low { color: var(--bad); }
+.px-paused { padding: 1.2rem; border: 2px dashed var(--rule); text-align: center; background: var(--surface-2); }
+.px-paused[hidden] { display: none; }
+
+.px-task { margin: 0 0 1.6rem; padding-top: .8rem; border-top: 2px solid var(--rule); }
+.px-task-h { display: flex; justify-content: space-between; gap: 1rem; margin: 0 0 .6rem; font-size: 1.1rem; }
+.px-body { min-width: 0; }
+.px-graph .ctl { display: flex; flex-wrap: wrap; gap: .5rem 1.2rem; align-items: center; margin: .5rem 0; }
+
+/* trenažér vo vnútri písomky: bez nastavení, rád, nápovedy, kontroly a riešenia */
+.px-tasks .ft { border: 0; padding: 0; box-shadow: none; background: none; }
+.px-tasks .ft-kicker, .px-tasks .ft-title, .px-tasks .ft-hint, .px-tasks .ft-settings, .px-tasks .ft-tips,
+.px-tasks .ft-actions, .px-tasks .ft-hintbox { display: none !important; }
+.px-exam .ft-fb, .px-exam .ft-sol { display: none !important; }
+
+/* výsledok */
+.px-result { margin-bottom: 1.4rem; }
+.px-score { margin: .2rem 0; font-size: 1.5rem; }
+.px-ok { color: var(--ok); }
+.px-bad { color: var(--bad); }
+.px-parts { list-style: none; margin: 0 0 .8rem; padding: 0; }
+.px-parts li { display: flex; flex-wrap: wrap; gap: .4rem; padding: .15rem 0; }
+.px-parts .px-mark { font-weight: 700; width: 1.1rem; }
+.px-parts li > span:not(.px-mark) { color: var(--ink); }
+.px-parts li .muted { color: var(--muted); }
+.px-done .px-body { opacity: .95; }
+.px-sol-box { margin-top: .8rem; border: 2px solid var(--soft-rule); padding: .4rem .8rem; background: var(--surface-2); }
+.px-sol-box summary { cursor: pointer; font: 600 .85rem var(--mono); }
+.px-sol .ft { border: 0; padding: .4rem 0 0; background: none; box-shadow: none; }
+.px-sol .ft-kicker, .px-sol .ft-settings, .px-sol .ft-tips, .px-sol .ft-actions { display: none !important; }
+.px-scroll { overflow-x: auto; }
+.px-hist { border-collapse: collapse; font-size: .9rem; }
+.px-hist th, .px-hist td { padding: .25rem .7rem; border-bottom: 1px solid var(--soft-rule); text-align: left; }
+.px-mono { font-family: var(--mono); }

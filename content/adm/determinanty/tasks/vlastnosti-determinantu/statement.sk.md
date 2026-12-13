@@ -1,0 +1,1 @@
+Vieme, že [[a b c; d e f; g h i]] = −6. Vypočítajte bez rozpisovania.

@@ -1,0 +1,60 @@
+title:
+  sk: "Komutujú operátory?"
+  uk: "Чи комутують оператори?"
+source: "Materiál ADM 06, príklad 20"
+level: B
+parts:
+- id: a
+  kind: choice
+  prompt:
+    sk: "reflexia podľa y = x a ortogonálna projekcia na os x"
+    uk: "відбиття відносно y = x і ортогональна проєкція на вісь x"
+  options: ["áno, T₁ ∘ T₂ = T₂ ∘ T₁", "nie (vo všeobecnosti)"]
+  answer: "nie (vo všeobecnosti)"
+  option_labels:
+    uk: ["так, T₁ ∘ T₂ = T₂ ∘ T₁", "ні (у загальному випадку)"]
+- id: b
+  kind: choice
+  prompt:
+    sk: "reflexia podľa osi x a reflexia podľa y = x"
+    uk: "відбиття відносно осі x і відбиття відносно y = x"
+  options: ["áno, T₁ ∘ T₂ = T₂ ∘ T₁", "nie (vo všeobecnosti)"]
+  answer: "nie (vo všeobecnosti)"
+  option_labels:
+    uk: ["так, T₁ ∘ T₂ = T₂ ∘ T₁", "ні (у загальному випадку)"]
+- id: c
+  kind: choice
+  prompt:
+    sk: "projekcia na os x a projekcia na os y"
+    uk: "проєкція на вісь x і проєкція на вісь y"
+  options: ["áno, T₁ ∘ T₂ = T₂ ∘ T₁", "nie (vo všeobecnosti)"]
+  answer: "áno, T₁ ∘ T₂ = T₂ ∘ T₁"
+  option_labels:
+    uk: ["так, T₁ ∘ T₂ = T₂ ∘ T₁", "ні (у загальному випадку)"]
+- id: d
+  kind: choice
+  prompt:
+    sk: "rotácia o π/4 a reflexia podľa osi y"
+    uk: "поворот на π/4 і відбиття відносно осі y"
+  options: ["áno, T₁ ∘ T₂ = T₂ ∘ T₁", "nie (vo všeobecnosti)"]
+  answer: "nie (vo všeobecnosti)"
+  option_labels:
+    uk: ["так, T₁ ∘ T₂ = T₂ ∘ T₁", "ні (у загальному випадку)"]
+- id: e
+  kind: choice
+  prompt:
+    sk: "dilatácia s faktorom k a kontrakcia s faktorom 1/k"
+    uk: "розтяг із коефіцієнтом k і стиск із коефіцієнтом 1/k"
+  options: ["áno, T₁ ∘ T₂ = T₂ ∘ T₁", "nie (vo všeobecnosti)"]
+  answer: "áno, T₁ ∘ T₂ = T₂ ∘ T₁"
+  option_labels:
+    uk: ["так, T₁ ∘ T₂ = T₂ ∘ T₁", "ні (у загальному випадку)"]
+- id: f
+  kind: choice
+  prompt:
+    sk: "rotácia okolo osi x o θ₁ a rotácia okolo osi z o θ₂"
+    uk: "поворот навколо осі x на θ₁ і поворот навколо осі z на θ₂"
+  options: ["áno, T₁ ∘ T₂ = T₂ ∘ T₁", "nie (vo všeobecnosti)"]
+  answer: "nie (vo všeobecnosti)"
+  option_labels:
+    uk: ["так, T₁ ∘ T₂ = T₂ ∘ T₁", "ні (у загальному випадку)"]

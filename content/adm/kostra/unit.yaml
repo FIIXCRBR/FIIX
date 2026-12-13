@@ -1,0 +1,13 @@
+title:
+  sk: "Stromy a minimálna kostra"
+  uk: "Дерева й мінімальний остов"
+summary:
+  sk: "Stromy, Kruskalov, Primov a Borůvkov algoritmus, minimálna kostra."
+  uk: "Дерева, алгоритми Крускала, Прима й Борувки, мінімальний кістяк."
+sources:
+- "Materiál ADM G5: minimálna kostra"
+tasks:
+- mesta
+- mriezka-kruskal
+- kruskal-prim
+- viac-kostier

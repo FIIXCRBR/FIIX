@@ -1,0 +1,61 @@
+# Trenažér: Galeov–Shapleyho algoritmus (stabilné párovanie).
+title: Stabilné párovanie – Gale–Shapley po behoch
+hint: "Pre každý BEH zapíšte, komu kto navrhuje a ako prijímajúci rozhodne: <b>accept</b> (definitívne, pár odchádza), <b>maybe</b> (zatiaľ drží) alebo <b>reject</b>. Kto už nemá komu navrhnúť, je <b>single</b>. Na konci doplňte cenu párovania."
+level1: 4 + 4, úplné zoznamy
+level2: nerovnaký počet (duch G)
+level3: s neakceptovateľnými partnermi
+vzor1: "Vzor 1: 5 mužov, 4 ženy"
+vzor2: "Vzor 2: neakceptovateľní partneri"
+side: Navrhujú
+side_m: muži
+side_w: ženy
+men: muži
+women: ženy
+task: "Navrhujú <b>{p}</b>, rozhodujú <b>{r}</b>. Partner, ktorý v zozname chýba, je neakceptovateľný."
+proposers: "Navrhujú ({who})"
+receivers: "Rozhodujú ({who})"
+s1: 1. Behy algoritmu
+s1_help: "Riadok vyplňte pre každého, kto ešte nie je definitívne spárovaný: komu navrhuje alebo u koho drží svoje maybe z minulého behu. Kto má accept alebo je single, sa v ďalších behoch zamkne sám."
+s2: 2. Záver
+beh: BEH
+col_to: komu
+col_st: výsledok
+add_round: + ďalší BEH
+remove_round: − posledný BEH
+single: single
+st_accept: accept
+st_maybe: maybe
+st_reject: reject
+unacc_mark: (neakc.)
+cost: Cena párovania
+singles: Kto zostal single
+single_ph: napr. D, S
+extra_round: "BEH {k} je navyše: algoritmus už skončil."
+not_finished: Algoritmus ešte neskončil, pridajte ďalší BEH.
+row_empty: "BEH {k}, {p}: riadok nie je vyplnený."
+row_to: "BEH {k}, {p}: nesedí, komu navrhuje."
+row_st: "BEH {k}, {p}: nesedí rozhodnutie {r}."
+cost_empty: Doplňte cenu párovania.
+cost_bad: Cena párovania nesedí.
+singles_bad: Zoznam tých, čo zostali single, nesedí.
+goal_done: Všetko je vyplnené, skontrolujte riešenie.
+goal_extra: Posledný BEH odstráňte. Keď sú všetci spárovaní, drží ich maybe alebo sú single, algoritmus končí.
+goal_more: "Niekto je ešte voľný (nemá accept ani maybe) a má komu navrhnúť: pridajte ďalší BEH."
+goal_propose: "{p} je voľný: navrhne prvému vo svojom zozname, kto ho ešte neodmietol a kto ešte neodišiel s accept."
+goal_held: "{p} drží maybe z minulého behu: zostáva u toho istého partnera, ten rozhoduje znova."
+goal_single: "{p} už nemá komu navrhnúť (všetci ho odmietli alebo už odišli) → single."
+goal_unacc: "{p} chýba v zozname {r}, je pre {r} neakceptovateľný → reject."
+goal_decide: "{r} porovná kandidátov {c}. Neakceptovateľných odmietne. Ak je najlepší z nich zároveň najlepší, kto je pre {r} ešte dostupný, dá mu accept, inak maybe. Ostatným dá reject."
+goal_cost: "Cena = súčet cez páry: poradie partnera v zozname navrhujúceho + poradie v zozname rozhodujúceho (číslo stĺpca)."
+goal_singles: Single sú navrhujúci bez páru aj rozhodujúci, ku ktorým nikto nezostal. Duch G sa nepočíta.
+sol_single: "{p}: nemá komu navrhnúť → single"
+sol_pairs: "Párovanie: <b>{pairs}</b>"
+sol_cost: "Cena párovania = {sum} = <b>{cost}</b>"
+sol_singles: "Single: <b>{s}</b>"
+tip1: "Počas behov si v zozname navrhujúceho škrtajte každého, kto vás odmietol. Ďalší návrh ide vždy prvému neškrtnutému."
+tip2: "Accept dáva rozhodujúci iba vtedy, keď lepší už nepríde: kandidát je najlepší spomedzi tých, čo ešte môžu prísť. Kým lepší ešte môže prísť, je to len maybe."
+tip3: "Po accept škrtnite pár z oboch strán: rozhodujúceho zo zoznamov všetkých navrhujúcich a navrhujúceho zo zoznamov všetkých rozhodujúcich."
+tip4: "Maybe sa v ďalšom behu zopakuje: kandidát zostáva pri partnerovi, kým nepríde lepší (reject) alebo kým sa nestane najlepším dostupným (accept)."
+tip5: "Keď sa počty nerovnajú, pridajte ducha G. Nikoho nechce a nikto nechce jeho, takže v behoch nevystupuje. Len pripomína, že niekto zostane single."
+tip6: "Cenu počítajte z pôvodných zoznamov (čísla stĺpcov), nie z poradia po škrtaní."
+tip7: "Prehoďte, kto navrhuje: výsledok sa môže zmeniť. Výhodu majú vždy tí, čo navrhujú."

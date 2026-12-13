@@ -1,0 +1,1 @@
+Pre matice 2 × 2:

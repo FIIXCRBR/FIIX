@@ -1,0 +1,42 @@
+title:
+  sk: "Identity, Vandermonde, špeciálne matice"
+  uk: "Тотожності, Вандермонд, спеціальні матриці"
+source: "Materiál ADM 04, príklady 32–35, 38"
+level: A+
+parts:
+- id: a
+  kind: multi
+  prompt:
+    sk: "34) Ktoré identity platia?"
+    uk: "34) Які тотожності справджуються?"
+  options: ["[[a₁ b₁ a₁+b₁+c₁; a₂ b₂ a₂+b₂+c₂; a₃ b₃ a₃+b₃+c₃]] = [[a₁ b₁ c₁; a₂ b₂ c₂; a₃ b₃ c₃]]", "[[a₁+b₁t a₂+b₂t a₃+b₃t; a₁t+b₁ a₂t+b₂ a₃t+b₃; c₁ c₂ c₃]] = (1−t²)[[a₁ a₂ a₃; b₁ b₂ b₃; c₁ c₂ c₃]]", "[[a₁+b₁ a₁−b₁ c₁; a₂+b₂ a₂−b₂ c₂; a₃+b₃ a₃−b₃ c₃]] = −2[[a₁ b₁ c₁; a₂ b₂ c₂; a₃ b₃ c₃]]", "[[a₁ b₁+ta₁ c₁+rb₁+sa₁; a₂ b₂+ta₂ c₂+rb₂+sa₂; a₃ b₃+ta₃ c₃+rb₃+sa₃]] = [[a₁ a₂ a₃; b₁ b₂ b₃; c₁ c₂ c₃]]", "[[a₁+b₁ c₁; a₂+b₂ c₂]] = [[a₁ c₁; a₂ c₂]] · [[b₁ c₁; b₂ c₂]]"]
+  answer: ["[[a₁ b₁ a₁+b₁+c₁; a₂ b₂ a₂+b₂+c₂; a₃ b₃ a₃+b₃+c₃]] = [[a₁ b₁ c₁; a₂ b₂ c₂; a₃ b₃ c₃]]", "[[a₁+b₁t a₂+b₂t a₃+b₃t; a₁t+b₁ a₂t+b₂ a₃t+b₃; c₁ c₂ c₃]] = (1−t²)[[a₁ a₂ a₃; b₁ b₂ b₃; c₁ c₂ c₃]]", "[[a₁+b₁ a₁−b₁ c₁; a₂+b₂ a₂−b₂ c₂; a₃+b₃ a₃−b₃ c₃]] = −2[[a₁ b₁ c₁; a₂ b₂ c₂; a₃ b₃ c₃]]", "[[a₁ b₁+ta₁ c₁+rb₁+sa₁; a₂ b₂+ta₂ c₂+rb₂+sa₂; a₃ b₃+ta₃ c₃+rb₃+sa₃]] = [[a₁ a₂ a₃; b₁ b₂ b₃; c₁ c₂ c₃]]"]
+- id: b
+  kind: text
+  prompt:
+    sk: "32) [[1 1 1; a b c; a² b² c²]] pre a = 1, b = 2, c = 4 (overte vzorec (b−a)(c−a)(c−b))"
+    uk: "32) [[1 1 1; a b c; a² b² c²]] для a = 1, b = 2, c = 4 (перевірте формулу (b−a)(c−a)(c−b))"
+  answer: ["6"]
+- id: c
+  kind: choice
+  prompt: "33) det[[0 0 0 a₁₄; 0 0 a₂₃ a₂₄; 0 a₃₂ a₃₃ a₃₄; a₄₁ a₄₂ a₄₃ a₄₄]] ="
+  options: ["a₁₄a₂₃a₃₂a₄₁", "−a₁₄a₂₃a₃₂a₄₁", "0"]
+  answer: "a₁₄a₂₃a₃₂a₄₁"
+- id: d
+  kind: choice
+  prompt:
+    sk: "35 a) Prečo je det[[−2 8 1 4; 3 2 5 1; 1 10 6 5; 4 −6 4 −3]] = 0?"
+    uk: "35 a) Чому det[[−2 8 1 4; 3 2 5 1; 1 10 6 5; 4 −6 4 −3]] = 0?"
+  options: ["3. riadok je súčet prvých dvoch", "matica má záporné prvky", "4. stĺpec je nulový"]
+  answer: "3. riadok je súčet prvých dvoch"
+  option_labels:
+    uk: ["3-й рядок — сума перших двох", "матриця має від'ємні елементи", "4-й стовпець нульовий"]
+- id: e
+  kind: choice
+  prompt:
+    sk: "35 b) Prečo je determinant matice 5 × 5 s −4 na diagonále a 1 inde nulový?"
+    uk: "35 b) Чому визначник матриці 5 × 5 з −4 на діагоналі й 1 в інших місцях нульовий?"
+  options: ["súčet všetkých stĺpcov je nulový vektor", "matica je symetrická", "na diagonále sú rovnaké čísla"]
+  answer: "súčet všetkých stĺpcov je nulový vektor"
+  option_labels:
+    uk: ["сума всіх стовпців — нульовий вектор", "матриця симетрична", "на діагоналі однакові числа"]

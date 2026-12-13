@@ -1,0 +1,1 @@
+Úvahy o maticiach operátorov.

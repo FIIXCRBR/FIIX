@@ -1,0 +1,38 @@
+title:
+  sk: "Determinant cez LU"
+  uk: "Визначник через LU"
+source: "Materiál ADM 07, príklady 6 a 7"
+level: B
+parts:
+- id: a
+  kind: text
+  prompt: "det[[−1 0 −1; −4 1 −4; −4 −5 −4]]"
+  answer: ["0"]
+- id: b
+  kind: text
+  prompt: "det[[−2 4 3; −4 13 6; 8 −36 −11]]"
+  answer: ["-10", "−10"]
+- id: c
+  kind: text
+  prompt: "det[[1 4 1; 3 17 0; 0 −20 13]]"
+  answer: ["5"]
+- id: d
+  kind: text
+  prompt: "det[[−3 −1 4; −15 −4 23; 3 2 −6]]"
+  answer: ["15"]
+- id: e
+  kind: text
+  prompt: "det[[−2 −2 4; 2 3 −9; −2 −7 25]]"
+  answer: ["8"]
+- id: f
+  kind: text
+  prompt: "det[[−2 4 2 0; 6 −8 −2 −1; 8 −24 −12 −3; −8 0 −16 13]]"
+  answer: ["32"]
+- id: g
+  kind: text
+  prompt: "det[[4 0 −4 1; 8 −3 −3 6; −4 −12 23 11; −16 12 −2 −7]]"
+  answer: ["60"]
+- id: h
+  kind: text
+  prompt: "det[[3 −4 3 5; −15 24 −10 −30; −12 20 −4 −20; −6 28 25 −23]]"
+  answer: ["72"]

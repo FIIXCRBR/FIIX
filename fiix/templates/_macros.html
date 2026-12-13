@@ -23,3 +23,14 @@
     {% endfor %}
   </nav>
 {%- endmacro %}
+
+{# Скрипты и тексты тренажёров, если в HTML страницы есть ::: trainer (реестр — fiix/trainers.py) #}
+{% macro trainer_assets(names) -%}
+{% if names %}{% set a = trainer_asset_list(names) %}
+  {% for css in a.css %}<link rel="stylesheet" href="{{ url_for('static', filename='css/' ~ css ~ '.css') }}">
+  {% endfor %}
+  <script type="application/json" id="trainer-i18n">{{ trainer_strings(a.text)|tojson }}</script>
+  {% for js in a.js %}<script defer src="{{ url_for('static', filename='js/trainers/' ~ js ~ '.js') }}"></script>
+  {% endfor %}
+{% endif %}
+{%- endmacro %}

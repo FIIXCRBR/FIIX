@@ -1,0 +1,12 @@
+title:
+  sk: "Eulerizácia a úloha poštára"
+  uk: "Ейлеризація й задача листоноші"
+summary:
+  sk: "Eulerizácia a semieulerizácia grafu, najlacnejšie zdvojenie hrán, úloha čínskeho poštára."
+  uk: "Ейлеризація й напівейлеризація графа, найдешевше подвоєння ребер, задача китайського листоноші."
+sources:
+- "Materiál ADM G2: eulerizácia"
+tasks:
+- postar
+- typ-grafu
+- mriezka

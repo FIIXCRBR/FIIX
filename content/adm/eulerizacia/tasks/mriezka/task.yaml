@@ -1,0 +1,36 @@
+title:
+  sk: "Mriežka s váhami"
+  uk: "Сітка з вагами"
+source: "Materiál ADM G2"
+level: B
+parts:
+- id: a
+  kind: text
+  prompt:
+    sk: "počet nepárnych vrcholov"
+    uk: "кількість непарних вершин"
+  answer: ["10"]
+- id: b
+  kind: text
+  prompt:
+    sk: "minimálna pridaná váha pri eulerizácii"
+    uk: "мінімальна додана вага при ейлеризації"
+  answer: ["13"]
+- id: c
+  kind: text
+  prompt:
+    sk: "dĺžka uzavretej trasy cez všetky hrany (váha grafu je 95)"
+    uk: "довжина замкненого маршруту через усі ребра (вага графа 95)"
+  answer: ["108"]
+- id: d
+  kind: text
+  prompt:
+    sk: "minimálna pridaná váha pri semieulerizácii"
+    uk: "мінімальна додана вага при напівейлеризації"
+  answer: ["6"]
+- id: e
+  kind: text
+  prompt:
+    sk: "koncové vrcholy trasy pri semieulerizácii"
+    uk: "кінцеві вершини маршруту при напівейлеризації"
+  answer: ["o p", "o – p", "o, p", "o,p", "o-p", "op", "o–p"]

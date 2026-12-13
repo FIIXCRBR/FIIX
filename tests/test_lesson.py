@@ -60,6 +60,38 @@ def test_cards_errors():
         render_markdown("::: cards\n:::\n", t)
 
 
+def test_inline_matrix():
+    from fiix.lesson import Renderer
+    html = render_markdown("A [[1 2 | 3; 4 -5/2 | 6]] `[[x]]`\n", t)
+    assert 'class="mx"' in html and "--mx-cols:3" in html
+    assert html.count("mx-bar") == 2 and 'class="fr"' in html and "−" in html
+    assert "<code>[[x]]</code>" in html
+    assert 'class="mx"' in Renderer(t).render_inline("[[1 0; 0 1]]")
+    with pytest.raises(LessonError):
+        render_markdown("[[1 2; 3]]\n", t)
+
+
+def test_trainer_block():
+    from fiix.lesson import trainers_in
+    html = render_markdown("::: trainer gauss level=2\n", t)
+    assert 'data-trainer="gauss"' in html and 'data-opt-level="2"' in html
+    assert trainers_in(html, None) == ["gauss"]
+    with pytest.raises(LessonError):
+        render_markdown("::: trainer nope\n", t)
+    with pytest.raises(LessonError):
+        render_markdown("::: trainer gauss level\n", t)
+
+
+def test_trainer_texts_complete():
+    from fiix.i18n import trainer_texts
+    sk, uk = trainer_texts("sk"), trainer_texts("uk")
+    from fiix.trainers import TRAINERS, assets
+    groups = {g for spec in TRAINERS.values() for g in spec["text"]}
+    assert groups <= {k.split(".")[0] for k in sk}, groups - {k.split(".")[0] for k in sk}
+    assert sk and set(sk) == set(uk)
+    assert "common.check" in sk and "gauss.title" in sk
+
+
 def test_stray_asterisks():
     from fiix.lesson import stray_asterisks
     bad = render_markdown("*You**'re always** late!*\n", t)

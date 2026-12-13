@@ -1,0 +1,30 @@
+title:
+  sk: "Odhad a maximálny tok"
+  uk: "Оцінка й максимальний потік"
+source: "Materiál ADM: toky v sieťach, s. 5"
+level: B
+parts:
+- id: a
+  kind: text
+  prompt:
+    sk: "horný odhad objemu toku min{…} ="
+    uk: "верхня оцінка величини потоку min{…} ="
+  answer: ["7"]
+- id: b
+  kind: text
+  prompt:
+    sk: "c(p) pre cestu s → a → b ← d → c → t (po prvých dvoch cestách) ="
+    uk: "c(p) для шляху s → a → b ← d → c → t (після перших двох шляхів) ="
+  answer: ["2"]
+- id: c
+  kind: text
+  prompt:
+    sk: "maximálny objem toku |f| ="
+    uk: "максимальна величина потоку |f| ="
+  answer: ["5"]
+- id: d
+  kind: text
+  prompt:
+    sk: "kapacita rezu z hrán s → d a b → t ="
+    uk: "пропускна здатність розрізу з ребер s → d і b → t ="
+  answer: ["5"]

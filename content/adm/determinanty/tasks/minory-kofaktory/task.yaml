@@ -1,0 +1,54 @@
+title:
+  sk: "Minory a kofaktory"
+  uk: "Мінори й алгебраїчні доповнення"
+source: "Materiál ADM 04, príklady 2, 3, 4"
+level: B
+parts:
+- id: d
+  kind: text
+  prompt: "3) M₃₂"
+  answer: ["-30", "−30"]
+- id: e
+  kind: text
+  prompt: "3) C₃₂"
+  answer: ["30"]
+- id: f
+  kind: text
+  prompt: "3) M₄₁"
+  answer: ["-1", "−1"]
+- id: g
+  kind: text
+  prompt: "3) C₄₁"
+  answer: ["1"]
+- id: h
+  kind: text
+  prompt: "3) C₄₄"
+  answer: ["13"]
+- id: i
+  kind: text
+  prompt: "3) C₂₄"
+  answer: ["-5", "−5"]
+- id: j
+  kind: text
+  prompt: "4) A: M₂₃"
+  answer: ["-24", "−24"]
+- id: k
+  kind: text
+  prompt: "4) A: C₂₁"
+  answer: ["-22", "−22"]
+- id: l
+  kind: text
+  prompt: "4) B: M₄₂"
+  answer: ["7"]
+- id: m
+  kind: text
+  prompt: "4) B: C₃₁"
+  answer: ["5"]
+- id: n
+  kind: text
+  prompt: "4) C: M₄₁"
+  answer: ["-43", "−43"]
+- id: o
+  kind: text
+  prompt: "4) C: C₃₃"
+  answer: ["121"]

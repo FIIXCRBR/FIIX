@@ -1,0 +1,18 @@
+title:
+  sk: "Graf: susedia abecedne"
+  uk: "Граф: сусіди за алфавітом"
+source: "Materiál ADM G5"
+level: B
+parts:
+- id: a
+  kind: text
+  prompt:
+    sk: "poradie DFS"
+    uk: "порядок DFS"
+  answer: ["x a b d c h g e f y", "x – a – b – d – c – h – g – e – f – y", "x, a, b, d, c, h, g, e, f, y", "x,a,b,d,c,h,g,e,f,y", "x-a-b-d-c-h-g-e-f-y", "xabdchgefy", "x–a–b–d–c–h–g–e–f–y"]
+- id: b
+  kind: text
+  prompt:
+    sk: "poradie BFS"
+    uk: "порядок BFS"
+  answer: ["x a b c d e f h g y", "x – a – b – c – d – e – f – h – g – y", "x, a, b, c, d, e, f, h, g, y", "x,a,b,c,d,e,f,h,g,y", "x-a-b-c-d-e-f-h-g-y", "xabcdefhgy", "x–a–b–c–d–e–f–h–g–y"]

@@ -1,0 +1,28 @@
+title:
+  sk: "Štyri body: kostra a 1. iterácia"
+  uk: "Чотири точки: остов і 1-ша ітерація"
+source: "Materiál ADM G8"
+level: B
+parts:
+- id: b
+  kind: choice
+  prompt:
+    sk: "Vrchol, v ktorom sa stretajú nahradené hrany"
+    uk: "Вершина, де сходяться замінені ребра"
+  options: ["A", "B", "C", "D"]
+  answer: "B"
+- id: c
+  kind: choice
+  prompt:
+    sk: "Ktoré dve hrany kostry nahradíme?"
+    uk: "Які два ребра остова замінюємо?"
+  options: ["BA a BC", "BC a BD", "BA a BD"]
+  answer: "BC a BD"
+  option_labels:
+    uk: ["BA і BC", "BC і BD", "BA і BD"]
+- id: d
+  kind: text
+  prompt:
+    sk: "Dĺžka Steinerovej siete po 1. iterácii"
+    uk: "Довжина мережі Штейнера після 1-ї ітерації"
+  answer: ["15.96", "15,96", "15.95684085"]

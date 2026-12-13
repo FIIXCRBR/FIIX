@@ -45,7 +45,23 @@ def validate_part(part):
     errors = [f"odpoveď '{a}' nie je medzi options" for a in expected if a not in options]
     if kind == "choice" and len(expected) != 1:
         errors.append("choice má mať práve jednu správnu odpoveď")
+    labels = part.get("option_labels")
+    if labels is not None:
+        if not isinstance(labels, dict):
+            errors.append("'option_labels' má byť {jazyk: [popisy]}")
+        else:
+            errors += [f"option_labels.{lang} má mať {len(options)} položiek" for lang, items in labels.items()
+                       if not isinstance(items, list) or len(items) != len(options)]
     return errors
+
+
+def option_label(part, value, lang):
+    """Popis možnosti v jazyku lang (option_labels), inak samotná hodnota."""
+    labels = (part.get("option_labels") or {}).get(lang)
+    options = _as_list(part.get("options"))
+    if labels and value in options:
+        return str(labels[options.index(value)])
+    return value
 
 
 def check_part(part, given):

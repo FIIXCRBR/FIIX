@@ -1,0 +1,15 @@
+title:
+  sk: "Hierholzerov algoritmus"
+  uk: "Алгоритм Хірхольцера"
+source: "Materiál ADM G1, príklad 9"
+level: B
+parts:
+- id: d
+  kind: choice
+  prompt:
+    sk: "Prečo je Hierholzer rýchlejší ako Fleury?"
+    uk: "Чому Хірхольцер швидший за Флері?"
+  options: ["netreba v každom kroku kontrolovať, či hrana nie je most", "funguje aj pre nesúvislé grafy", "nájde najkratší okruh"]
+  answer: "netreba v každom kroku kontrolovať, či hrana nie je most"
+  option_labels:
+    uk: ["не треба на кожному кроці перевіряти, чи ребро не міст", "працює й для незв'язних графів", "знаходить найкоротший замкнений ланцюг"]

@@ -1,0 +1,11 @@
+title:
+  sk: Lineárne systémy a Gauss-Jordanova eliminácia
+  uk: Лінійні системи та метод Гаусса–Жордана
+summary:
+  sk: Augmentovaná matica, riadkové úpravy, REF a RREF, počet riešení, parametrické riešenie. Na skúške.
+  uk: Розширена матриця, перетворення рядків, REF і RREF, кількість розв’язків, параметричний розв’язок. Є на іспиті.
+sources:
+- "Materiál L2: lineárne systémy a Gauss-Jordanova eliminácia"
+tasks:
+- gj-3x3
+- gj-pocet-rieseni

@@ -1,0 +1,79 @@
+# Karty trenažérov teórie grafov (nadpis, vysvetlenie, rady). Samotné trenažéry: tg.*.yaml, tg2.*.yaml.
+
+dijkstra:
+  title: Dijkstrov algoritmus – tabuľka
+  hint: "Vyplňte tabuľku fáz tak, ako ju píšete na papieri. Do bunky píšte predchodcu a hodnotu W, napr. <code>C7</code>; prázdne, <code>∞</code> alebo <code>-</code> znamená ∞. V poslednom stĺpci vyberte vrchol, ktorý v danej fáze fixujete."
+  tip1: "Fixujte vždy vrchol s <b>najmenším W spomedzi nefixovaných</b>, nie ten, ku ktorému vedie najkratšia hrana z posledného vrchola."
+  tip2: "Po fixovaní vrchola u prepočítajte len jeho nefixovaných susedov: W(v) = min(W(v), W(u) + w(u, v)). Ostatné hodnoty z riadku nad sebou len odpíšte."
+  tip3: "Pri každej zmene zapíšte aj predchodcu. Bez neho na konci cestu neprečítate."
+  tip4: "Fixovaný vrchol sa už nemení: jeho stĺpec v ďalších riadkoch nechajte prázdny."
+  tip5: "V orientovanom grafe je susedom len vrchol, do ktorého vedie šípka."
+  tip6: "Cestu čítajte od cieľa späť cez predchodcov. Jej dĺžka sa musí rovnať W cieľa."
+kostra:
+  title: Minimálna kostra – Kruskal, Prim, Borůvka
+  hint: "Klikajte na hrany (alebo bunky tabuľky) v takom poradí, v akom ich pridáva zvolený algoritmus. Opätovný klik hranu zruší. Kontrola prejde vaše kroky jeden po druhom."
+  tip1: "Kruskal: najprv si na okraj vypíšte všetky hrany zoradené podľa váhy. Potom ich už len postupne odškrtávate."
+  tip2: "Cyklus spoznáte tak, že oba konce hrany už ležia v tej istej časti kostry. Pomáha označovať časti farbou."
+  tip3: "Prim: v každom kroku sa pozerajte len na hrany, ktoré vychádzajú z doterajšej množiny T. Najlacnejšia hrana v celom grafe môže byť mimo."
+  tip4: "Borůvka: v jednom kole si každá časť vyberie svoju najlacnejšiu hranu von naraz. Dve časti si môžu vybrať tú istú hranu."
+  tip5: "Kostra má vždy n − 1 hrán. Keď ich máte, ste hotoví."
+  tip6: "Pri rovnakých váhach môže byť viac minimálnych kostier, ale ich váha je vždy rovnaká."
+prehladavanie:
+  title: Prehľadávanie do hĺbky (DFS) a do šírky (BFS)
+  hint: "Napíšte poradie, v akom algoritmus navštívi vrcholy. Vrcholy môžete oddeľovať čímkoľvek: <code>A-B-C</code>, <code>a b c</code> aj <code>ABC</code>."
+  tip1: "Susedov berte vždy v abecednom poradí."
+  tip2: "DFS: hneď choďte k prvému nenavštívenému susedovi. Vracajte sa, až keď z vrchola nevedie hrana k nenavštívenému (zásobník)."
+  tip3: "BFS: najprv objavte všetkých nenavštívených susedov aktuálneho vrchola, až potom spracujte ďalší vrchol z frontu."
+  tip4: "Popri prehľadávaní si kreslite strom: každý nový vrchol je dieťaťom vrchola, z ktorého ste ho objavili."
+tsp:
+  title: Obchodný cestujúci – heuristiky
+  hint: "Na úplnom grafe K<sub>n</sub> nájdite zvoleným algoritmom hamiltonovskú kružnicu a cestu a ich váhy. Kružnicu môžete zapísať od ľubovoľného vrchola a v ľubovoľnom smere."
+  tip1: "Nearest neighbor: z aktuálneho vrchola vždy najlacnejšia hrana k nenavštívenému. Na konci sa vráťte do štartu a túto hranu pripočítajte."
+  tip2: "Cheapest link: hrany berte od najlacnejšej. Hranu zamietnite, ak by mal vrchol 3 hrany alebo ak by sa uzavrela kružnica skôr, než prejde všetkými vrcholmi."
+  tip3: "Nearest insertion: pre každý ďalší vrchol X a hranu AB kružnice počítajte prírastok w(A, X) + w(X, B) − w(A, B) a vložte tam, kde je najmenší."
+  tip4: "Repetitive NN zopakuje nearest neighbor z každého vrchola a vyberie najlacnejší výsledok."
+  tip5: "Hamiltonovská kružnica v K<sub>n</sub> má n hrán, cesta n − 1. Spočítajte hrany, kým sčítate váhy."
+  tip6: "Heuristika nezaručuje optimum. Optimum dá len hrubá sila: (n − 1)!/2 kružníc."
+hamilton:
+  title: Hamiltonovská kružnica dvoma metódami – hárok
+  hint: "Ako na písomke: každý krok kreslíte do novej kópie grafu. Klikom na hranu ju pridáte do aktuálneho kroku, klikom na hranu z predošlého kroku ju odstránite. Režim ✗ označí zamietnutú hranu."
+  tip1: "V každom kroku kreslite len to, čo pribudlo, ostatné hrany sa prenesú samy. Farba hrany ukazuje krok, v ktorom pribudla."
+  tip2: "Cheapest link: zamietnuté hrany si označte ✗, inak ich v ďalšom kroku omylom vyberiete znova."
+  tip3: "Nearest insertion: pri vkladaní vrchola X medzi A a B hranu AB odstráňte a pridajte AX a XB."
+  tip4: "Na konci porovnajte váhy oboch kružníc. Pri cheapest link je cesta prvých n − 1 prijatých hrán."
+kriticka-cesta:
+  title: Kritická cesta a rozvrh
+  hint: "Doplňte kritické časy úloh, kritický čas projektu, priemerný čas Σ/p a dĺžku rozvrhu podľa algoritmu kritickej cesty."
+  tip1: "Kritické časy počítajte <b>odzadu</b>: úloha bez nasledovníkov má kritický čas rovný svojmu trvaniu."
+  tip2: "Kritický čas úlohy = jej trvanie + najväčší kritický čas spomedzi <b>nasledovníkov</b> (nie predchodcov)."
+  tip3: "Prioritný zoznam zoraďte podľa kritického času zostupne, pri rovnosti abecedne."
+  tip4: "V každej časovej jednotke si voľný procesor vezme prvú <b>pripravenú</b> úlohu zo zoznamu (všetci predchodcovia skončili). Ak žiadna pripravená nie je, procesor stojí, aj keď zoznam nie je prázdny."
+  tip5: "Dolný odhad = max(kritický čas projektu, ⌈Σ/p⌉). Ak má rozvrh presne túto dĺžku, je optimálny."
+eulerizacia:
+  title: Eulerizácia a semieulerizácia
+  hint: "Určte nepárne vrcholy, typ grafu a najmenšiu váhu, ktorú treba pridať pri eulerizácii a pri semieulerizácii."
+  tip1: "Najprv spočítajte stupne všetkých vrcholov. Nepárnych vrcholov je vždy párny počet."
+  tip2: "Eulerizácia: nepárne vrcholy spárujte tak, aby súčet najkratších ciest medzi pármi bol najmenší. Pri 4 vrcholoch sú len 3 možnosti, vyskúšajte všetky."
+  tip3: "Zdvojujete hrany <b>najkratšej cesty</b> medzi dvoma vrcholmi, nie priamu hranu: tá nemusí existovať alebo môže byť drahšia."
+  tip4: "Semieulerizácia: dva nepárne vrcholy necháte (budú začiatok a koniec ťahu) a zvyšok spárujete. Ktoré dva nechať, je tiež treba vyskúšať."
+euler:
+  title: Eulerovský okruh a ťah – Fleury a Hierholzer
+  hint: "Klikajte na vrcholy v poradí, v akom ich prechádzate. Prvý klik určí štart, každý ďalší prejde hranou z aktuálneho vrchola. Na prejdenej hrane sa zobrazí jej poradové číslo."
+  tip1: "Ak má graf dva nepárne vrcholy, začnite v jednom z nich. Skončíte v druhom."
+  tip2: "Fleury: most zvyšného grafu použite len vtedy, keď z vrchola nevedie iná hrana. Inak by ste si odrezali nepoužité hrany."
+  tip3: "Hierholzer: keď uviaznete, nájdite na doterajšom okruhu vrchol s voľnou hranou a začnite z neho nový okruh (novou farbou). Na konci ho vložte na miesto tohto vrchola."
+  tip4: "Hotovo je, až keď sú použité všetky hrany."
+steiner:
+  title: Fermatov bod a Steinerova sieť
+  hint: "Pre štyri body vypočítajte dĺžku minimálnej kostry, vrchol s uhlom menším ako 120°, dĺžku siete v trojuholníku cez Fermatov bod a dĺžku Steinerovej siete po 1. iterácii. Desatinné čísla píšte s čiarkou, tolerancia je ±0,05."
+  tip1: "Najprv kostra: Kruskal na úplnom grafe bodov, vzdialenosti √(Δx² + Δy²)."
+  tip2: "Hľadajte vrchol, v ktorom sa stretajú dve hrany kostry pod uhlom menším ako 120°. Iba tam sa sieť dá skrátiť."
+  tip3: "Rovnostranný trojuholník zostrojte na strane <b>von</b>, teda na opačnú stranu, než leží tretí bod."
+  tip4: "Dĺžka siete cez Fermatov bod sa rovná dĺžke úsečky z vrchola nového trojuholníka do tretieho bodu. Jednotlivé úsečky netreba počítať."
+  tip5: "Zaokrúhľujte až na konci. Zaokrúhlené medzivýsledky ľahko posunú výsledok mimo toleranciu."
+parovanie:
+  title: Maximálne párovanie a X-párovanie
+  hint: "Klikaním na hrany vytvorte čo najväčšie párovanie a odpovedzte, či existuje X-párovanie (každý vrchol X má pár)."
+  tip1: "Začnite hocijakým párovaním a potom hľadajte zväčšujúcu cestu: striedavú cestu z voľného vrchola X do voľného vrchola Y."
+  tip2: "Na zväčšujúcej ceste vymeňte hrany: tie mimo M pridajte, tie v M odoberte. Párovanie narastie o 1."
+  tip3: "Ak nájdete množinu S ⊆ X so susedstvom N(S) menším ako S, X-párovanie neexistuje (Hallova podmienka)."

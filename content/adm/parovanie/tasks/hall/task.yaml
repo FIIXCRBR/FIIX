@@ -1,0 +1,21 @@
+title:
+  sk: "Hallova veta"
+  uk: "Теорема Холла"
+source: "Materiál ADM G10"
+level: B
+parts:
+- id: a
+  kind: choice
+  prompt:
+    sk: "Platí Hallova podmienka |S| ≤ |N(S)| pre všetky S ⊆ X?"
+    uk: "Чи виконується умова Холла |S| ≤ |N(S)| для всіх S ⊆ X?"
+  options: ["áno", "nie, S = {b, c} má N(S) = {w}", "nie, S = {a, d} má N(S) = {x}"]
+  answer: "nie, S = {b, c} má N(S) = {w}"
+  option_labels:
+    uk: ["так", "ні, S = {b, c} має N(S) = {w}", "ні, S = {a, d} має N(S) = {x}"]
+- id: b
+  kind: text
+  prompt:
+    sk: "Veľkosť maximálneho párovania"
+    uk: "Розмір максимального парування"
+  answer: ["3"]

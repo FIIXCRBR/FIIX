@@ -1,0 +1,76 @@
+title:
+  sk: "Platné rovnosti"
+  uk: "Правильні рівності"
+source: "Materiál ADM 01, príklad 11"
+level: B
+parts:
+- id: a
+  kind: choice
+  prompt: "(RG)H = R(GH)"
+  options: ["rovnosť platí", "rovnosť neplatí", "niektorý výraz sa nedá vypočítať"]
+  answer: "rovnosť platí"
+  option_labels:
+    uk: ["рівність справджується", "рівність не справджується", "якийсь вираз обчислити неможливо"]
+- id: b
+  kind: choice
+  prompt: "LP = PL"
+  options: ["rovnosť platí", "rovnosť neplatí", "niektorý výraz sa nedá vypočítať"]
+  answer: "rovnosť neplatí"
+  option_labels:
+    uk: ["рівність справджується", "рівність не справджується", "якийсь вираз обчислити неможливо"]
+- id: c
+  kind: choice
+  prompt: "E(FK) = (EF)K"
+  options: ["rovnosť platí", "rovnosť neplatí", "niektorý výraz sa nedá vypočítať"]
+  answer: "rovnosť platí"
+  option_labels:
+    uk: ["рівність справджується", "рівність не справджується", "якийсь вираз обчислити неможливо"]
+- id: d
+  kind: choice
+  prompt: "K(A+C) = KA+KC"
+  options: ["rovnosť platí", "rovnosť neplatí", "niektorý výraz sa nedá vypočítať"]
+  answer: "rovnosť platí"
+  option_labels:
+    uk: ["рівність справджується", "рівність не справджується", "якийсь вираз обчислити неможливо"]
+- id: e
+  kind: choice
+  prompt: "(QF)ᵀ = FᵀQᵀ"
+  options: ["rovnosť platí", "rovnosť neplatí", "niektorý výraz sa nedá vypočítať"]
+  answer: "rovnosť platí"
+  option_labels:
+    uk: ["рівність справджується", "рівність не справджується", "якийсь вираз обчислити неможливо"]
+- id: f
+  kind: choice
+  prompt: "L(ML) = L²M"
+  options: ["rovnosť platí", "rovnosť neplatí", "niektorý výraz sa nedá vypočítať"]
+  answer: "rovnosť neplatí"
+  option_labels:
+    uk: ["рівність справджується", "рівність не справджується", "якийсь вираз обчислити неможливо"]
+- id: g
+  kind: choice
+  prompt: "GC+HC = (G+H)C"
+  options: ["rovnosť platí", "rovnosť neplatí", "niektorý výraz sa nedá vypočítať"]
+  answer: "rovnosť platí"
+  option_labels:
+    uk: ["рівність справджується", "рівність не справджується", "якийсь вираз обчислити неможливо"]
+- id: h
+  kind: choice
+  prompt: "R(J+Tᵀ) = RJ+RTᵀ"
+  options: ["rovnosť platí", "rovnosť neplatí", "niektorý výraz sa nedá vypočítať"]
+  answer: "rovnosť platí"
+  option_labels:
+    uk: ["рівність справджується", "рівність не справджується", "якийсь вираз обчислити неможливо"]
+- id: i
+  kind: choice
+  prompt: "(AK)ᵀ = AᵀKᵀ"
+  options: ["rovnosť platí", "rovnosť neplatí", "niektorý výraz sa nedá vypočítať"]
+  answer: "rovnosť neplatí"
+  option_labels:
+    uk: ["рівність справджується", "рівність не справджується", "якийсь вираз обчислити неможливо"]
+- id: j
+  kind: choice
+  prompt: "(Q+Fᵀ)Eᵀ = QEᵀ+(EF)ᵀ"
+  options: ["rovnosť platí", "rovnosť neplatí", "niektorý výraz sa nedá vypočítať"]
+  answer: "rovnosť platí"
+  option_labels:
+    uk: ["рівність справджується", "рівність не справджується", "якийсь вираз обчислити неможливо"]

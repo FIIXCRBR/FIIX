@@ -1,0 +1,147 @@
+/* FIIX: тренажёры (::: trainer). Только переменные тем из fiix.css. */
+
+.ft {
+  margin: 2rem 0; padding: 1.1rem 1.3rem 1.3rem; background: var(--surface);
+  border: 2px solid var(--rule); box-shadow: var(--shadow); font-family: var(--sans);
+}
+.ft-head { border-bottom: 2px dashed var(--soft-rule); padding-bottom: .6rem; margin-bottom: .8rem; }
+.ft-kicker { margin: 0; font: .72rem var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--accent); }
+.ft-title { margin: .2rem 0 .3rem; font-size: 1.25rem; }
+.ft-hint, .ft-help { margin: .2rem 0; font-size: .88rem; color: var(--muted); }
+.ft-help code, .ft-hint code { background: var(--surface-2); padding: 0 .25rem; }
+.ft-muted { color: var(--muted); font-size: .85rem; }
+
+.ft-settings { display: flex; flex-wrap: wrap; gap: .8rem; align-items: end; margin-bottom: .6rem; }
+.ft-field { display: flex; flex-direction: column; gap: .2rem; font: .72rem var(--mono); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+.ft-select { font: .9rem var(--sans); color: var(--ink); background: var(--surface); border: 2px solid var(--rule); padding: .25rem .4rem; }
+
+.ft-tips { margin: .4rem 0 .8rem; border: 2px solid var(--soft-rule); background: var(--surface-2); padding: .4rem .8rem; }
+.ft-tips summary { cursor: pointer; font: 600 .85rem var(--mono); }
+.ft-tips ul { margin: .5rem 0 .2rem; padding-left: 1.2rem; font-size: .92rem; }
+.ft-tips li + li { margin-top: .35rem; }
+
+.ft-task { font-weight: 600; margin: .4rem 0; }
+.ft-system { display: inline-block; margin: .2rem 0 .6rem; padding: .4rem .9rem; border-left: 3px solid var(--accent); font: .98rem/1.7 var(--mono); }
+.ft-sec { margin: 1.2rem 0 .4rem; font: 700 .8rem var(--mono); text-transform: uppercase; letter-spacing: .06em; }
+.ft-sec-sm { margin: .8rem 0 .2rem; font-weight: 600; }
+.ft-row { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin: .3rem 0; }
+
+/* поля */
+.ft-mxin { padding: .25rem .3rem; row-gap: .2rem; }
+.ft-cell, .ft-in, .ft-op {
+  font: .95rem var(--mono); color: var(--ink); background: var(--bg);
+  border: 1.5px solid var(--soft-rule); padding: .25rem .3rem;
+}
+.ft-cell { width: 4.2rem; text-align: center; }
+.ft-cell.mx-bar { border-left: 1.5px solid var(--soft-rule); box-shadow: -6px 0 0 -4px var(--muted); margin-left: .5rem; }
+.ft-in { width: 9rem; }
+.ft-op { width: min(100%, 22rem); }
+.ft-cell:focus, .ft-in:focus, .ft-op:focus { outline: none; border-color: var(--accent); }
+.ft-cell:disabled, .ft-in:disabled { opacity: .45; }
+.is-ok { border-color: var(--ok) !important; background: var(--ok-bg) !important; }
+.is-bad { border-color: var(--bad) !important; background: var(--bad-bg) !important; }
+
+/* шаги */
+.ft-steps { list-style: none; margin: .4rem 0; padding: 0; display: grid; gap: .7rem; }
+.ft-step { padding: .5rem .6rem; border: 1.5px dashed var(--soft-rule); }
+.ft-step-op { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
+.ft-step-no { font: 700 .9rem var(--mono); min-width: 1.6rem; }
+.ft-step-mx { display: flex; align-items: center; gap: .4rem; margin-top: .35rem; overflow-x: auto; }
+.ft-arrow { font: 1.1rem var(--mono); color: var(--muted); }
+.ft-badge { font: 700 1rem var(--mono); }
+.ft-badge.is-ok { color: var(--ok); background: none !important; border: 0; }
+.ft-badge.is-bad { color: var(--bad); background: none !important; border: 0; }
+
+.ft-radios { display: flex; flex-wrap: wrap; gap: .5rem 1.2rem; margin: .3rem 0 .5rem; }
+.ft-radio { display: flex; align-items: center; gap: .3rem; cursor: pointer; }
+.ft-xs { display: flex; flex-wrap: wrap; gap: .5rem 1rem; }
+.ft-x { display: flex; align-items: center; gap: .35rem; font-family: var(--mono); }
+
+.ft-actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.1rem; }
+
+.ft-fb, .ft-hintbox { margin-top: .9rem; padding: .6rem .9rem; border: 2px solid var(--rule); }
+.ft-fb.is-ok { border-color: var(--ok); background: var(--ok-bg); }
+.ft-fb.is-bad { border-color: var(--bad); background: var(--bad-bg); }
+.ft-fb-head { margin: 0; font-weight: 700; }
+.ft-fb ul { margin: .4rem 0 0; padding-left: 1.2rem; }
+.ft-hintbox { border-style: dashed; background: var(--surface-2); }
+
+/* решение */
+.ft-sol { margin-top: 1rem; padding-top: .6rem; border-top: 2px dashed var(--soft-rule); }
+.ft-chain { display: flex; flex-direction: column; align-items: flex-start; gap: .4rem; overflow-x: auto; }
+.ft-link { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
+.ft-op-text { font: .88rem var(--mono); color: var(--accent); min-width: 12rem; }
+.ft-phase { margin: .6rem 0 0; font: 600 .82rem var(--mono); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+.ft-calc { font: .92rem/1.8 var(--mono); padding-left: .8rem; border-left: 3px solid var(--soft-rule); }
+
+@media (max-width: 640px) {
+  .ft { padding: .9rem .7rem; }
+  .ft-cell { width: 3.2rem; font-size: .85rem; }
+}
+
+/* ---- Gale–Shapley ---- */
+.gs-prefs { display: flex; flex-wrap: wrap; gap: 1rem 2rem; margin: .6rem 0; }
+.gs-cap { margin: 0 0 .25rem; font-family: var(--mono); font-size: .72rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+.gs-pref, .gs-tab { border-collapse: collapse; font-size: .92rem; }
+.gs-pref th, .gs-pref td { border: 1px solid var(--soft-rule); padding: .2rem .55rem; text-align: center; min-width: 1.9rem; }
+.gs-pref thead th { border: 0; font-weight: 400; font-size: .75rem; }
+.gs-pref tbody th { background: var(--surface-2); }
+.gs-round { border-top: 1px dashed var(--soft-rule); padding: .5rem 0; }
+.gs-beh { margin: 0 0 .3rem; font-family: var(--mono); font-weight: 700; }
+.gs-round-in { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; align-items: center; }
+.gs-tab th, .gs-tab td { padding: .15rem .4rem; text-align: left; border: 0; border-bottom: 1px solid var(--soft-rule); background: none; }
+.gs-tab thead th { font-size: .72rem; color: var(--muted); font-weight: 400; text-transform: uppercase; }
+.gs-tab .ft-select { min-width: 4.5rem; }
+.gs-lock { font-family: var(--mono); font-size: .85rem; }
+.gs-fig { flex: 1 1 220px; max-width: 360px; }
+.gs-svg { width: 100%; height: auto; display: block; }
+.gs-svg .gs-nd { fill: var(--ink); }
+.gs-svg .gs-nd.ghost, .gs-svg .gs-nd.gone { fill: var(--muted); }
+.gs-svg .gs-nd.single { fill: var(--bad); }
+.gs-svg .gs-lb { font: 600 12px var(--sans); fill: var(--ink); }
+.gs-svg .gs-lb.gone, .gs-svg .gs-lb.ghost { fill: var(--muted); }
+.gs-svg .gs-ar { stroke: var(--muted); stroke-width: 1.6; }
+.gs-svg .gs-accept { stroke: var(--ok); stroke-width: 2.4; }
+.gs-svg .gs-maybe { stroke: var(--g-c2); }
+.gs-svg .gs-reject { stroke: var(--bad); stroke-dasharray: 4 3; }
+.gs-end { margin-top: .6rem; display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; align-items: end; }
+.gs-end .ft-sec { flex-basis: 100%; }
+.gs-cost { width: 4.5rem; }
+.gs-single { width: 8rem; }
+.gs-sol li { margin: .2rem 0; }
+
+/* ---- toky (Ford–Fulkerson) ---- */
+.tk-fig { max-width: 520px; margin: .4rem 0; }
+.tk-fig-sm { max-width: 400px; }
+.tk-svg { width: 100%; height: auto; display: block; }
+.tk-svg .tk-e { stroke: var(--muted); stroke-width: 1.5; }
+.tk-svg .tk-e.tk-full { stroke: var(--ink); stroke-width: 2.2; }
+.tk-svg .tk-e.tk-fw { stroke: var(--g-c2); stroke-width: 3; }
+.tk-svg .tk-e.tk-bw { stroke: var(--g-c4); stroke-width: 3; stroke-dasharray: 5 3; }
+.tk-svg .tk-l { font: 600 11px var(--mono); fill: var(--ink); paint-order: stroke; stroke: var(--surface); stroke-width: 3px; }
+.tk-svg .tk-l.tk-fw { fill: var(--g-c2); } .tk-svg .tk-l.tk-bw { fill: var(--g-c4); }
+.tk-svg .tk-n { fill: var(--surface); stroke: var(--ink); stroke-width: 1.6; }
+.tk-svg .tk-n.tk-st { fill: var(--surface-2); stroke-width: 2.4; }
+.tk-svg .tk-nl { font: 700 13px var(--sans); fill: var(--ink); }
+.tk-iter { border-top: 1px dashed var(--soft-rule); padding: .4rem 0; }
+.tk-path { width: 9rem; }
+.tk-cut { width: 9rem; }
+.tk-num { width: 4rem; }
+.tk-shown { font-family: var(--mono); font-size: .9rem; }
+.tk-ver { font-family: var(--mono); font-size: .9rem; }
+
+/* ---- algebra: determinant, Cramer, LU, transformácie, vlastné čísla ---- */
+.ft-cell.ft-fixed { background: var(--surface-2); color: var(--muted); }
+.dt-tab { border-collapse: collapse; }
+.dt-tab td { border: 0; border-bottom: 1px solid var(--soft-rule); padding: .3rem .5rem; vertical-align: middle; background: none; }
+.dt-tab td > span { margin-right: .3rem; }
+.dt-sub summary { cursor: pointer; font-size: .8rem; color: var(--muted); }
+.dt-sub .mx { margin-top: .3rem; }
+.cr-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: .6rem 1rem; }
+.cr-item { border: 1px solid var(--soft-rule); padding: .5rem .6rem; }
+.lu-pair { gap: .6rem 1rem; }
+.lu-vec .ft-cell { width: 4rem; }
+.tr-ops { margin: .3rem 0 .6rem; }
+.tr-mats { display: flex; flex-wrap: wrap; gap: .4rem 1.5rem; }
+.eig-poly .ft-cell, .eig-vecs .ft-cell { width: 3.6rem; }
+.eig-list { width: 9rem; }

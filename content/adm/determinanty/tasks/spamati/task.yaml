@@ -1,0 +1,50 @@
+title:
+  sk: "Determinanty spamäti"
+  uk: "Визначники усно"
+source: "Materiál ADM 04, príklady 14, 26, 27"
+level: B
+parts:
+- id: a
+  kind: text
+  prompt: "det[[1 0 0; 0 −1 0; 0 0 1]]"
+  answer: ["-1", "−1"]
+- id: b
+  kind: text
+  prompt: "det[[2 0 0; 0 2 0; 0 0 2]]"
+  answer: ["8"]
+- id: c
+  kind: text
+  prompt: "det[[0 0 0 0; 1 2 0 0; 0 4 3 0; 1 2 3 8]]"
+  answer: ["0"]
+- id: d
+  kind: text
+  prompt: "det[[1 1 1 1; 0 2 2 2; 0 0 3 3; 0 0 0 4]]"
+  answer: ["24"]
+- id: e
+  kind: text
+  prompt: "det[[1 0 0 0; 0 1 0 0; 0 0 −5 0; 0 0 0 1]]"
+  answer: ["-5", "−5"]
+- id: f
+  kind: text
+  prompt: "det[[1 0 0 0; 0 0 1 0; 0 1 0 0; 0 0 0 1]]"
+  answer: ["-1", "−1"]
+- id: g
+  kind: text
+  prompt: "det[[1 0 0; 0 1 0; −5 0 1]]"
+  answer: ["1"]
+- id: h
+  kind: text
+  prompt: "det[[1 0 0 0; 0 −1/3 0 0; 0 0 1 0; 0 0 0 1]]"
+  answer: ["-1/3", "−1/3"]
+- id: i
+  kind: text
+  prompt: "det[[1 −3 0; 0 1 0; 0 0 1]]"
+  answer: ["1"]
+- id: j
+  kind: text
+  prompt: "det[[1/2 0 0; 0 1 0; 0 0 1]]"
+  answer: ["1/2"]
+- id: k
+  kind: text
+  prompt: "det[[0 1 0; 1 0 0; 0 0 1]]"
+  answer: ["-1", "−1"]

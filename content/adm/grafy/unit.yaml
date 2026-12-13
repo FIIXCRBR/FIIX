@@ -1,0 +1,20 @@
+title:
+  sk: "Základy teórie grafov a eulerovské ťahy"
+  uk: "Основи теорії графів і ейлерові ланцюги"
+summary:
+  sk: "Graf, stupne, špeciálne grafy, prechádzky, cesty a ťahy, eulerovské grafy, Fleury a Hierholzer."
+  uk: "Граф, степені, спеціальні графи, маршрути, шляхи й ланцюги, ейлерові графи, Флері та Гірхольцер."
+sources:
+- "Materiál ADM G1: základy teórie grafov"
+tasks:
+- zakladne-pojmy
+- stupne
+- pocitanie-hran
+- specialne-grafy
+- prechadzky
+- eulerovske-grafy
+- fleury
+- hierholzer
+- konigsberg
+- eulerovske-upravy
+- bipartitne-a-doplnok

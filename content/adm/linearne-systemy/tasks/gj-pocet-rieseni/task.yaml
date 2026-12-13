@@ -1,0 +1,21 @@
+title:
+  sk: Koľko riešení má sústava?
+  uk: Скільки розв’язків має система?
+source: "Materiál L2, príklady 5, 11 a 12"
+level: A
+parts:
+- id: a
+  kind: choice
+  prompt: "3x − 2y = 4, 6x − 4y = 9"
+  options: ["0", "1", "∞"]
+  answer: "0"
+- id: b
+  kind: choice
+  prompt: "[[1 0 8 -5 | 6; 0 1 4 -9 | 3; 0 0 1 1 | 2]]"
+  options: ["0", "1", "∞"]
+  answer: "∞"
+- id: c
+  kind: choice
+  prompt: "[[1 -2 0 -2 | 3; 0 0 1 5 | 4; 0 0 0 0 | 1]]"
+  options: ["0", "1", "∞"]
+  answer: "0"

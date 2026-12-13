@@ -1,0 +1,42 @@
+title:
+  sk: "Vlastnosti súčinu matíc"
+  uk: "Властивості добутку матриць"
+source: "Materiál ADM 01"
+level: A+
+parts:
+- id: a
+  kind: choice
+  prompt:
+    sk: "Ak AB = 0, potom"
+    uk: "Якщо AB = 0, то"
+  options: ["A = 0 alebo B = 0", "nemusí byť ani A, ani B nulová matica", "BA = 0"]
+  answer: "nemusí byť ani A, ani B nulová matica"
+  option_labels:
+    uk: ["A = 0 або B = 0", "ні A, ні B не обов'язково нульова матриця", "BA = 0"]
+- id: b
+  kind: choice
+  prompt:
+    sk: "Ak AB = AC a A ≠ 0, potom"
+    uk: "Якщо AB = AC і A ≠ 0, то"
+  options: ["vždy B = C", "vo všeobecnosti B ≠ C je možné (krátenie neplatí)", "A = I"]
+  answer: "vo všeobecnosti B ≠ C je možné (krátenie neplatí)"
+  option_labels:
+    uk: ["завжди B = C", "у загальному випадку можливе B ≠ C (скорочення не діє)", "A = I"]
+- id: c
+  kind: choice
+  prompt:
+    sk: "(A+B)² sa rovná"
+    uk: "(A+B)² дорівнює"
+  options: ["A² + 2AB + B² vždy", "A² + AB + BA + B²", "A² + B²"]
+  answer: "A² + AB + BA + B²"
+  option_labels:
+    uk: ["A² + 2AB + B² завжди", "A² + AB + BA + B²", "A² + B²"]
+- id: d
+  kind: choice
+  prompt:
+    sk: "Súčin dvoch symetrických matíc rovnakého rozmeru je"
+    uk: "Добуток двох симетричних матриць однакового розміру"
+  options: ["vždy symetrický", "symetrický práve vtedy, keď matice komutujú", "nikdy symetrický"]
+  answer: "symetrický práve vtedy, keď matice komutujú"
+  option_labels:
+    uk: ["завжди симетричний", "симетричний тоді й лише тоді, коли матриці комутують", "ніколи не симетричний"]

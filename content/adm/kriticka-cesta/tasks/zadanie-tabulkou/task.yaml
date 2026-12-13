@@ -1,0 +1,39 @@
+title:
+  sk: "Zadanie tabuľkou"
+  uk: "Умова таблицею"
+source: "Materiál ADM G6"
+level: B
+parts:
+- id: b
+  kind: text
+  prompt:
+    sk: "kritický čas projektu"
+    uk: "критичний час проєкту"
+  answer: ["17"]
+- id: c
+  kind: text
+  prompt:
+    sk: "dolný odhad pre 2 procesory"
+    uk: "нижня оцінка для 2 виконавців"
+  answer: ["18"]
+- id: d
+  kind: text
+  prompt:
+    sk: "dĺžka rozvrhu pre 2 procesory"
+    uk: "тривалість розкладу для 2 виконавців"
+  answer: ["20"]
+- id: e
+  kind: choice
+  prompt:
+    sk: "optimalita rozvrhu pre 2 procesory"
+    uk: "оптимальність розкладу для 2 виконавців"
+  options: ["áno, rozvrh je optimálny", "optimalitu nevieme potvrdiť"]
+  answer: "optimalitu nevieme potvrdiť"
+  option_labels:
+    uk: ["так, розклад оптимальний", "оптимальність підтвердити не можна"]
+- id: f
+  kind: text
+  prompt:
+    sk: "dĺžka rozvrhu pre 3 procesory"
+    uk: "тривалість розкладу для 3 виконавців"
+  answer: ["17"]
