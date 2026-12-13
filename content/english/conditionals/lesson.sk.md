@@ -7,8 +7,8 @@ Na písomke: **áno** (Conditionals). Téma: *if I do / if I did / if I had done
 | **reálna** podmienka | môže sa to naozaj stať | **if + present** | **will** + infinitív |
 | **nereálna** prítomnosť / budúcnosť | nečakáme to, predstavujeme si | **if + past** | **would** + infinitív |
 
-- *If it **rains** tomorrow, we**'ll stay** at home.* (je to možné)
-- *If I **won** a million, I**'d travel** around the world.* (nečakám, že vyhrám)
+- *If it **rains** tomorrow, **we'll stay** at home.* (je to možné)
+- *If I **won** a million, **I'd travel** around the world.* (nečakám, že vyhrám)
 
 Tvar je minulý, ale **význam nie je minulý**: hovoríme o prítomnosti alebo budúcnosti.
 
@@ -33,7 +33,7 @@ I don't have a car. If I ___ one, I would drive to university.
 
 Nereálnu prítomnosť vyjadrujeme **if + past**:
 
-- *If I **knew** her address, I**'d send** her an invitation.* (adresu neviem)
+- *If I **knew** her address, **I'd send** her an invitation.* (adresu neviem)
 - *If you **were** in my position, what **would** you do?*
 
 **If I were / if I was:** po *if* a *wish* môžeme použiť **were** pre všetky osoby (formálnejšie) aj *was*:

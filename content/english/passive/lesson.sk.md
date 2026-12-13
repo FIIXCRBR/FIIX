@@ -88,7 +88,7 @@ Ak sa dej stal **skôr**, než o ňom hovoríme, po *to* použijeme **to have + 
 
 - **= said to:** *This laptop **is supposed to be** very reliable.* (vraj je)
 - **plán alebo očakávanie**, ktoré sa často nesplní: *The report **was supposed to be** ready on Monday, but it wasn't.*
-- **not supposed to = nesmie sa / nemalo by sa:** *You**'re not supposed to** eat in the computer lab.*
+- **not supposed to = nesmie sa / nemalo by sa:** ***You're not supposed to** eat in the computer lab.*
 
 ::: quiz
 "People say that the professor speaks six languages." = The professor ___ six languages.

@@ -15,7 +15,7 @@ parts:
   answer: scope
 - id: b
   kind: choice
-  prompt: We will discuss the theories of Smith and Marx, ___.
+  prompt: The theories of Smith and Marx are discussed in Chapters 2 and 3, ___.
   options:
   - respectively
   - albeit

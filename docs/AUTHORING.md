@@ -27,7 +27,8 @@ python -m venv .venv
    .\.venv\Scripts\python -m flask --app fiix fiix new-unit english present-simple
    ```
 2. Заполни `unit.yaml`: названия на sk и uk, `sources` (откуда материал, нейтрально: `Materiál 2, s. 4–9`).
-3. Напиши урок `lesson.sk.md` по источнику.
+3. Напиши урок `lesson.sk.md` по источнику своими словами. Примеры и задачи из материалов преподавателей
+   не копируй, составляй свои похожие (см. [CLAUDE.md](../CLAUDE.md)).
 4. Добавь задачи:
    ```powershell
    .\.venv\Scripts\python -m flask --app fiix fiix new-task english present-simple ps-forms

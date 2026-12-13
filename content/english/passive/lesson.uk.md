@@ -1,5 +1,5 @@
 ---
-translated_from: aa9a48f9b7c8
+translated_from: eaf67e31b73e
 ---
 На контрольній: **так**. Тема охоплює пасив (is done / was done), пасив після модальних дієслів і в перфектних
 формах, речення типу *It is said that…* та конструкцію *have something done*.
@@ -91,7 +91,7 @@ Sorry, you can't use room 12 now. It ___.
 
 - **= said to:** *This laptop **is supposed to be** very reliable.* (кажуть, що він надійний)
 - **план або очікування**, яке часто не справджується: *The report **was supposed to be** ready on Monday, but it wasn't.*
-- **not supposed to = не можна / не слід:** *You**'re not supposed to** eat in the computer lab.*
+- **not supposed to = не можна / не слід:** ***You're not supposed to** eat in the computer lab.*
 
 ::: quiz
 "People say that the professor speaks six languages." = The professor ___ six languages.

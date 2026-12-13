@@ -1,5 +1,5 @@
 ---
-translated_from: 29c7d59e6510
+translated_from: d06a1f44d536
 ---
 Тренажер: **британська та американська англійська**. Після здобуття незалежності американська англійська
 розвивалася окремо (вплив іммігрантів і лексикографів, як-от Noah Webster). Відмінності є в **правописі,
@@ -17,7 +17,7 @@ translated_from: 29c7d59e6510
 
 ## 2. Граматика і пунктуація
 
-- **часи:** BrE *I**'ve just** finished.* – AmE *I **just finished**.* (американці частіше вживають past simple)
+- **часи:** BrE ***I've just** finished.* – AmE *I **just finished**.* (американці частіше вживають past simple)
 - **прийменники:** BrE ***at** the weekend*, *be **in** the volleyball team* – AmE ***on** the weekend*, *be **on** the volleyball team*
 - **збірні іменники:** BrE *The government **are** divided.* (група окремих людей) – AmE *The government **is** divided.* (одне ціле)
 - **лапки:** BrE часто одинарні ‘ ’, AmE подвійні “ ”

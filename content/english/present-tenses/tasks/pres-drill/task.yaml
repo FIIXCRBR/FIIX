@@ -33,7 +33,7 @@ parts:
   answer: understand
 - id: d
   kind: choice
-  prompt: I ___ about leaving my job.
+  prompt: At the moment I ___ about leaving my job.
   options:
   - think
   - am thinking

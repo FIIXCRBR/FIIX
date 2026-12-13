@@ -90,3 +90,11 @@ def test_trainer_texts_complete():
     assert groups <= {k.split(".")[0] for k in sk}, groups - {k.split(".")[0] for k in sk}
     assert sk and set(sk) == set(uk)
     assert "common.check" in sk and "gauss.title" in sk
+
+
+def test_stray_asterisks():
+    from fiix.lesson import stray_asterisks
+    bad = render_markdown("*You**'re always** late!*\n", t)
+    good = render_markdown("***You're always** late!* `a * b`\n", t)
+    assert stray_asterisks(bad)
+    assert stray_asterisks(good) == []

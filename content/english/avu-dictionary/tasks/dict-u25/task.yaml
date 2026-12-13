@@ -1,0 +1,286 @@
+title:
+  sk: 'Test: Unit 25 Numbers'
+  uk: 'Тест: Unit 25 Numbers'
+source: Materiál 2, unit 25 (vlastné vety)
+level: B2
+parts:
+- id: w01
+  kind: text
+  prompt:
+    sk: The machine produced a ___ of random numbers. (rad (čísel); s…)
+    uk: The machine produced a ___ of random numbers. (ряд (чисел); s…)
+  answer:
+  - series
+- id: w02
+  kind: text
+  prompt:
+    sk: Calculate the average of this ___ of numbers. (súbor (čísel); s…)
+    uk: Calculate the average of this ___ of numbers. (набір (чисел); s…)
+  answer:
+  - set
+- id: w03
+  kind: text
+  prompt:
+    sk: 2, 4, 8, 16 is a ___ of numbers. (postupnosť (záleží na poradí); s…)
+    uk: 2, 4, 8, 16 is a ___ of numbers. (послідовність (важливий порядок); s…)
+  answer:
+  - sequence
+- id: w04
+  kind: text
+  prompt:
+    sk: Four ___ is sixteen. (na druhú; s…)
+    uk: Four ___ is sixteen. (у квадраті; s…)
+  answer:
+  - squared
+- id: w05
+  kind: text
+  prompt:
+    sk: 7, 9 and 11 are ___. (nepárne čísla; o…)
+    uk: 7, 9 and 11 are ___. (непарні числа; o…)
+  answer:
+  - odd numbers
+- id: w06
+  kind: text
+  prompt:
+    sk: 10, 12 and 14 are ___. (párne čísla; e…)
+    uk: 10, 12 and 14 are ___. (парні числа; e…)
+  answer:
+  - even numbers
+- id: w07
+  kind: text
+  prompt:
+    sk: 2, 3, 5, 7 and 11 are ___. (prvočísla; p…)
+    uk: 2, 3, 5, 7 and 11 are ___. (прості числа; p…)
+  answer:
+  - prime numbers
+- id: w08
+  kind: text
+  prompt:
+    sk: The lab holds a ___ of 20 students. (maximum; m…)
+    uk: The lab holds a ___ of 20 students. (максимум; m…)
+  answer:
+  - maximum
+- id: w09
+  kind: text
+  prompt:
+    sk: We need a ___ of 10 participants. (minimum; m…)
+    uk: We need a ___ of 10 participants. (мінімум; m…)
+  answer:
+  - minimum
+- id: w10
+  kind: text
+  prompt:
+    sk: The ___ cost is 500 euros. (približný; a…)
+    uk: The ___ cost is 500 euros. (приблизний; a…)
+  answer:
+  - approximate
+- id: w11
+  kind: text
+  prompt:
+    sk: We need the ___ figure, not an estimate. (presný; p…)
+    uk: We need the ___ figure, not an estimate. (точний; p…)
+  answer:
+  - precise
+- id: w12
+  kind: text
+  prompt:
+    sk: What is the ___ number of students? (presný; e…)
+    uk: What is the ___ number of students? (точний; e…)
+  answer:
+  - exact
+- id: w13
+  kind: text
+  prompt:
+    sk: Can you ___ the answer in your head? (vypočítať (hovorovo); w…)
+    uk: Can you ___ the answer in your head? (обчислити (розмовно); w…)
+  answer:
+  - work out
+- id: w14
+  kind: text
+  prompt:
+    sk: The final mark is the ___ of all test scores. (súčet, úhrn; a…)
+    uk: The final mark is the ___ of all test scores. (сукупність, сума; a…)
+  answer:
+  - aggregate
+- id: w15
+  kind: text
+  prompt:
+    sk: The ___ was higher than we expected. (súčet; sčítať; t…)
+    uk: The ___ was higher than we expected. (сума; додати; t…)
+  answer:
+  - total
+- id: w16
+  kind: text
+  prompt:
+    sk: The number of children is a ___ variable. (diskrétny, oddelený; d…)
+    uk: The number of children is a ___ variable. (дискретний, окремий; d…)
+  answer:
+  - discrete
+- id: w17
+  kind: text
+  prompt:
+    sk: Temperature is a ___ variable. (spojitý; c…)
+    uk: Temperature is a ___ variable. (неперервний; c…)
+  answer:
+  - continuous
+- id: w18
+  kind: text
+  prompt:
+    sk: Keep the temperature ___ during the experiment. (nemenný, konštantný; c…)
+    uk: Keep the temperature ___ during the experiment. (сталий; c…)
+  answer:
+  - constant
+- id: w19
+  kind: text
+  prompt:
+    sk: In the test we will ___ the amount of light. (meniť (sa); v…)
+    uk: In the test we will ___ the amount of light. (змінювати(ся); v…)
+  answer:
+  - vary
+- id: w20
+  kind: text
+  prompt:
+    sk: The computer chooses a ___ between 1 and 100. (náhodné číslo; r…)
+    uk: The computer chooses a ___ between 1 and 100. (випадкове число; r…)
+  answer:
+  - random number
+- id: w21
+  kind: text
+  prompt:
+    sk: Write the amount in words and in ___. (číslica, číslo, údaj; f…)
+    uk: Write the amount in words and in ___. (цифра, число, показник; f…)
+  answer:
+  - figures
+- id: w22
+  kind: text
+  prompt:
+    sk: Use the formula to ___ the area. (vypočítať; c…)
+    uk: Use the formula to ___ the area. (обчислити; c…)
+  answer:
+  - calculate
+- id: w23
+  kind: text
+  prompt:
+    sk: Can you ___ how long the trip will take? (odhadnúť; odhad; e…)
+    uk: Can you ___ how long the trip will take? (оцінити приблизно; оцінка; e…)
+  answer:
+  - estimate
+- id: w24
+  kind: text
+  prompt:
+    sk: ___ 4.7 to the nearest whole number. (zaokrúhliť nahor; r…)
+    uk: ___ 4.7 to the nearest whole number. (округлити вгору; r…)
+  answer:
+  - round up
+- id: w25
+  kind: text
+  prompt:
+    sk: ___ 4.2 to 4. (zaokrúhliť nadol; r…)
+    uk: ___ 4.2 to 4. (округлити вниз; r…)
+  answer:
+  - round down
+- id: w26
+  kind: text
+  prompt:
+    sk: One half is a simple ___. (zlomok; f…)
+    uk: One half is a simple ___. (дріб; f…)
+  answer:
+  - fraction
+- id: w27
+  kind: text
+  prompt:
+    sk: 5 is a ___; 5.5 is not. (celé číslo; w…)
+    uk: 5 is a ___; 5.5 is not. (ціле число; w…)
+  answer:
+  - whole number
+- id: w28
+  kind: text
+  prompt:
+    sk: Your figures don't ___ with mine. (zhodovať sa; t…)
+    uk: Your figures don't ___ with mine. (збігатися; t…)
+  answer:
+  - tally
+- id: w29
+  kind: text
+  prompt:
+    sk: ___ the tax from the total. (odpočítať; d…)
+    uk: ___ the tax from the total. (відняти; d…)
+  answer:
+  - deduct
+- id: w30
+  kind: text
+  prompt:
+    sk: If you ___ 3 from 10, you get 7. (odčítať; s…)
+    uk: If you ___ 3 from 10, you get 7. (відняти; s…)
+  answer:
+  - subtract
+- id: w31
+  kind: text
+  prompt:
+    sk: Please ___ these numbers. (sčítať; a…)
+    uk: Please ___ these numbers. (додати; a…)
+  answer:
+  - add up
+- id: w32
+  kind: text
+  prompt:
+    sk: Each ___ in the table is an average of three tests. (hodnota; v…)
+    uk: Each ___ in the table is an average of three tests. (значення; v…)
+  answer:
+  - value
+- id: w33
+  kind: text
+  prompt:
+    sk: Age and income are key ___. (premenná; v…)
+    uk: Age and income are key ___. (змінна; v…)
+  answer:
+  - variables
+- id: w34
+  kind: text
+  prompt:
+    sk: We must ___ the cost of living. (vziať do úvahy; t…)
+    uk: We must ___ the cost of living. (враховувати; t…)
+  answer:
+  - take into account
+- id: w35
+  kind: text
+  prompt:
+    sk: The ___ of flu is higher in winter. (výskyt, frekvencia; i…)
+    uk: The ___ of flu is higher in winter. (поширеність, частота; i…)
+  answer:
+  - incidence
+- id: w36
+  kind: text
+  prompt:
+    sk: List the numbers in order of ___. (veľkosť (čísla); m…)
+    uk: List the numbers in order of ___. (величина; m…)
+  answer:
+  - magnitude
+- id: w37
+  kind: text
+  prompt:
+    sk: There's a mistake in your ___. (výpočet; c…)
+    uk: There's a mistake in your ___. (обчислення; c…)
+  answer:
+  - calculation
+- id: w38
+  kind: text
+  prompt:
+    sk: Check that your answer is ___. (približne správne; i…)
+    uk: Check that your answer is ___. (приблизно правильно; i…)
+  answer:
+  - in the right area
+- id: w39
+  kind: text
+  prompt:
+    sk: In the exam, always ___. (ukázať postup výpočtu; s…)
+    uk: In the exam, always ___. (показати хід обчислень; s…)
+  answer:
+  - show your workings
+- id: w40
+  kind: text
+  prompt:
+    sk: How did you ___ this answer? (dospieť k (výsledku); a…)
+    uk: How did you ___ this answer? (дійти до (відповіді); a…)
+  answer:
+  - arrive at

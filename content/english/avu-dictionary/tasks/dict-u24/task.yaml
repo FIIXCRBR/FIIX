@@ -1,0 +1,351 @@
+title:
+  sk: 'Test: Unit 24 Facts, evidence and data'
+  uk: 'Тест: Unit 24 Facts, evidence and data'
+source: Materiál 2, unit 24 (vlastné vety)
+level: B2
+parts:
+- id: w01
+  kind: text
+  prompt:
+    sk: It is a well-known ___ that smoking is harmful. (fakt; f…)
+    uk: It is a well-known ___ that smoking is harmful. (факт; f…)
+  answer:
+  - fact
+- id: w02
+  kind: text
+  prompt:
+    sk: There is no ___ that the drug works. (dôkazy (nepočítateľné); e…)
+    uk: There is no ___ that the drug works. (докази (незлічуване); e…)
+  answer:
+  - evidence
+- id: w03
+  kind: text
+  prompt:
+    sk: The ___ show an unexpected trend. (údaje; d…)
+    uk: The ___ show an unexpected trend. (дані; d…)
+  answer:
+  - data
+- id: w04
+  kind: text
+  prompt:
+    sk: The police found an important ___. (jeden dôkaz; p…)
+    uk: The police found an important ___. (один доказ; p…)
+  answer:
+  - piece of evidence
+- id: w05
+  kind: text
+  prompt:
+    sk: A large ___ supports this theory. (veľké množstvo dôkazov; b…)
+    uk: A large ___ supports this theory. (великий обсяг доказів; b…)
+  answer:
+  - body of evidence
+- id: w06
+  kind: text
+  prompt:
+    sk: This is a particularly interesting ___. (jeden údaj; i…)
+    uk: This is a particularly interesting ___. (одиниця даних; i…)
+  answer:
+  - item of data
+- id: w07
+  kind: text
+  prompt:
+    sk: First, we need to ___ the facts. (zistiť, stanoviť (fakty); e…)
+    uk: First, we need to ___ the facts. (встановити (факти); e…)
+  answer:
+  - establish
+- id: w08
+  kind: text
+  prompt:
+    sk: We hope the results will ___ our hypothesis. (potvrdiť; b…)
+    uk: We hope the results will ___ our hypothesis. (підтвердити; b…)
+  answer:
+  - bear out
+- id: w09
+  kind: text
+  prompt:
+    sk: The data ___ the original idea. (podporiť (hypotézu); s…)
+    uk: The data ___ the original idea. (підтримати (гіпотезу); s…)
+  answer:
+  - support
+- id: w10
+  kind: text
+  prompt:
+    sk: Some reports ___ the facts. (prekrútiť; d…)
+    uk: Some reports ___ the facts. (перекрутити; d…)
+  answer:
+  - distort
+- id: w11
+  kind: text
+  prompt:
+    sk: Only include facts that are ___ to your topic. (relevantný, súvisiaci; r…)
+    uk: Only include facts that are ___ to your topic. (доречний, пов'язаний із темою; r…)
+  answer:
+  - relevant
+- id: w12
+  kind: text
+  prompt:
+    sk: It is an ___ fact that the climate is changing. (nepopierateľný; u…)
+    uk: It is an ___ fact that the climate is changing. (незаперечний; u…)
+  answer:
+  - undeniable
+- id: w13
+  kind: text
+  prompt:
+    sk: Here is a ___ fact about bees. (málo známy; l…)
+    uk: Here is a ___ fact about bees. (маловідомий; l…)
+  answer:
+  - little-known
+- id: w14
+  kind: text
+  prompt:
+    sk: It is hard to ___ the fact that sales fell. (vysvetliť, zdôvodniť; a…)
+    uk: It is hard to ___ the fact that sales fell. (пояснити; a…)
+  answer:
+  - account for
+- id: w15
+  kind: text
+  prompt:
+    sk: The problem seems to ___ the fact that nobody checked the data. (vyplývať z; s…)
+    uk: The problem seems to ___ the fact that nobody checked the data. (випливати з; s…)
+  answer:
+  - stem from
+- id: w16
+  kind: text
+  prompt:
+    sk: The speaker wanted to ___ the fact that costs had doubled. (upozorniť na; d…)
+    uk: The speaker wanted to ___ the fact that costs had doubled. (звернути увагу на; d…)
+  answer:
+  - draw attention to
+- id: w17
+  kind: text
+  prompt:
+    sk: Researchers ___ evidence over five years. (zbierať; c…)
+    uk: Researchers ___ evidence over five years. (збирати; c…)
+  answer:
+  - collect
+- id: w18
+  kind: text
+  prompt:
+    sk: We need to ___ the evidence carefully. (skúmať; e…)
+    uk: We need to ___ the evidence carefully. (досліджувати; e…)
+  answer:
+  - examine
+- id: w19
+  kind: text
+  prompt:
+    sk: All the evidence seems to ___ one conclusion. (ukazovať na, naznačovať; p…)
+    uk: All the evidence seems to ___ one conclusion. (вказувати на; p…)
+  answer:
+  - point to
+- id: w20
+  kind: text
+  prompt:
+    sk: There is ___ evidence that sitting too much is harmful. (rastúci, pribúdajúci; g…)
+    uk: There is ___ evidence that sitting too much is harmful. (дедалі більший; g…)
+  answer:
+  - growing
+- id: w21
+  kind: text
+  prompt:
+    sk: There is ___ evidence of the problem across Europe. (rozšírený; w…)
+    uk: There is ___ evidence of the problem across Europe. (поширений; w…)
+  answer:
+  - widespread
+- id: w22
+  kind: text
+  prompt:
+    sk: The authors ___ little evidence for their claim. (poskytnúť; p…)
+    uk: The authors ___ little evidence for their claim. (надати; p…)
+  answer:
+  - provide
+- id: w23
+  kind: text
+  prompt:
+    sk: We do not have ___ evidence to prove it. (dostatočný; s…)
+    uk: We do not have ___ evidence to prove it. (достатній; s…)
+  answer:
+  - sufficient
+- id: w24
+  kind: text
+  prompt:
+    sk: The lawyer presented ___ evidence. (presvedčivý; c…)
+    uk: The lawyer presented ___ evidence. (переконливий; c…)
+  answer:
+  - convincing
+- id: w25
+  kind: text
+  prompt:
+    sk: The photos are ___ evidence of the damage. (silný, presvedčivý; p…)
+    uk: The photos are ___ evidence of the damage. (сильний, переконливий; p…)
+  answer:
+  - powerful
+- id: w26
+  kind: text
+  prompt:
+    sk: The evidence is too ___ to support the theory. (slabý, nepresvedčivý; f…)
+    uk: The evidence is too ___ to support the theory. (слабкий, непереконливий; f…)
+  answer:
+  - flimsy
+- id: w27
+  kind: text
+  prompt:
+    sk: The two studies give ___ evidence. (protichodný; c…)
+    uk: The two studies give ___ evidence. (суперечливий; c…)
+  answer:
+  - conflicting
+- id: w28
+  kind: text
+  prompt:
+    sk: New evidence has ___. (vyjsť najavo; c…)
+    uk: New evidence has ___. (стати відомим; c…)
+  answer:
+  - come to light
+- id: w29
+  kind: text
+  prompt:
+    sk: New facts may ___ during the investigation. (vyjsť najavo, objaviť sa; e…)
+    uk: New facts may ___ during the investigation. (з'являтися, виявлятися; e…)
+  answer:
+  - emerge
+- id: w30
+  kind: text
+  prompt:
+    sk: There is ___ evidence that exercise helps. (hojný, početný; a…)
+    uk: There is ___ evidence that exercise helps. (рясний, численний; a…)
+  answer:
+  - abundant
+- id: w31
+  kind: text
+  prompt:
+    sk: We need ___, not rumours. (preukázateľné dôkazy; h…)
+    uk: We need ___, not rumours. (незаперечні докази; h…)
+  answer:
+  - hard evidence
+- id: w32
+  kind: text
+  prompt:
+    sk: The report gives a ___ set of data. (úplný, komplexný; c…)
+    uk: The report gives a ___ set of data. (повний, всебічний; c…)
+  answer:
+  - comprehensive
+- id: w33
+  kind: text
+  prompt:
+    sk: Make sure the data are ___. (presný; a…)
+    uk: Make sure the data are ___. (точний; a…)
+  answer:
+  - accurate
+- id: w34
+  kind: text
+  prompt:
+    sk: The theory has no ___ support. (empirický (z pozorovania); e…)
+    uk: The theory has no ___ support. (емпіричний; e…)
+  answer:
+  - empirical
+- id: w35
+  kind: text
+  prompt:
+    sk: We were able to ___ data from three hospitals. (získať; o…)
+    uk: We were able to ___ data from three hospitals. (отримати; o…)
+  answer:
+  - obtain
+- id: w36
+  kind: text
+  prompt:
+    sk: First ___ the data into a table. (usporiadať; o…)
+    uk: First ___ the data into a table. (упорядкувати; o…)
+  answer:
+  - organise
+  - organize
+- id: w37
+  kind: text
+  prompt:
+    sk: We used software to ___ the data. (analyzovať; a…)
+    uk: We used software to ___ the data. (аналізувати; a…)
+  answer:
+  - analyse
+  - analyze
+- id: w38
+  kind: text
+  prompt:
+    sk: It is not easy to ___ these data. (interpretovať; i…)
+    uk: It is not easy to ___ these data. (інтерпретувати; i…)
+  answer:
+  - interpret
+- id: w39
+  kind: text
+  prompt:
+    sk: Please ___ all the data in the notebook. (zaznamenať; r…)
+    uk: Please ___ all the data in the notebook. (записувати; r…)
+  answer:
+  - record
+- id: w40
+  kind: text
+  prompt:
+    sk: The data ___ changes in the economy. (odrážať; r…)
+    uk: The data ___ changes in the economy. (відображати; r…)
+  answer:
+  - reflect
+- id: w41
+  kind: text
+  prompt:
+    sk: The data ___ that most users prefer the app. (naznačovať, ukazovať; i…)
+    uk: The data ___ that most users prefer the app. (вказувати; i…)
+  answer:
+  - indicate
+- id: w42
+  kind: text
+  prompt:
+    sk: The results ___ that the method works. (preukázať; d…)
+    uk: The results ___ that the method works. (демонструвати; d…)
+  answer:
+  - demonstrate
+- id: w43
+  kind: text
+  prompt:
+    sk: Can you ___ to illustrate this point? (uviesť príklad; g…)
+    uk: Can you ___ to illustrate this point? (навести приклад; g…)
+  answer:
+  - give an example
+- id: w44
+  kind: text
+  prompt:
+    sk: This is a ___ example of poor planning. (nápadný, pozoruhodný; s…)
+    uk: This is a ___ example of poor planning. (разючий; s…)
+  answer:
+  - striking
+- id: w45
+  kind: text
+  prompt:
+    sk: The author gives a ___ example of city life. (živý, názorný; v…)
+    uk: The author gives a ___ example of city life. (яскравий; v…)
+  answer:
+  - vivid
+- id: w46
+  kind: text
+  prompt:
+    sk: It was an ___ example of how markets work. (objasňujúci, poučný; i…)
+    uk: It was an ___ example of how markets work. (повчальний, що прояснює; i…)
+  answer:
+  - illuminating
+- id: w47
+  kind: text
+  prompt:
+    sk: The drop in sales is a ___ example. (výstižný, výrečný; t…)
+    uk: The drop in sales is a ___ example. (промовистий; t…)
+  answer:
+  - telling
+- id: w48
+  kind: text
+  prompt:
+    sk: Let us look at one specific ___ of this problem. (prípad, príklad; i…)
+    uk: Let us look at one specific ___ of this problem. (випадок, приклад; i…)
+  answer:
+  - instance
+- id: w49
+  kind: text
+  prompt:
+    sk: Let's meet on, ___, Thursday. (napríklad (hovorovo); s…)
+    uk: Let's meet on, ___, Thursday. (скажімо (розмовно); s…)
+  answer:
+  - say

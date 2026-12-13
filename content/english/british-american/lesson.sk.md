@@ -14,7 +14,7 @@ výslovnosti a slovnej zásobe**. V akademickom texte je dôležité držať sa 
 
 ## 2. Gramatika a interpunkcia
 
-- **časy:** BrE *I**'ve just** finished.* – AmE *I **just finished**.* (Američania častejšie použijú past simple)
+- **časy:** BrE ***I've just** finished.* – AmE *I **just finished**.* (Američania častejšie použijú past simple)
 - **predložky:** BrE ***at** the weekend*, *be **in** the volleyball team* – AmE ***on** the weekend*, *be **on** the volleyball team*
 - **hromadné podstatné mená:** BrE *The government **are** divided.* (skupina jednotlivcov) – AmE *The government **is** divided.* (jeden celok)
 - **úvodzovky:** BrE často jednoduché ‘ ’, AmE dvojité “ ”

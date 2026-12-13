@@ -5,7 +5,7 @@ from flask import (Blueprint, abort, current_app, g, get_template_attribute, mak
                    render_template, request, send_from_directory, url_for)
 from markupsafe import Markup
 
-from . import progress
+from . import ai, progress
 from .answers import check_part, expected_answers, option_label
 from .auth import RateLimiter, check_csrf, json_error, safe_next
 from .content import content_signature, load_catalog
@@ -14,6 +14,8 @@ from .lesson import MEDIA_EXT, render_markdown
 
 bp = Blueprint("main", __name__)
 check_limiter = RateLimiter()
+ai_minute_limiter = RateLimiter()
+ai_day_limiter = RateLimiter(window=24 * 3600)
 
 
 def catalog():
@@ -188,6 +190,67 @@ def api_answers(subj_id, task_id):
     if wanted is not None and not answers:
         return json_error("not found", 404)
     return {"answers": answers}
+
+
+@bp.post("/api/ai/<subj_id>/<unit_id>")
+def api_ai(subj_id, unit_id):
+    """Подсказка ИИ. JSON: {messages: [{role, content}], focus: упражнение или null}.
+
+    focus: {"type": "task", "id": ..., "part": ..., "answers": {part: value}}
+           или {"type": "quiz", "no": номер data-quiz-no, "picked": [индексы вариантов]}.
+    На странице задачи focus всегда эта задача. Старый формат {task, answers} тоже принимается.
+    """
+    check_csrf()
+    cfg = current_app.config
+    if not ai.enabled(cfg):
+        return json_error(t("ai.unavailable"), 503)
+    if cfg["AI_LOGIN_REQUIRED"] and not g.user:
+        return json_error(t("ai.login_required"), 403)
+    subj = catalog().subject(subj_id)
+    unit = subj.unit(unit_id) if subj else None
+    if unit is None:
+        return json_error("not found", 404)
+    data = request.get_json(silent=True) or {}
+    history = ai.clean_history(data.get("messages"))
+    if not history:
+        return json_error(t("ai.empty"), 400)
+
+    key = f"user:{g.user['id']}" if g.user else f"ip:{request.remote_addr}"
+    if not ai_minute_limiter.allow(key, cfg["AI_PER_MINUTE"]):
+        return json_error(t("ai.rate_minute"), 429)
+    if not ai_day_limiter.allow(key, cfg["AI_PER_DAY"]):
+        return json_error(t("ai.rate_day"), 429)
+
+    lang = current_lang()
+    focus = data.get("focus") if isinstance(data.get("focus"), dict) else {}
+    if not focus and data.get("task"):
+        focus = {"type": "task", "id": data["task"], "answers": data.get("answers"), "page": "task"}
+    ftype = focus.get("type")
+    if ftype == "task":
+        task = catalog().task(subj.id, str(focus.get("id")))
+        if task is None or task.unit != unit.id:
+            return json_error("not found", 404)
+        answers = focus.get("answers") if isinstance(focus.get("answers"), dict) else {}
+        part = str(focus["part"]) if focus.get("part") else None
+        context = ai.task_context(subj, unit, task, lang, answers, part)
+        if focus.get("page") != "task" and task in unit.embedded:
+            # задача внутри урока: показываем и урок, но главное — сама задача
+            context = ai.focused_context(ai.lesson_context(catalog(), subj, unit, lang), context)
+    elif ftype == "quiz":
+        no = focus.get("no")
+        text = ai.quiz_text(unit, no, lang, focus.get("picked")) if isinstance(no, int) else None
+        if text is None:
+            return json_error("not found", 404)
+        context = ai.focused_context(ai.lesson_context(catalog(), subj, unit, lang), text)
+    else:
+        context = ai.lesson_context(catalog(), subj, unit, lang)
+
+    try:
+        reply = ai.ask(cfg, ai.system_prompt(context, lang), history)
+    except ai.AIError as exc:
+        current_app.logger.warning("AI request failed: %s", exc)
+        return json_error(t("ai.error"), 502)
+    return {"reply": reply, "html": ai.reply_html(reply)}
 
 
 @bp.route("/lang/<code>")
