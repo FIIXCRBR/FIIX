@@ -1,0 +1,14 @@
+title:
+  sk: Spájaný zoznam
+  uk: Зв'язний список
+summary:
+  sk: Štruktúra ukazujúca sama na seba, prechod zoznamom, vkladanie a mazanie prvkov, obojsmerný a kruhový zoznam, zoznam vs dynamické pole.
+  uk: Структура, що вказує сама на себе, обхід списку, вставлення й видалення елементів, двобічний і кільцевий список, список проти динамічного масиву.
+sources:
+  - Materiál 8
+  - Materiál 9, opakovanie
+  - Zbierka úloh 10 a 11
+tasks:
+  - c8-vymaz
+  - c8-usporiadany
+  - c8-otoc

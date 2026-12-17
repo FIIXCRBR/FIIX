@@ -1,0 +1,14 @@
+title:
+  sk: Viacrozmerné polia, rekurzia, const
+  uk: Багатовимірні масиви, рекурсія, const
+summary:
+  sk: Štyri spôsoby, ako vytvoriť dvojrozmerné pole, zubaté polia, 2D pole ako parameter, rekurzívne funkcie a konštantné premenné.
+  uk: Чотири способи створити двовимірний масив, «зубчасті» масиви, 2D-масив як параметр, рекурсивні функції й константні змінні.
+sources:
+  - Materiál 6
+  - Zbierka úloh 6 a 7
+tasks:
+  - c6-matica
+  - c6-stvorec
+  - c6-pascal
+  - c6-cifry

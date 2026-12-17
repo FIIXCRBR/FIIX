@@ -1,0 +1,70 @@
+title:
+  sk: Počítadlo znakov zo vstupu
+  uk: Лічильник символів зі входу
+source: 'Materiál 3; typ úloh: Zbierka úloh 3 (vlastné zadanie)'
+level: B
+parts:
+- id: a
+  kind: code
+  prompt:
+    sk: Napíšte program v C podľa zadania.
+    uk: Напишіть програму на C за умовою.
+  starter: |
+    #include <stdio.h>
+
+    int main(void)
+    {
+
+        return 0;
+    }
+  answer: |
+    #include <stdio.h>
+
+    int main(void)
+    {
+        int c, znaky = 0, riadky = 0, cislice = 0, medzery = 0;
+        while ((c = getchar()) != EOF) {
+            if (c == '\n') {
+                riadky++;
+                continue;
+            }
+            znaky++;
+            if (c >= '0' && c <= '9')
+                cislice++;
+            else if (c == ' ')
+                medzery++;
+        }
+        printf("Znakov: %d\nRiadkov: %d\nCislic: %d\nMedzier: %d\n", znaky, riadky, cislice, medzery);
+        return 0;
+    }
+  tests:
+  - input: |
+      Ahoj svet 2026
+      C je fajn
+    output: |
+      Znakov: 23
+      Riadkov: 2
+      Cislic: 4
+      Medzier: 4
+    sample: true
+  - input: |2+
+
+
+
+    output: |
+      Znakov: 0
+      Riadkov: 3
+      Cislic: 0
+      Medzier: 0
+  - input: x
+    output: |
+      Znakov: 1
+      Riadkov: 0
+      Cislic: 0
+      Medzier: 0
+  - input: "123 456 789\n  \n0\n"
+    output: |
+      Znakov: 14
+      Riadkov: 3
+      Cislic: 10
+      Medzier: 4

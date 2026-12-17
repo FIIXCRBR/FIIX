@@ -1,0 +1,111 @@
+title:
+  sk: Odstránenie hodnoty zo zoznamu
+  uk: Видалення значення зі списку
+source: 'Materiál 8; typ úloh: Zbierka úloh 10 a 11 (vlastné zadanie)'
+level: B
+parts:
+- id: a
+  kind: code
+  prompt:
+    sk: Napíšte program v C podľa zadania.
+    uk: Напишіть програму на C за умовою.
+  starter: |
+    #include <stdio.h>
+    #include <stdlib.h>
+
+    typedef struct prvok {
+        int hodnota;
+        struct prvok *dalsi;
+    } PRVOK;
+
+    int main(void)
+    {
+
+        return 0;
+    }
+  answer: |
+    #include <stdio.h>
+    #include <stdlib.h>
+
+    typedef struct prvok {
+        int hodnota;
+        struct prvok *dalsi;
+    } PRVOK;
+
+    int vymaz(PRVOK **p_zaciatok, int k)
+    {
+        int pocet = 0;
+        PRVOK **p = p_zaciatok;
+        while (*p != NULL) {
+            if ((*p)->hodnota == k) {
+                PRVOK *zmaz = *p;
+                *p = zmaz->dalsi;
+                free(zmaz);
+                pocet++;
+            } else {
+                p = &(*p)->dalsi;
+            }
+        }
+        return pocet;
+    }
+
+    int main(void)
+    {
+        PRVOK *zaciatok = NULL, *koniec = NULL, *akt;
+        int k, x, pocet;
+        scanf("%d", &k);
+        while (scanf("%d", &x) == 1) {
+            PRVOK *novy = (PRVOK *) malloc(sizeof(PRVOK));
+            novy->hodnota = x;
+            novy->dalsi = NULL;
+            if (zaciatok == NULL)
+                zaciatok = novy;
+            else
+                koniec->dalsi = novy;
+            koniec = novy;
+        }
+        pocet = vymaz(&zaciatok, k);
+        printf("Odstranenych: %d\n", pocet);
+        if (zaciatok == NULL)
+            printf("prazdny");
+        for (akt = zaciatok; akt != NULL; akt = akt->dalsi)
+            printf(akt->dalsi ? "%d -> " : "%d", akt->hodnota);
+        printf("\n");
+        while (zaciatok != NULL) {
+            akt = zaciatok;
+            zaciatok = zaciatok->dalsi;
+            free(akt);
+        }
+        return 0;
+    }
+  tests:
+  - input: |
+      3
+      3 1 3 3 4 3
+    output: |
+      Odstranenych: 4
+      1 -> 4
+    sample: true
+  - input: |
+      5
+      1 2 3
+    output: |
+      Odstranenych: 0
+      1 -> 2 -> 3
+  - input: |
+      7
+      7 7 7
+    output: |
+      Odstranenych: 3
+      prazdny
+  - input: |
+      0
+    output: |
+      Odstranenych: 0
+      prazdny
+  - input: |
+      2
+      1 2 1 2 1
+    output: |
+      Odstranenych: 2
+      1 -> 1 -> 1

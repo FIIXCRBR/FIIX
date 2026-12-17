@@ -1,0 +1,84 @@
+title:
+  sk: Pole, ktoré rastie (realloc)
+  uk: Масив, що росте (realloc)
+source: 'Materiál 5; typ úloh: Zbierka úloh 5 a 6 (vlastné zadanie)'
+level: B
+parts:
+- id: a
+  kind: code
+  prompt:
+    sk: Napíšte program v C podľa zadania.
+    uk: Напишіть програму на C за умовою.
+  starter: |
+    #include <stdio.h>
+
+    int main(void)
+    {
+
+        return 0;
+    }
+  answer: |
+    #include <stdio.h>
+    #include <stdlib.h>
+
+    int main(void)
+    {
+        int kapacita = 2, pocet = 0, x;
+        int *pole = (int *) malloc(kapacita * sizeof(int));
+        int *p;
+        if (pole == NULL)
+            return 1;
+        while (scanf("%d", &x) == 1) {
+            if (pocet == kapacita) {
+                int *nove = (int *) realloc(pole, 2 * kapacita * sizeof(int));
+                if (nove == NULL) {
+                    free(pole);
+                    return 1;
+                }
+                pole = nove;
+                kapacita *= 2;
+            }
+            pole[pocet++] = x;
+        }
+        printf("Pocet: %d\nKapacita: %d\n", pocet, kapacita);
+        p = pole + pocet;
+        while (p > pole) {
+            p--;
+            printf(p > pole ? "%d " : "%d", *p);
+        }
+        printf("\n");
+        free(pole);
+        return 0;
+    }
+  tests:
+  - input: |
+      5 1 4
+      2 8
+    output: |
+      Pocet: 5
+      Kapacita: 8
+      8 2 4 1 5
+    sample: true
+  - input: ''
+    output: |+
+      Pocet: 0
+      Kapacita: 2
+
+  - input: |
+      10
+    output: |
+      Pocet: 1
+      Kapacita: 2
+      10
+  - input: |
+      1 2 3 4 5 6 7 8 9
+    output: |
+      Pocet: 9
+      Kapacita: 16
+      9 8 7 6 5 4 3 2 1
+  - input: |
+      -1 -2
+    output: |
+      Pocet: 2
+      Kapacita: 2
+      -2 -1

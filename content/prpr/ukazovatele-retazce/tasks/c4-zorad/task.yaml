@@ -1,0 +1,83 @@
+title:
+  sk: Zoradenie troch čísel cez ukazovatele
+  uk: Сортування трьох чисел через вказівники
+source: 'Materiál 4; typ úloh: Zbierka úloh 5 (vlastné zadanie)'
+level: A
+parts:
+- id: a
+  kind: code
+  prompt:
+    sk: Napíšte program v C podľa zadania.
+    uk: Напишіть програму на C за умовою.
+  starter: |
+    #include <stdio.h>
+
+    void vymen(int *a, int *b)
+    {
+
+    }
+
+    void zorad(int *x, int *y, int *z)
+    {
+
+    }
+
+    int main(void)
+    {
+
+        return 0;
+    }
+  answer: |
+    #include <stdio.h>
+
+    void vymen(int *a, int *b)
+    {
+        int pom = *a;
+        *a = *b;
+        *b = pom;
+    }
+
+    void zorad(int *x, int *y, int *z)
+    {
+        if (*x > *y)
+            vymen(x, y);
+        if (*y > *z)
+            vymen(y, z);
+        if (*x > *y)
+            vymen(x, y);
+    }
+
+    int main(void)
+    {
+        int a, b, c;
+        scanf("%d %d %d", &a, &b, &c);
+        zorad(&a, &b, &c);
+        printf("%d %d %d\n", a, b, c);
+        return 0;
+    }
+  tests:
+  - input: |
+      9 2 5
+    output: |
+      2 5 9
+    sample: true
+  - input: |
+      1 2 3
+    output: |
+      1 2 3
+  - input: |
+      3 2 1
+    output: |
+      1 2 3
+  - input: |
+      4 4 -4
+    output: |
+      -4 4 4
+  - input: |
+      -1 7 -1
+    output: |
+      -1 -1 7
+  - input: |
+      0 0 0
+    output: |
+      0 0 0

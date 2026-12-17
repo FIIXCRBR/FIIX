@@ -1,0 +1,39 @@
+title:
+  sk: Hodnoty výrazov
+  uk: Значення виразів
+source: Materiál 1 (vlastné príklady)
+level: A
+parts:
+- id: a
+  kind: text
+  prompt: '`a / b`'
+  answer:
+  - '3'
+- id: b
+  kind: text
+  prompt: '`a % b`'
+  answer:
+  - '2'
+- id: c
+  kind: choice
+  prompt: '`a / x`'
+  options:
+  - '8'
+  - '8.5'
+  - '9'
+  answer: '8.5'
+- id: d
+  kind: text
+  prompt: '`a > b && b > 10`'
+  answer:
+  - '0'
+- id: e
+  kind: text
+  prompt: '`!(a == 17) || b != 5`'
+  answer:
+  - '0'
+- id: f
+  kind: text
+  prompt: '`a - b * 2 + 1`'
+  answer:
+  - '8'

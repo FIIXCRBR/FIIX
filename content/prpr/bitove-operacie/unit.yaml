@@ -1,0 +1,13 @@
+title:
+  sk: Bitové operácie, argumenty main, preprocesor
+  uk: Побітові операції, аргументи main, препроцесор
+summary:
+  sk: Operátory & | ^ ~ << >>, masky a príznaky, bitové pole, parametre funkcie main, direktívy #define, #include a podmienený preklad.
+  uk: Оператори & | ^ ~ << >>, маски й прапорці, бітове поле, параметри функції main, директиви #define, #include та умовна компіляція.
+sources:
+  - Materiál 9
+  - Zbierka úloh 9
+tasks:
+  - c9-binarne
+  - c9-prava
+  - c9-cas

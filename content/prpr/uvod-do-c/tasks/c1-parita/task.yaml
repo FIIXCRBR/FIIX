@@ -1,0 +1,65 @@
+title:
+  sk: Párne, nepárne a deliteľnosť
+  uk: Парні, непарні й подільність
+source: 'Materiál 1; typ úloh: Zbierka úloh 1 (vlastné zadanie)'
+level: A
+parts:
+- id: a
+  kind: code
+  prompt:
+    sk: Napíšte program v C podľa zadania.
+    uk: Напишіть програму на C за умовою.
+  starter: |
+    #include <stdio.h>
+
+    int main(void)
+    {
+
+        return 0;
+    }
+  answer: |
+    #include <stdio.h>
+
+    int main(void)
+    {
+        int n;
+        scanf("%d", &n);
+        if (n % 2 == 0)
+            printf("%d je parne\n", n);
+        else
+            printf("%d je neparne\n", n);
+        if (n % 5 == 0)
+            printf("delitelne 5\n");
+        return 0;
+    }
+  tests:
+  - input: |
+      10
+    output: |
+      10 je parne
+      delitelne 5
+    sample: true
+  - input: |
+      7
+    output: |
+      7 je neparne
+    sample: true
+  - input: |
+      15
+    output: |
+      15 je neparne
+      delitelne 5
+  - input: |
+      0
+    output: |
+      0 je parne
+      delitelne 5
+  - input: |
+      -3
+    output: |
+      -3 je neparne
+  - input: |
+      -20
+    output: |
+      -20 je parne
+      delitelne 5

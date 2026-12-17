@@ -1,0 +1,21 @@
+# Procedurálne programovanie v jazyku C. Oddiely idú v poradí tém; úlohy v C sa kontrolujú spustením
+# cez online kompilátor (fiix/compiler.py), testy a vzorové riešenia sú len v task.yaml na serveri.
+title:
+  sk: Procedurálne programovanie
+  uk: Процедурне програмування
+summary:
+  sk: Jazyk C od prvého programu po ukazovatele, dynamickú pamäť, štruktúry a spájané zoznamy. Úlohy píšete v C a kontrolujú sa spustením na testoch.
+  uk: Мова C від першої програми до вказівників, динамічної пам'яті, структур і зв'язних списків. Задачі пишете на C, вони перевіряються запуском на тестах.
+icon: PrPr
+order: 30
+units:
+  - uvod-do-c
+  - riadiace-struktury
+  - funkcie-subory
+  - ukazovatele-retazce
+  - dynamicka-pamat
+  - viacrozmerne-polia
+  - struktury
+  - spajany-zoznam
+  - bitove-operacie
+  - modularne-programovanie

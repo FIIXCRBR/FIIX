@@ -3,9 +3,9 @@ from pathlib import Path
 
 from flask import (Blueprint, abort, current_app, g, get_template_attribute, make_response, redirect,
                    render_template, request, send_from_directory, url_for)
-from markupsafe import Markup
+from markupsafe import Markup, escape
 
-from . import ai, progress
+from . import ai, compiler, progress
 from .answers import check_part, expected_answers, option_label
 from .auth import RateLimiter, check_csrf, json_error, safe_next
 from .content import content_signature, load_catalog
@@ -16,6 +16,8 @@ bp = Blueprint("main", __name__)
 check_limiter = RateLimiter()
 ai_minute_limiter = RateLimiter()
 ai_day_limiter = RateLimiter(window=24 * 3600)
+run_minute_limiter = RateLimiter()
+run_day_limiter = RateLimiter(window=24 * 3600)
 
 
 def catalog():
@@ -147,21 +149,99 @@ def api_check(subj_id, task_id):
         return json_error(t("error.rate_limit"), 429)
     data = request.get_json(silent=True) or {}
     given_all = data.get("answers") if isinstance(data.get("answers"), dict) else {}
-    results = {}
+    results, code_reports = {}, {}
     for part in task.parts:
-        if part["id"] in given_all:
-            given = given_all[part["id"]]
+        if part["id"] not in given_all:
+            continue
+        given = given_all[part["id"]]
+        if part["kind"] == "code":
+            report, error = _check_code(part, given)
+            if error is not None:
+                return error
+            code_reports[part["id"]] = report
+            results[part["id"]] = (given, report["passed"])
+        else:
             results[part["id"]] = (given, check_part(part, given))
     if g.user and results:
         progress.record(g.user["id"], task.key, results)
         g.pop("solved", None)
     done = solved().get(task.key, set()) | {pid for pid, (_, ok) in results.items() if ok}
-    return {
+    reply = {
         "results": {pid: ok for pid, (_, ok) in results.items()},
         "solved": len(done & {p["id"] for p in task.parts}),
         "total": len(task.parts),
         "saved": bool(g.user),
     }
+    if code_reports:
+        reply["code"] = code_reports
+    return reply
+
+
+def _compiler_gate():
+    """Chyba (odpoveď) ak kompilátor nie je k dispozícii alebo je prekročený limit, inak None."""
+    cfg = current_app.config
+    if not compiler.enabled(cfg):
+        return json_error(t("code.unavailable"), 503)
+    if cfg["COMPILER_LOGIN_REQUIRED"] and not g.user:
+        return json_error(t("code.login_required"), 403)
+    key = f"user:{g.user['id']}" if g.user else f"ip:{request.remote_addr}"
+    if not run_minute_limiter.allow(key, cfg["COMPILER_PER_MINUTE"]):
+        return json_error(t("code.rate_minute"), 429)
+    if not run_day_limiter.allow(key, cfg["COMPILER_PER_DAY"]):
+        return json_error(t("code.rate_day"), 429)
+    return None
+
+
+def _code_text(value):
+    return value[:compiler.MAX_SOURCE_CHARS] if isinstance(value, str) else ""
+
+
+def _check_code(part, given):
+    """Spustí testy časti kind: code. Vráti (report, None) alebo (None, chybová odpoveď)."""
+    source = _code_text(given)
+    if not source.strip():
+        return {"passed": False, "status": "empty", "tests": []}, None
+    gate = _compiler_gate()
+    if gate is not None:
+        return None, gate
+    tests = part["tests"]
+    try:
+        result = compiler.check(current_app.config, source, tests)
+    except compiler.CompilerError as exc:
+        current_app.logger.warning("compiler failed: %s", exc)
+        return None, json_error(t("code.error"), 502)
+    report = {"passed": result.passed, "status": result.status, "compile_output": result.compile_output,
+              "tests": []}
+    for test, res in zip(tests, result.tests):
+        item = {"ok": res.ok, "status": res.status, "sample": bool(test.get("sample"))}
+        if test.get("sample"):  # vzorové testy sú aj v zadaní: ukážeme vstup, očakávaný a skutočný výstup
+            item.update(input=test["input"], expected=test["output"], got=res.stdout)
+        report["tests"].append(item)
+    return report, None
+
+
+@bp.post("/api/run/<subj_id>/<task_id>")
+def api_run(subj_id, task_id):
+    """Spustenie kódu ученика s vlastným vstupom (bez hodnotenia). JSON: {code, stdin}."""
+    check_csrf()
+    task = catalog().task(subj_id, task_id)
+    if task is None or not any(p["kind"] == "code" for p in task.parts):
+        return json_error("not found", 404)
+    data = request.get_json(silent=True) or {}
+    source = _code_text(data.get("code"))
+    if not source.strip():
+        return json_error(t("code.empty"), 400)
+    gate = _compiler_gate()
+    if gate is not None:
+        return gate
+    stdin = data.get("stdin") if isinstance(data.get("stdin"), str) else ""
+    try:
+        res = compiler.run(current_app.config, source, stdin)
+    except compiler.CompilerError as exc:
+        current_app.logger.warning("compiler failed: %s", exc)
+        return json_error(t("code.error"), 502)
+    return {"status": res.status, "stdout": res.stdout, "stderr": res.stderr,
+            "compile_output": res.compile_output, "exit_code": res.exit_code}
 
 
 @bp.post("/api/answers/<subj_id>/<task_id>")
@@ -183,10 +263,11 @@ def api_answers(subj_id, task_id):
             continue
         values = expected_answers(part)
         lang = current_lang()
-        answers[part["id"]] = {
-            "values": values,
-            "html": " / ".join(str(md_inline(option_label(part, v, lang))) for v in values),
-        }
+        if part["kind"] == "code":
+            html = "".join(f'<pre class="code-answer"><code>{escape(v)}</code></pre>' for v in values)
+        else:
+            html = " / ".join(str(md_inline(option_label(part, v, lang))) for v in values)
+        answers[part["id"]] = {"values": values, "html": html}
     if wanted is not None and not answers:
         return json_error("not found", 404)
     return {"answers": answers}

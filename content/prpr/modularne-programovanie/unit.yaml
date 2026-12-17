@@ -1,0 +1,11 @@
+title:
+  sk: Modulárne programovanie a pamäťové triedy
+  uk: Модульне програмування й класи пам'яті
+summary:
+  sk: Hlavičkové a zdrojové súbory, ochrana pred viacnásobným vložením, oddelený preklad, globálne a lokálne premenné, auto, extern, static, register, const a volatile.
+  uk: Заголовкові й вихідні файли, захист від повторного включення, роздільна компіляція, глобальні й локальні змінні, auto, extern, static, register, const і volatile.
+sources:
+  - Materiál 10
+  - Materiál 11, zhrnutie
+tasks:
+  - c10-pocitadlo

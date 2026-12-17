@@ -1,0 +1,78 @@
+title:
+  sk: Je postupnosť rastúca?
+  uk: Чи послідовність зростаюча?
+source: 'Materiál 2; typ úloh: Zbierka úloh 2 a 3 (vlastné zadanie)'
+level: B
+parts:
+- id: a
+  kind: code
+  prompt:
+    sk: Napíšte program v C podľa zadania.
+    uk: Напишіть програму на C за умовою.
+  starter: |
+    #include <stdio.h>
+
+    int main(void)
+    {
+
+        return 0;
+    }
+  answer: |
+    #include <stdio.h>
+    #define MAX 50
+
+    int main(void)
+    {
+        int x[MAX], n, i, smer, chyba = -1;
+        scanf("%d", &n);
+        for (i = 0; i < n; i++)
+            scanf("%d", &x[i]);
+        smer = (x[1] > x[0]) ? 1 : ((x[1] < x[0]) ? -1 : 0);
+        if (smer == 0)
+            chyba = 1;
+        for (i = 1; i < n && chyba < 0; i++) {
+            if ((smer == 1 && x[i] <= x[i - 1]) || (smer == -1 && x[i] >= x[i - 1]))
+                chyba = i;
+        }
+        if (chyba < 0)
+            printf(smer == 1 ? "rastuca\n" : "klesajuca\n");
+        else
+            printf("ani jedno\n%d\n", chyba);
+        return 0;
+    }
+  tests:
+  - input: |
+      5
+      1 4 6 5 8
+    output: |
+      ani jedno
+      3
+    sample: true
+  - input: |
+      4
+      1 2 3 10
+    output: |
+      rastuca
+    sample: true
+  - input: |
+      3
+      9 5 -2
+    output: |
+      klesajuca
+  - input: |
+      3
+      4 4 5
+    output: |
+      ani jedno
+      1
+  - input: |
+      2
+      7 3
+    output: |
+      klesajuca
+  - input: |
+      6
+      10 8 6 6 2 1
+    output: |
+      ani jedno
+      3

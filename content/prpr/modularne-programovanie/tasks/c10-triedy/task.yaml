@@ -1,0 +1,84 @@
+title:
+  sk: Moduly a pamäťové triedy
+  uk: Модулі й класи пам'яті
+source: Materiál 10 (vlastné príklady)
+level: A
+parts:
+- id: a
+  kind: choice
+  prompt:
+    sk: Premenná `pocet` je definovaná v `a.c` ako `int pocet;`. Ako ju použijeme v `b.c`?
+    uk: Змінну `pocet` визначено в `a.c` як `int pocet;`. Як використати її в `b.c`?
+  options:
+  - '`int pocet;`'
+  - '`extern int pocet;`'
+  - '`static int pocet;`'
+  - '`extern int pocet = 0;`'
+  answer: '`extern int pocet;`'
+- id: b
+  kind: choice
+  prompt:
+    sk: Funkcia má byť viditeľná len vo svojom súbore. Ako ju označíme?
+    uk: Функція має бути видимою лише у своєму файлі. Як її позначити?
+  options:
+  - '`extern`'
+  - '`static`'
+  - '`register`'
+  - '`volatile`'
+  answer: '`static`'
+- id: c
+  kind: choice
+  prompt:
+    sk: Čo zabezpečí dvojica `#ifndef MODUL_H` / `#define MODUL_H` na začiatku hlavičky?
+    uk: Що забезпечує пара `#ifndef MODUL_H` / `#define MODUL_H` на початку заголовка?
+  options:
+  - ochranu pred viacnásobným vložením
+  - rýchlejší preklad funkcií
+  - skrytie funkcií pred inými modulmi
+  option_labels:
+    uk:
+    - захист від повторного включення
+    - швидшу компіляцію функцій
+    - приховання функцій від інших модулів
+  answer: ochranu pred viacnásobným vložením
+- id: d
+  kind: choice
+  prompt:
+    sk: Ktorej premennej nemožno získať adresu operátorom `&`?
+    uk: Адресу якої змінної не можна отримати оператором `&`?
+  options:
+  - '`static int a;`'
+  - '`register int b;`'
+  - '`const int c = 1;`'
+  - '`auto int d;`'
+  answer: '`register int b;`'
+- id: e
+  kind: choice
+  prompt:
+    sk: Aká je počiatočná hodnota neinicializovanej globálnej premennej `int g;`?
+    uk: Яке початкове значення неініціалізованої глобальної змінної `int g;`?
+  options:
+  - '0'
+  - náhodná
+  - '-1'
+  option_labels:
+    uk:
+    - '0'
+    - випадкове
+    - '-1'
+  answer: '0'
+- id: f
+  kind: choice
+  prompt:
+    sk: Ktoré súbory sa vkladajú cez `#include`?
+    uk: Які файли включають через `#include`?
+  options:
+  - len .h
+  - len .c
+  - .h aj .c
+  option_labels:
+    uk:
+    - лише .h
+    - лише .c
+    - .h і .c
+  answer: len .h

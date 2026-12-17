@@ -4,7 +4,9 @@
 <section class="task{{ ' task-embedded' if embedded }}" data-task data-task-id="{{ task.id }}"
          data-task-title="{{ loc(task.title) }}"
          data-check-url="{{ url_for('main.api_check', subj_id=task.subject, task_id=task.id) }}"
-         data-answers-url="{{ url_for('main.api_answers', subj_id=task.subject, task_id=task.id) }}">
+         data-answers-url="{{ url_for('main.api_answers', subj_id=task.subject, task_id=task.id) }}"
+         {%- if task.parts|selectattr('kind', 'equalto', 'code')|list %}
+         data-run-url="{{ url_for('main.api_run', subj_id=task.subject, task_id=task.id) }}"{% endif %}>
   <header class="task-head">
     <span class="task-kicker">{{ t("task.kicker") }}{% if task.level %} · {{ task.level }}{% endif %}</span>
     {% if embedded %}
@@ -22,6 +24,24 @@
         <input class="input" type="text" name="{{ part.id }}" id="{{ pid }}" spellcheck="false" autocapitalize="off"
                aria-label="{{ t('task.answer') }} {{ part.id }}"
                {% if part.example %}placeholder="{{ t('task.example') }}: {{ part.example }}"{% endif %}>
+      {% elif part.kind == 'code' %}
+        <div class="code-box" data-code-box>
+          <textarea class="code-input" name="{{ part.id }}" id="{{ pid }}" spellcheck="false" autocapitalize="off"
+                    autocomplete="off" wrap="off" rows="{{ [((part.starter or '')|string).count('\n') + 4, 12]|max }}"
+                    aria-label="{{ t('code.editor') }}" data-code data-code-key="{{ task.key }}/{{ part.id }}">{{ part.starter or '' }}</textarea>
+          <details class="code-stdin">
+            <summary>{{ t("code.stdin") }}</summary>
+            <p class="code-hint">{{ t("code.stdin_hint") }}</p>
+            <textarea class="code-input code-stdin-input" rows="3" spellcheck="false" wrap="off" data-stdin
+                      aria-label="{{ t('code.stdin') }}"></textarea>
+          </details>
+          <div class="code-actions">
+            <button class="btn" type="button" data-run>{{ t("code.run") }}</button>
+            <button class="btn-link" type="button" data-code-reset>{{ t("code.reset") }}</button>
+          </div>
+          {% if not compiler_on() %}<p class="code-hint">{{ t("code.unavailable") }}</p>{% endif %}
+          <div class="code-result" data-code-result aria-live="polite" hidden></div>
+        </div>
       {% else %}
         <div class="choices">
         {%- set labels = (part.option_labels or {}).get(current_lang()) or part.options %}

@@ -1,0 +1,13 @@
+title:
+  sk: Dynamická pamäť a ukazovateľová aritmetika
+  uk: Динамічна пам'ять і арифметика вказівників
+summary:
+  sk: Statická a dynamická alokácia, malloc, calloc, realloc, free, memset, neuvoľnená pamäť, ukazovateľová aritmetika, polia a ukazovatele.
+  uk: Статичне й динамічне виділення пам'яті, malloc, calloc, realloc, free, memset, витоки пам'яті, арифметика вказівників, масиви й вказівники.
+sources:
+  - Materiál 5
+  - Zbierka úloh 5 a 6
+tasks:
+  - c5-nadpriemer
+  - c5-rastuce-pole
+  - c5-zluc

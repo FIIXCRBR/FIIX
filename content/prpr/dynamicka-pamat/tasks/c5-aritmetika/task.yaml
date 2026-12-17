@@ -1,0 +1,36 @@
+title:
+  sk: Ukazovateľová aritmetika
+  uk: Арифметика вказівників
+source: Materiál 5 (vlastné príklady)
+level: A
+parts:
+- id: a
+  kind: text
+  prompt: '`*p`'
+  answer:
+  - '8'
+- id: b
+  kind: text
+  prompt: '`*(p + 2)`'
+  answer:
+  - '16'
+- id: c
+  kind: text
+  prompt: '`q - p`'
+  answer:
+  - '3'
+- id: d
+  kind: text
+  prompt: '`p[-1] + q[1]`'
+  answer:
+  - '46'
+- id: e
+  kind: text
+  prompt: '`sizeof(a)`'
+  answer:
+  - '24'
+- id: f
+  kind: text
+  prompt: '`*a + 1`'
+  answer:
+  - '5'

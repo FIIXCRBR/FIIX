@@ -1,0 +1,57 @@
+title:
+  sk: Obsah a obvod obdĺžnika
+  uk: Площа й периметр прямокутника
+source: 'Materiál 1; typ úloh: Zbierka úloh 1 (vlastné zadanie)'
+level: A
+parts:
+- id: a
+  kind: code
+  prompt:
+    sk: Napíšte program v C podľa zadania.
+    uk: Напишіть програму на C за умовою.
+  starter: |
+    #include <stdio.h>
+
+    int main(void)
+    {
+
+        return 0;
+    }
+  answer: |
+    #include <stdio.h>
+
+    int main(void)
+    {
+        int a, b;
+        scanf("%d %d", &a, &b);
+        printf("Obsah: %d\n", a * b);
+        printf("Obvod: %d\n", 2 * (a + b));
+        return 0;
+    }
+  tests:
+  - input: |
+      4 7
+    output: |
+      Obsah: 28
+      Obvod: 22
+    sample: true
+  - input: |
+      1 1
+    output: |
+      Obsah: 1
+      Obvod: 4
+  - input: |
+      12 30
+    output: |
+      Obsah: 360
+      Obvod: 84
+  - input: |
+      0 5
+    output: |
+      Obsah: 0
+      Obvod: 10
+  - input: |
+      1000 2000
+    output: |
+      Obsah: 2000000
+      Obvod: 6000

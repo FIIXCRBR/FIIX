@@ -1,0 +1,70 @@
+title:
+  sk: Čas zbalený do 16 bitov
+  uk: Час, запакований у 16 біт
+source: 'Materiál 9; typ úloh: Zbierka úloh 9 (vlastné zadanie)'
+level: C
+parts:
+- id: a
+  kind: code
+  prompt:
+    sk: Napíšte program v C podľa zadania.
+    uk: Напишіть програму на C за умовою.
+  starter: |
+    #include <stdio.h>
+
+    int main(void)
+    {
+
+        return 0;
+    }
+  answer: |
+    #include <stdio.h>
+
+    typedef struct {
+        unsigned sek2 : 5;
+        unsigned min  : 6;
+        unsigned hod  : 5;
+    } CAS;
+
+    int main(void)
+    {
+        char druh;
+        unsigned int h, m, s, x;
+        CAS c;
+        while (scanf(" %c", &druh) == 1) {
+            if (druh == 'z') {
+                scanf("%u %u %u", &h, &m, &s);
+                x = (h << 11) | (m << 5) | (s >> 1);
+                printf("%04X\n", x);
+            } else if (druh == 'r') {
+                scanf("%x", &x);
+                c.hod = (x >> 11) & 0x1F;
+                c.min = (x >> 5) & 0x3F;
+                c.sek2 = x & 0x1F;
+                printf("%02u:%02u:%02u\n", (unsigned) c.hod, (unsigned) c.min, (unsigned) (c.sek2 * 2));
+            }
+        }
+        return 0;
+    }
+  tests:
+  - input: |
+      z 13 45 30
+      r 6DAF
+    output: |
+      6DAF
+      13:45:30
+    sample: true
+  - input: |
+      z 0 0 0
+      r FFFF
+    output: |
+      0000
+      31:63:62
+  - input: |
+      z 23 59 59
+      z 8 5 1
+      r 4000
+    output: |
+      BF7D
+      40A0
+      08:00:00

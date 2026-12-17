@@ -24,6 +24,17 @@ DEFAULTS = {
     "AI_PER_MINUTE": 5,
     "AI_PER_DAY": 60,
     "AI_LOGIN_REQUIRED": True,
+    # Online-kompilátor pre úlohy v C (fiix/compiler.py). Bez COMPILER_API_KEY sa kód nespúšťa
+    # (okrem COMPILER_PROVIDER "local" = gcc na serveri bez izolácie, len na vývoj).
+    "COMPILER_PROVIDER": "judge0",          # judge0 | jdoodle | local
+    "COMPILER_API_KEY": "",
+    "COMPILER_API_SECRET": "",              # JDoodle: clientSecret (COMPILER_API_KEY = clientId)
+    "COMPILER_URL": "",                     # prázdne = predvolená adresa poskytovateľa
+    "COMPILER_LANGUAGE": "",                # Judge0: language_id (predvolene 50, C GCC); JDoodle: versionIndex
+    "COMPILER_TIMEOUT": 30,
+    "COMPILER_PER_MINUTE": 6,
+    "COMPILER_PER_DAY": 100,
+    "COMPILER_LOGIN_REQUIRED": True,
 }
 
 

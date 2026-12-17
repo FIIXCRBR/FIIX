@@ -6,11 +6,14 @@
           (case_sensitive: true — с учётом регистра)
   choice  один вариант из options; answer — значение варианта
   multi   несколько вариантов из options; answer — список значений
+  code    программа на C; tests — [{input, output}] (sample: true — тест из условия, его вывод можно
+          показать), answer — образцовое решение, starter — заготовка в редакторе. Проверка запуском
+          через compiler.py (views.api_check), не здесь.
 """
 import re
 import unicodedata
 
-KINDS = ("text", "choice", "multi")
+KINDS = ("text", "choice", "multi", "code")
 
 _APOSTROPHES = str.maketrans({"’": "'", "‘": "'", "ʼ": "'", "`": "'", "´": "'"})
 _SPACES = re.compile(r"\s+")
@@ -39,6 +42,13 @@ def validate_part(part):
         return ["chýba 'answer'"]
     if kind == "text":
         return []
+    if kind == "code":
+        tests = part.get("tests")
+        if not isinstance(tests, list) or not tests:
+            return ["code: chýba zoznam 'tests'"]
+        return [f"test #{i + 1}: potrebné sú 'input' a 'output' (reťazce)" for i, t in enumerate(tests)
+                if not isinstance(t, dict) or not isinstance(t.get("input"), str)
+                or not isinstance(t.get("output"), str)]
     options = _as_list(part.get("options"))
     if len(options) < 2:
         return ["'options' musí mať aspoň 2 možnosti"]

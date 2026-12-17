@@ -1,0 +1,92 @@
+title:
+  sk: Usporiadaný zoznam slov
+  uk: Упорядкований список слів
+source: 'Materiál 8; typ úloh: Zbierka úloh 10 a 11 (vlastné zadanie)'
+level: B
+parts:
+- id: a
+  kind: code
+  prompt:
+    sk: Napíšte program v C podľa zadania.
+    uk: Напишіть програму на C за умовою.
+  starter: |
+    #include <stdio.h>
+
+    int main(void)
+    {
+
+        return 0;
+    }
+  answer: |
+    #include <stdio.h>
+    #include <stdlib.h>
+    #include <string.h>
+
+    typedef struct uzol {
+        char slovo[31];
+        int pocet;
+        struct uzol *dalsi;
+    } UZOL;
+
+    void vloz(UZOL **p_zaciatok, const char *slovo)
+    {
+        UZOL *pred = NULL, *akt = *p_zaciatok, *novy;
+        while (akt != NULL && strcmp(akt->slovo, slovo) < 0) {
+            pred = akt;
+            akt = akt->dalsi;
+        }
+        if (akt != NULL && strcmp(akt->slovo, slovo) == 0) {
+            akt->pocet++;
+            return;
+        }
+        novy = (UZOL *) malloc(sizeof(UZOL));
+        strcpy(novy->slovo, slovo);
+        novy->pocet = 1;
+        novy->dalsi = akt;
+        if (pred == NULL)
+            *p_zaciatok = novy;
+        else
+            pred->dalsi = novy;
+    }
+
+    int main(void)
+    {
+        UZOL *zoznam = NULL, *akt;
+        char slovo[31];
+        while (scanf("%30s", slovo) == 1)
+            vloz(&zoznam, slovo);
+        for (akt = zoznam; akt != NULL; akt = akt->dalsi)
+            printf("%s %d\n", akt->slovo, akt->pocet);
+        while (zoznam != NULL) {
+            akt = zoznam;
+            zoznam = zoznam->dalsi;
+            free(akt);
+        }
+        return 0;
+    }
+  tests:
+  - input: |
+      pes macka pes ryba aligator macka pes
+    output: |
+      aligator 1
+      macka 2
+      pes 3
+      ryba 1
+    sample: true
+  - input: |
+      zebra
+    output: |
+      zebra 1
+  - input: |
+      b a c a b
+    output: |
+      a 2
+      b 2
+      c 1
+  - input: |
+      Zebra auto Auto zebra
+    output: |
+      Auto 1
+      Zebra 1
+      auto 1
+      zebra 1

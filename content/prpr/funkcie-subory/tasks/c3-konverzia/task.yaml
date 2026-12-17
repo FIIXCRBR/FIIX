@@ -1,0 +1,46 @@
+title:
+  sk: Typová konverzia
+  uk: Перетворення типів
+source: Materiál 4, typová konverzia (vlastné príklady)
+level: A
+parts:
+- id: a
+  kind: choice
+  prompt: '`a / b`'
+  options:
+  - '3'
+  - '3.5'
+  - '4'
+  answer: '3'
+- id: b
+  kind: choice
+  prompt: '`(double) a / b`'
+  options:
+  - '3'
+  - '3.0'
+  - '3.5'
+  answer: '3.5'
+- id: c
+  kind: choice
+  prompt: '`(double) (a / b)`'
+  options:
+  - '3.0'
+  - '3.5'
+  - '4.0'
+  answer: '3.0'
+- id: d
+  kind: text
+  prompt:
+    sk: '`(int) 9.99` (napíšte číslo)'
+    uk: '`(int) 9.99` (напишіть число)'
+  answer:
+  - '9'
+- id: e
+  kind: choice
+  prompt:
+    sk: hodnota `d` po `d = a / b * 2;`
+    uk: значення `d` після `d = a / b * 2;`
+  options:
+  - '6.0'
+  - '7.0'
+  answer: '6.0'
