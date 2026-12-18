@@ -185,7 +185,8 @@ def _run_onlinecompiler(config, source, stdin):
     if not isinstance(data, dict) or "exit_code" not in data:
         raise CompilerError(f"onlinecompiler: {str(data)[:200]}")
     stdout = str(data.get("output") or "")
-    stderr = str(data.get("error") or "")
+    # súbor sa u nich volá code.c, ostatní poskytovatelia ukazujú main.c
+    stderr = re.sub(r"(?m)^code\.c:", "main.c:", str(data.get("error") or ""))
     try:
         exit_code = int(data.get("exit_code") or 0)
     except (TypeError, ValueError):

@@ -131,7 +131,7 @@ def test_onlinecompiler_request_and_statuses(monkeypatch):
     sent = []
     answers = iter([
         {"output": "3\n", "error": "", "status": "success", "exit_code": 0},
-        {"output": "", "error": "main.c:1:22: error: 'x' undeclared", "status": "error", "exit_code": 1},
+        {"output": "", "error": "code.c:1:22: error: 'x' undeclared", "status": "error", "exit_code": 1},
         {"output": "1", "error": "", "status": "error", "exit_code": 124},
         {"output": "", "error": "Segmentation fault", "status": "error", "exit_code": 139},
     ])
@@ -148,7 +148,8 @@ def test_onlinecompiler_request_and_statuses(monkeypatch):
     url, payload, headers = sent[0]
     assert url == "https://api.onlinecompiler.io/api/run-code-sync/" and headers == {"Authorization": "k"}
     assert payload["compiler"] == "gcc-15" and payload["code"] == GOOD and payload["input"] == "1 2"
-    assert compiler.run(cfg, GOOD).status == "compile_error"
+    err = compiler.run(cfg, GOOD)
+    assert err.status == "compile_error" and err.compile_output.startswith("main.c:1:22:")
     assert compiler.run(cfg, GOOD).status == "timeout"
     assert compiler.run(cfg, GOOD).status == "runtime_error"
 
