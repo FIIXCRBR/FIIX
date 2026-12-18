@@ -1,0 +1,14 @@
+title:
+  sk: Ukazovatele a reťazce
+  uk: Вказівники й рядки
+summary:
+  sk: Pamäť a adresy, operátory & a *, NULL, void *, odovzdanie parametra ukazovateľom, ukazovateľ na funkciu, reťazce a knižnice string.h a ctype.h.
+  uk: Пам'ять і адреси, оператори & і *, NULL, void *, передавання параметра вказівником, вказівник на функцію, рядки та бібліотеки string.h і ctype.h.
+sources:
+  - Materiál 4
+  - Zbierka úloh 5
+tasks:
+  - c4-zorad
+  - c4-delenie
+  - c4-palindrom
+  - c4-riadok

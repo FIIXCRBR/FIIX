@@ -1,0 +1,69 @@
+title:
+  sk: Úprava riadku textu
+  uk: Обробка рядка тексту
+source: 'Materiál 4; typ úloh: Zbierka úloh 5 (vlastné zadanie)'
+level: B
+parts:
+- id: a
+  kind: code
+  prompt:
+    sk: Napíšte program v C podľa zadania.
+    uk: Напишіть програму на C за умовою.
+  starter: |
+    #include <stdio.h>
+
+    int main(void)
+    {
+
+        return 0;
+    }
+  answer: |
+    #include <stdio.h>
+    #include <string.h>
+    #include <ctype.h>
+
+    int main(void)
+    {
+        char s[202];
+        int i, pismena = 0, cislice = 0, ine = 0;
+        size_t n;
+        if (fgets(s, sizeof s, stdin) == NULL)
+            s[0] = '\0';
+        n = strlen(s);
+        if (n > 0 && s[n - 1] == '\n')
+            s[--n] = '\0';
+        for (i = 0; s[i] != '\0'; i++) {
+            if (isalpha((unsigned char) s[i]))
+                pismena++;
+            else if (isdigit((unsigned char) s[i]))
+                cislice++;
+            else
+                ine++;
+            s[i] = (char) toupper((unsigned char) s[i]);
+        }
+        printf("%s\n", s);
+        printf("Pismen: %d, Cislic: %d, Inych: %d\n", pismena, cislice, ine);
+        printf("Dlzka: %d\n", (int) n);
+        return 0;
+    }
+  tests:
+  - input: |
+      Ahoj, mam 3 macky a 12 rybiciek!
+    output: |
+      AHOJ, MAM 3 MACKY A 12 RYBICIEK!
+      Pismen: 21, Cislic: 3, Inych: 8
+      Dlzka: 32
+    sample: true
+  - input: abc
+    output: |
+      ABC
+      Pismen: 3, Cislic: 0, Inych: 0
+      Dlzka: 3
+  - input: "   \n"
+    output: "   \nPismen: 0, Cislic: 0, Inych: 3\nDlzka: 3\n"
+  - input: |
+      C99 vs C11
+    output: |
+      C99 VS C11
+      Pismen: 4, Cislic: 4, Inych: 2
+      Dlzka: 10

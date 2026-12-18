@@ -44,6 +44,36 @@ python -m venv .venv
 модели может понадобиться `{}`).
 Домен `integrate.api.nvidia.com` есть в списке разрешённых сайтов бесплатного PythonAnywhere.
 
+### Задачи на C (онлайн-компилятор)
+
+Часть `kind: code` в `task.yaml` — редактор кода на странице задачи. «Spustiť» запускает программу с
+вводом ученика, «Skontrolovať» прогоняет тесты задачи. Тесты (вход и ожидаемый вывод) и образцовое решение
+остаются на сервере; ученику показываются только вход/выход тестов с `sample: true` (они и так в условии).
+Все тесты проверяются одним запросом к компилятору (`fiix/compiler.py` дописывает к коду обвязку с `fork()`),
+если обвязка не работает — по одному запросу на тест. Без ключа кнопки показывают «запуск не включён».
+
+```json
+{
+  "COMPILER_PROVIDER": "onlinecompiler",
+  "COMPILER_API_KEY": "ключ onlinecompiler.io"
+}
+```
+
+- `onlinecompiler` (по умолчанию): [onlinecompiler.io](https://onlinecompiler.io/docs), запрос
+  `POST /api/run-code-sync/`, ключ уходит в заголовке `Authorization`. `COMPILER_URL` по умолчанию
+  `https://api.onlinecompiler.io`, `COMPILER_LANGUAGE` — id компилятора (по умолчанию `gcc-15`).
+- `judge0`: `COMPILER_URL` по умолчанию `https://judge0-ce.p.rapidapi.com`, ключ уходит в
+  заголовке `X-RapidAPI-Key`; для своего сервера Judge0 укажите его адрес (ключ тогда идёт в `X-Auth-Token`).
+  `COMPILER_LANGUAGE` — `language_id` (по умолчанию 50, C GCC).
+- `jdoodle`: `COMPILER_API_KEY` = clientId, `COMPILER_API_SECRET` = clientSecret, `COMPILER_LANGUAGE` —
+  versionIndex (по умолчанию 5).
+- `local`: gcc на этом компьютере без песочницы, только для разработки (ключ не нужен).
+
+Лимиты: `COMPILER_PER_MINUTE` (6), `COMPILER_PER_DAY` (100), `COMPILER_LOGIN_REQUIRED` (по умолчанию только
+для вошедших). Домены `*.p.rapidapi.com` и `api.jdoodle.com` есть в списке разрешённых сайтов бесплатного
+PythonAnywhere; `api.onlinecompiler.io` там, возможно, нет, тогда нужен платный аккаунт или запрос на
+добавление домена. Тест `tests/test_compiler.py` прогоняет образцовые решения всех задач через локальный gcc.
+
 ## Команды (`flask --app fiix fiix ...`)
 
 | Команда | Что делает |

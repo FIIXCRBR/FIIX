@@ -1,0 +1,77 @@
+title:
+  sk: Trojuholník z čísel
+  uk: Трикутник із чисел
+source: 'Materiál 2; typ úloh: Zbierka úloh 2 a 3 (vlastné zadanie)'
+level: B
+parts:
+- id: a
+  kind: code
+  prompt:
+    sk: Napíšte program v C podľa zadania.
+    uk: Напишіть програму на C за умовою.
+  starter: |
+    #include <stdio.h>
+
+    int main(void)
+    {
+
+        return 0;
+    }
+  answer: |
+    #include <stdio.h>
+
+    int main(void)
+    {
+        int n, i, j;
+        scanf("%d", &n);
+        if (n < 1 || n > 9) {
+            printf("Zly vstup\n");
+            return 0;
+        }
+        for (i = 1; i <= n; i++) {
+            for (j = 0; j < 2 * (n - i); j++)
+                putchar(' ');
+            for (j = 1; j <= i; j++)
+                printf(j < i ? "%d " : "%d", j);
+            putchar('\n');
+        }
+        return 0;
+    }
+  tests:
+  - input: |
+      4
+    output: |2
+            1
+          1 2
+        1 2 3
+      1 2 3 4
+    sample: true
+  - input: |
+      1
+    output: |
+      1
+  - input: |
+      0
+    output: |
+      Zly vstup
+  - input: |
+      9
+    output: |2
+                      1
+                    1 2
+                  1 2 3
+                1 2 3 4
+              1 2 3 4 5
+            1 2 3 4 5 6
+          1 2 3 4 5 6 7
+        1 2 3 4 5 6 7 8
+      1 2 3 4 5 6 7 8 9
+  - input: |
+      12
+    output: |
+      Zly vstup
+  - input: |
+      2
+    output: |2
+        1
+      1 2

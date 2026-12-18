@@ -1,0 +1,13 @@
+title:
+  sk: Vlastné dátové typy a štruktúry
+  uk: Власні типи даних і структури
+summary:
+  sk: typedef, struct a spôsoby jeho definície, kopírovanie štruktúr (plytká a hlboká kópia), štruktúry vo funkciách, operátor ->, enum a union.
+  uk: typedef, struct і способи його визначення, копіювання структур (поверхнева й глибока копія), структури у функціях, оператор ->, enum і union.
+sources:
+  - Materiál 7
+  - Zbierka úloh 7
+tasks:
+  - c7-zlomky
+  - c7-studenti
+  - c7-dni

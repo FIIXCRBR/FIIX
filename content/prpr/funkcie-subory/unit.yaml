@@ -1,0 +1,16 @@
+title:
+  sk: Funkcie, vstup a výstup, súbory
+  uk: Функції, введення й виведення, файли
+summary:
+  sk: Definícia, deklarácia a volanie funkcie, rozsah platnosti premenných, štandardný vstup a výstup, práca so súbormi, typová konverzia.
+  uk: Визначення, оголошення й виклик функції, область видимості змінних, стандартне введення й виведення, робота з файлами, перетворення типів.
+sources:
+  - Materiál 3
+  - Materiál 4, typová konverzia
+  - Zbierka úloh 3
+tasks:
+  - c3-nsd
+  - c3-prvocisla
+  - c3-tabulka
+  - c3-pocitadlo
+  - c3-konverzia

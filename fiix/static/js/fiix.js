@@ -78,6 +78,10 @@
   // --- задачи с ответами: проверка на сервере ---
   const collect = (fieldset) => {
     const kind = fieldset.dataset.kind;
+    if (kind === "code") {
+      const v = fieldset.querySelector("[data-code]").value;
+      return v.trim() === "" ? undefined : v;
+    }
     if (kind === "text") {
       const v = fieldset.querySelector("input").value;
       return v.trim() === "" ? undefined : v;
@@ -86,6 +90,103 @@
     if (kind === "multi") return checked.length ? checked : undefined;
     return checked[0];
   };
+
+  // --- úlohy v C: editor, spustenie s vlastným vstupom, výsledky testov ---
+  const el = (tag, cls, text) => {
+    const e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text !== undefined) e.textContent = text;
+    return e;
+  };
+  const outBlock = (box, label, text) => {
+    box.appendChild(el("p", "code-label", label));
+    box.appendChild(el("pre", "code-out", text === "" ? t("code.no_output") : text));
+  };
+  const statusText = { compile_error: "code.compile_error", runtime_error: "code.runtime_error",
+                       timeout: "code.timeout", wrong: "code.wrong", ok: "code.ok" };
+  const showReport = (fs, rep) => {
+    const box = fs.querySelector("[data-code-result]");
+    if (!box) return;
+    box.replaceChildren();
+    box.hidden = false;
+    if (rep.status === "empty") { box.appendChild(el("p", "code-status", t("code.empty"))); return; }
+    if (rep.status === "compile_error") {
+      box.appendChild(el("p", "code-status is-bad", t("code.compile_error")));
+      box.appendChild(el("pre", "code-out", rep.compile_output || ""));
+      return;
+    }
+    const passed = rep.tests.filter((x) => x.ok).length;
+    box.appendChild(el("p", "code-status " + (rep.passed ? "is-good" : "is-bad"),
+                       `${t("code.passed")}: ${passed}/${rep.tests.length}`));
+    const list = el("ol", "code-tests");
+    rep.tests.forEach((test) => {
+      const li = el("li", test.ok ? "is-good" : "is-bad");
+      li.appendChild(el("span", "code-test-head",
+        `${test.ok ? "✓" : "✗"} ${t("code.test")}${test.sample ? "" : " (" + t("code.hidden") + ")"}: ${t(statusText[test.status] || "code.wrong")}`));
+      if (test.sample && !test.ok) {
+        outBlock(li, t("code.input"), test.input);
+        outBlock(li, t("code.expected"), test.expected);
+        outBlock(li, t("code.got"), test.got);
+      }
+      list.appendChild(li);
+    });
+    box.appendChild(list);
+  };
+
+  for (const fs of document.querySelectorAll('[data-kind="code"]')) {
+    const area = fs.querySelector("[data-code]");
+    const task = fs.closest("[data-task]");
+    const storeKey = "fiix-code:" + area.dataset.codeKey;
+    try {
+      const saved = localStorage.getItem(storeKey);
+      if (saved !== null) area.value = saved;
+    } catch (e) { /* приватный режим */ }
+    area.addEventListener("input", () => {
+      try { localStorage.setItem(storeKey, area.value); } catch (e) { /* ничего */ }
+    });
+    area.addEventListener("keydown", (ev) => {
+      if (ev.key !== "Tab" || ev.shiftKey || ev.ctrlKey || ev.altKey || ev.metaKey) return;
+      ev.preventDefault();
+      // vloženie cez execCommand zachová históriu Ctrl+Z
+      if (!document.execCommand("insertText", false, "    ")) area.setRangeText("    ", area.selectionStart, area.selectionEnd, "end");
+    });
+    fs.querySelector("[data-code-reset]").addEventListener("click", () => {
+      if (!window.confirm(t("code.reset_confirm"))) return;
+      area.value = area.defaultValue;
+      try { localStorage.removeItem(storeKey); } catch (e) { /* ничего */ }
+    });
+    const runBtn = fs.querySelector("[data-run]");
+    const box = fs.querySelector("[data-code-result]");
+    runBtn.addEventListener("click", async () => {
+      box.hidden = false;
+      box.replaceChildren(el("p", "code-status", t("code.running")));
+      if (!area.value.trim()) { box.replaceChildren(el("p", "code-status", t("code.empty"))); return; }
+      runBtn.disabled = true;
+      try {
+        const res = await fetch(task.dataset.runUrl, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "X-CSRF-Token": csrf },
+          body: JSON.stringify({ code: area.value, stdin: fs.querySelector("[data-stdin]").value }),
+        });
+        const data = await res.json();
+        box.replaceChildren();
+        if (!res.ok) { box.appendChild(el("p", "code-status is-bad", data.error || t("task.network_error"))); return; }
+        if (data.status === "compile_error") {
+          box.appendChild(el("p", "code-status is-bad", t("code.compile_error")));
+          box.appendChild(el("pre", "code-out", data.compile_output || ""));
+          return;
+        }
+        if (data.status !== "ok") box.appendChild(el("p", "code-status is-bad", t(statusText[data.status] || "code.runtime_error")));
+        outBlock(box, t("code.output"), data.stdout || "");
+        if (data.stderr) outBlock(box, "stderr", data.stderr);
+        if (data.exit_code) box.appendChild(el("p", "code-hint", `${t("code.exit_code")}: ${data.exit_code}`));
+      } catch (e) {
+        box.replaceChildren(el("p", "code-status is-bad", t("task.network_error")));
+      } finally {
+        runBtn.disabled = false;
+      }
+    });
+  }
 
   for (const task of document.querySelectorAll("[data-task]")) {
     const form = task.querySelector("[data-parts]");
@@ -137,7 +238,7 @@
       if (!Object.keys(answers).length) { status.textContent = t("task.empty"); return; }
 
       button.disabled = true;
-      status.textContent = "…";
+      status.textContent = form.querySelector('[data-kind="code"]') ? t("code.running") : "…";
       try {
         const res = await fetch(task.dataset.checkUrl, {
           method: "POST",
@@ -152,6 +253,10 @@
           fs.classList.toggle("is-wrong", !ok);
           if (ok) fs.classList.add("is-solved");
           fs.querySelector("[data-mark]").textContent = ok ? "✓ " + t("task.correct") : "✗ " + t("task.wrong");
+        }
+        for (const [pid, rep] of Object.entries(data.code || {})) {
+          const fs = form.querySelector(`[data-part="${CSS.escape(pid)}"]`);
+          if (fs) showReport(fs, rep);
         }
         score.textContent = `${data.solved}/${data.total}`;
         status.textContent = data.solved === data.total ? t("task.all_done") : (data.saved ? t("task.saved") : "");

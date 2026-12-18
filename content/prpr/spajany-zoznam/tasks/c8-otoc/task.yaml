@@ -1,0 +1,105 @@
+title:
+  sk: Otočenie zoznamu na mieste
+  uk: Розвертання списку на місці
+source: 'Materiál 8; typ úloh: Zbierka úloh 10 a 11 (vlastné zadanie)'
+level: C
+parts:
+- id: a
+  kind: code
+  prompt:
+    sk: Napíšte program v C podľa zadania.
+    uk: Напишіть програму на C за умовою.
+  starter: |
+    #include <stdio.h>
+    #include <stdlib.h>
+
+    typedef struct prvok {
+        int hodnota;
+        struct prvok *dalsi;
+    } PRVOK;
+
+    int main(void)
+    {
+
+        return 0;
+    }
+  answer: |
+    #include <stdio.h>
+    #include <stdlib.h>
+
+    typedef struct prvok {
+        int hodnota;
+        struct prvok *dalsi;
+    } PRVOK;
+
+    void pridaj(PRVOK **p_zaciatok, int hodnota)
+    {
+        PRVOK *novy = (PRVOK *) malloc(sizeof(PRVOK));
+        novy->hodnota = hodnota;
+        novy->dalsi = *p_zaciatok;
+        *p_zaciatok = novy;
+    }
+
+    PRVOK *otoc(PRVOK *zaciatok)
+    {
+        PRVOK *pred = NULL, *dalsi;
+        while (zaciatok != NULL) {
+            dalsi = zaciatok->dalsi;
+            zaciatok->dalsi = pred;
+            pred = zaciatok;
+            zaciatok = dalsi;
+        }
+        return pred;
+    }
+
+    void vypis(const PRVOK *akt)
+    {
+        for (; akt != NULL; akt = akt->dalsi)
+            printf(akt->dalsi ? "%d " : "%d", akt->hodnota);
+        printf("\n");
+    }
+
+    int main(void)
+    {
+        PRVOK *zoznam = NULL, *akt;
+        int x, sucet = 0;
+        while (scanf("%d", &x) == 1)
+            pridaj(&zoznam, x);
+        vypis(zoznam);
+        zoznam = otoc(zoznam);
+        vypis(zoznam);
+        for (akt = zoznam; akt != NULL; akt = akt->dalsi)
+            sucet += akt->hodnota;
+        printf("Sucet: %d\n", sucet);
+        while (zoznam != NULL) {
+            akt = zoznam;
+            zoznam = zoznam->dalsi;
+            free(akt);
+        }
+        return 0;
+    }
+  tests:
+  - input: |
+      1 2 3 4
+    output: |
+      4 3 2 1
+      1 2 3 4
+      Sucet: 10
+    sample: true
+  - input: |
+      42
+    output: |
+      42
+      42
+      Sucet: 42
+  - input: ''
+    output: |2
+
+
+      Sucet: 0
+  - input: |
+      -5 10 -5 0 7
+    output: |
+      7 0 -5 10 -5
+      -5 10 -5 0 7
+      Sucet: 7

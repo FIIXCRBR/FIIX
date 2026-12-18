@@ -1,0 +1,80 @@
+title:
+  sk: 'Pole štruktúr: študenti'
+  uk: 'Масив структур: студенти'
+source: 'Materiál 7; typ úloh: Zbierka úloh 7 (vlastné zadanie)'
+level: B
+parts:
+- id: a
+  kind: code
+  prompt:
+    sk: Napíšte program v C podľa zadania.
+    uk: Напишіть програму на C за умовою.
+  starter: |
+    #include <stdio.h>
+
+    int main(void)
+    {
+
+        return 0;
+    }
+  answer: |
+    #include <stdio.h>
+    #define MAX 100
+
+    typedef struct {
+        char meno[31];
+        int rocnik;
+        double priemer;
+    } STUDENT;
+
+    int main(void)
+    {
+        STUDENT s[MAX];
+        int n, i, r, najlepsi = 0, pocet;
+        scanf("%d", &n);
+        for (i = 0; i < n; i++)
+            scanf("%30s %d %lf", s[i].meno, &s[i].rocnik, &s[i].priemer);
+        for (i = 1; i < n; i++)
+            if (s[i].priemer < s[najlepsi].priemer)
+                najlepsi = i;
+        printf("Najlepsi: %s (%.2f)\n", s[najlepsi].meno, s[najlepsi].priemer);
+        for (r = 1; r <= 3; r++) {
+            pocet = 0;
+            for (i = 0; i < n; i++)
+                if (s[i].rocnik == r)
+                    pocet++;
+            printf("Rocnik %d: %d studentov\n", r, pocet);
+        }
+        return 0;
+    }
+  tests:
+  - input: |
+      4
+      Jan 1 2.35
+      Eva 2 1.2
+      Peter 1 1.9
+      Zuzana 3 1.2
+    output: |
+      Najlepsi: Eva (1.20)
+      Rocnik 1: 2 studentov
+      Rocnik 2: 1 studentov
+      Rocnik 3: 1 studentov
+    sample: true
+  - input: |
+      1
+      Adam 3 3.0
+    output: |
+      Najlepsi: Adam (3.00)
+      Rocnik 1: 0 studentov
+      Rocnik 2: 0 studentov
+      Rocnik 3: 1 studentov
+  - input: |
+      3
+      A 2 2.5
+      B 2 2.4
+      C 2 2.45
+    output: |
+      Najlepsi: B (2.40)
+      Rocnik 1: 0 studentov
+      Rocnik 2: 3 studentov
+      Rocnik 3: 0 studentov

@@ -1,0 +1,15 @@
+title:
+  sk: Vetvenie, cykly a jednorozmerné pole
+  uk: Розгалуження, цикли й одновимірний масив
+summary:
+  sk: Ternárny operátor, switch, inkrement a dekrement, cykly for, while a do-while, break a continue, statické pole.
+  uk: Тернарний оператор, switch, інкремент і декремент, цикли for, while і do-while, break і continue, статичний масив.
+sources:
+  - Materiál 2
+  - Zbierka úloh 2
+tasks:
+  - c2-kalkulacka
+  - c2-statistika
+  - c2-trojuholnik
+  - c2-pole-obratene
+  - c2-rastuca

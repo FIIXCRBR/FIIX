@@ -1,0 +1,14 @@
+title:
+  sk: Úvod do jazyka C
+  uk: Вступ до мови C
+summary:
+  sk: Algoritmus a paradigmy, preklad programu cez gcc, dátové typy, premenné, printf a scanf, operátory, príkaz if.
+  uk: Алгоритм і парадигми, компіляція через gcc, типи даних, змінні, printf і scanf, оператори, інструкція if.
+sources:
+  - Materiál 1
+  - Zbierka úloh 1
+tasks:
+  - c1-obdlznik
+  - c1-teplota
+  - c1-znak
+  - c1-parita

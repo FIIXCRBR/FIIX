@@ -1,0 +1,91 @@
+title:
+  sk: Kladné a záporné čísla
+  uk: Додатні й від'ємні числа
+source: 'Materiál 2; typ úloh: Zbierka úloh 2 a 3 (vlastné zadanie)'
+level: A
+parts:
+- id: a
+  kind: code
+  prompt:
+    sk: Napíšte program v C podľa zadania.
+    uk: Напишіть програму на C за умовою.
+  starter: |
+    #include <stdio.h>
+
+    int main(void)
+    {
+
+        return 0;
+    }
+  answer: |
+    #include <stdio.h>
+
+    int main(void)
+    {
+        int n, i, x, kladne = 0, zaporne = 0, maximum = 0;
+        scanf("%d", &n);
+        for (i = 0; i < n; i++) {
+            scanf("%d", &x);
+            if (i == 0 || x > maximum)
+                maximum = x;
+            if (x > 0)
+                kladne++;
+            else if (x < 0)
+                zaporne++;
+        }
+        printf("Kladnych: %d\n", kladne);
+        printf("Zapornych: %d\n", zaporne);
+        printf("Najvacsie: %d\n", maximum);
+        return 0;
+    }
+  tests:
+  - input: |
+      5
+      3
+      -2
+      0
+      8
+      -11
+    output: |
+      Kladnych: 2
+      Zapornych: 2
+      Najvacsie: 8
+    sample: true
+  - input: |
+      1
+      -4
+    output: |
+      Kladnych: 0
+      Zapornych: 1
+      Najvacsie: -4
+  - input: |
+      4
+      -1
+      -2
+      -3
+      -9
+    output: |
+      Kladnych: 0
+      Zapornych: 4
+      Najvacsie: -1
+  - input: |
+      3
+      0
+      0
+      0
+    output: |
+      Kladnych: 0
+      Zapornych: 0
+      Najvacsie: 0
+  - input: |
+      6
+      100
+      5
+      -100
+      7
+      100
+      2
+    output: |
+      Kladnych: 5
+      Zapornych: 1
+      Najvacsie: 100

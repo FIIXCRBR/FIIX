@@ -18,6 +18,7 @@ MAX_MESSAGES = 12          # сколько последних реплик ди
 MAX_MESSAGE_CHARS = 1500   # длина одной реплики ученика
 MAX_CONTEXT_CHARS = 12000  # урок/задача в системной подсказке
 MAX_ANSWER_CHARS = 300     # текущий ответ ученика в одной части
+MAX_CODE_CHARS = 4000      # текущий код ученика в части kind: code
 
 TASK_MARK = re.compile(r"^::: task (\S+)\s*$", re.M)
 
@@ -48,7 +49,8 @@ def _task_text(task, lang, answers=None, part_id=None):
         given = (answers or {}).get(part["id"])
         if given not in (None, "", []):
             given = ", ".join(map(str, given)) if isinstance(given, list) else str(given)
-            line += f" | student's current answer: {_cut(given, MAX_ANSWER_CHARS)}"
+            limit = MAX_CODE_CHARS if part["kind"] == "code" else MAX_ANSWER_CHARS
+            line += f" | student's current answer: {_cut(given, limit)}"
         lines.append(line)
     solution = task.solution(lang)
     if solution:

@@ -131,3 +131,31 @@ ai.login_required: AI pomocník je dostupný po prihlásení.
 ai.rate_minute: Príliš veľa otázok naraz, počkajte minútu.
 ai.rate_day: Dnešný limit otázok pre AI je vyčerpaný. Skúste to zajtra.
 ai.error: AI teraz neodpovedá, skúste znova o chvíľu.
+
+code.editor: Kód v C
+code.run: Spustiť
+code.stdin: Vlastný vstup (stdin)
+code.stdin_hint: Vstup pre tlačidlo Spustiť. Tlačidlo Skontrolovať použije testy úlohy.
+code.reset: Vrátiť pôvodný kód
+code.reset_confirm: Vrátiť pôvodný kód? Vaše zmeny sa stratia.
+code.running: Prekladám a spúšťam…
+code.output: Výstup
+code.no_output: (program nič nevypísal)
+code.compile_error: Chyba pri preklade
+code.runtime_error: Program skončil s chybou (pád alebo nenulový návratový kód)
+code.timeout: Prekročený časový limit
+code.wrong: Nesprávny výstup
+code.ok: správne
+code.test: Test
+code.hidden: skrytý
+code.input: Vstup
+code.expected: Očakávaný výstup
+code.got: Váš výstup
+code.passed: Prešlo testov
+code.exit_code: Návratový kód
+code.empty: Najprv napíšte kód.
+code.unavailable: Spúšťanie kódu zatiaľ nie je zapnuté. Program si zatiaľ vyskúšajte vo vlastnom prostredí.
+code.login_required: Na spúšťanie a kontrolu kódu sa prihláste.
+code.rate_minute: Príliš veľa spustení naraz, počkajte minútu.
+code.rate_day: Dnešný limit spustení je vyčerpaný. Skúste to zajtra.
+code.error: Kompilátor teraz neodpovedá, skúste znova o chvíľu.

@@ -1,0 +1,72 @@
+title:
+  sk: Dni v týždni cez enum
+  uk: Дні тижня через enum
+source: 'Materiál 7; typ úloh: Zbierka úloh 7 (vlastné zadanie)'
+level: A
+parts:
+- id: a
+  kind: code
+  prompt:
+    sk: Napíšte program v C podľa zadania.
+    uk: Напишіть програму на C за умовою.
+  starter: |
+    #include <stdio.h>
+
+    int main(void)
+    {
+
+        return 0;
+    }
+  answer: |
+    #include <stdio.h>
+
+    typedef enum { PONDELOK, UTOROK, STREDA, STVRTOK, PIATOK, SOBOTA, NEDELA } DEN;
+
+    const char *nazvy[] = { "pondelok", "utorok", "streda", "stvrtok", "piatok", "sobota", "nedela" };
+
+    int main(void)
+    {
+        int k;
+        DEN d;
+        while (scanf("%d", &k) == 1) {
+            if (k < PONDELOK || k > NEDELA) {
+                printf("%d: neplatny den\n", k);
+                continue;
+            }
+            d = (DEN) k;
+            printf("%d: %s, %s", k, nazvy[d], nazvy[(d + 1) % 7]);
+            switch (d) {
+                case SOBOTA:
+                case NEDELA:
+                    printf(", vikend");
+                    break;
+                default:
+                    break;
+            }
+            printf("\n");
+        }
+        return 0;
+    }
+  tests:
+  - input: |
+      0 5 6
+    output: |
+      0: pondelok, utorok
+      5: sobota, nedela, vikend
+      6: nedela, pondelok, vikend
+    sample: true
+  - input: |
+      7 -1
+    output: |
+      7: neplatny den
+      -1: neplatny den
+  - input: |
+      3
+      2
+      4
+      1
+    output: |
+      3: stvrtok, piatok
+      2: streda, stvrtok
+      4: piatok, sobota
+      1: utorok, streda

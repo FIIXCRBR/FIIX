@@ -1,0 +1,31 @@
+title:
+  sk: Čo je v premenných?
+  uk: Що в змінних?
+source: Materiál 4 (vlastné príklady)
+level: A
+parts:
+- id: a
+  kind: text
+  prompt: '`a`'
+  answer:
+  - '20'
+- id: b
+  kind: text
+  prompt: '`b`'
+  answer:
+  - '9'
+- id: c
+  kind: choice
+  prompt:
+    sk: Kam ukazuje `q`?
+    uk: Куди вказує `q`?
+  options:
+  - na a
+  - na b
+  - 'NULL'
+  option_labels:
+    uk:
+    - на a
+    - на b
+    - 'NULL'
+  answer: na a

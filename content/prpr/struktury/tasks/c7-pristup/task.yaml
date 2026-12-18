@@ -1,0 +1,44 @@
+title:
+  sk: Bodka alebo šípka?
+  uk: Крапка чи стрілка?
+source: Materiál 7 (vlastné príklady)
+level: A
+parts:
+- id: a
+  kind: choice
+  prompt:
+    sk: 'Nastaviť `y` v `a` na 5 cez `p`:'
+    uk: 'Встановити `y` в `a` на 5 через `p`:'
+  options:
+  - '`p.y = 5;`'
+  - '`*p.y = 5;`'
+  - '`p->y = 5;`'
+  answer: '`p->y = 5;`'
+- id: b
+  kind: choice
+  prompt:
+    sk: 'Po `b = a; b.x = 9;` je `a.x`:'
+    uk: 'Після `b = a; b.x = 9;` значення `a.x`:'
+  options:
+  - '1'
+  - '9'
+  answer: '1'
+- id: c
+  kind: choice
+  prompt:
+    sk: 'Po `p->x = 7;` je `a.x`:'
+    uk: 'Після `p->x = 7;` значення `a.x`:'
+  options:
+  - '1'
+  - '7'
+  answer: '7'
+- id: d
+  kind: choice
+  prompt:
+    sk: '`(*p).x` je to isté ako:'
+    uk: '`(*p).x` — те саме, що:'
+  options:
+  - '`p->x`'
+  - '`*p.x`'
+  - '`&p.x`'
+  answer: '`p->x`'

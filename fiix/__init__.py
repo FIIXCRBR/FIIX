@@ -3,6 +3,7 @@ from datetime import timedelta
 from flask import Flask, g, render_template, request
 
 from . import db
+from .compiler import enabled as compiler_enabled
 from .config import load_config
 
 
@@ -34,7 +35,8 @@ def create_app(overrides=None):
     app.jinja_env.globals.update(t=t, loc=loc, current_lang=current_lang, js_strings=js_strings, csrf_token=auth.csrf_token, LANGS=LANGS,
                                  LANG_NAMES=LANG_NAMES, THEMES=THEMES,
                                  trainer_strings=trainer_strings, trainers_in=trainers_in,
-                                 trainer_asset_list=trainer_asset_list)
+                                 trainer_asset_list=trainer_asset_list,
+                                 compiler_on=lambda: compiler_enabled(app.config))
 
     @app.context_processor
     def request_globals():
