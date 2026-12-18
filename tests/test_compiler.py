@@ -39,7 +39,8 @@ def code_content(content_dir):
 
 def make_app(tmp_path, content, **cfg):
     return create_app({"TESTING": True, "SECRET_KEY": "test", "DATABASE": str(tmp_path / "t.sqlite"),
-                       "CONTENT_DIR": str(content), **cfg})
+                       "CONTENT_DIR": str(content), "COMPILER_PROVIDER": "", "COMPILER_API_KEY": "",
+                       **cfg})
 
 
 def test_code_part_loads_without_errors(code_content):
