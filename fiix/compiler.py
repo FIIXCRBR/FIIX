@@ -1,4 +1,4 @@
-"""Запуск задач на C через онлайн-компилятор (Judge0 или JDoodle), локально через gcc для разработки.
+"""Запуск задач на C через онлайн-компилятор (onlinecompiler.io, Judge0 или JDoodle), локально через gcc для разработки.
 
 Ключ API читается из конфига (config.local.json: "COMPILER_API_KEY") и в браузер не попадает. Тесты задачи
 (вход и ожидаемый вывод) остаются на сервере: в компилятор уходят только входы, вывод сравнивается здесь.
@@ -8,6 +8,8 @@
 компилятора не работает, тесты запускаются по одному.
 
 Провайдеры (COMPILER_PROVIDER):
+  onlinecompiler  COMPILER_URL (по умолчанию https://api.onlinecompiler.io), COMPILER_API_KEY;
+                  COMPILER_LANGUAGE — id компилятора (по умолчанию gcc-15)
   judge0   COMPILER_URL (по умолчанию RapidAPI judge0-ce), COMPILER_API_KEY; COMPILER_LANGUAGE — language_id
   jdoodle  COMPILER_API_KEY = clientId, COMPILER_API_SECRET = clientSecret; COMPILER_LANGUAGE — versionIndex
   local    gcc на этом компьютере, без песочницы: только для разработки и тестов
@@ -69,7 +71,7 @@ def provider(config):
         return name
     if not config.get("COMPILER_API_KEY"):
         return ""
-    return name or "judge0"
+    return name or "onlinecompiler"
 
 
 def enabled(config):
@@ -170,6 +172,34 @@ def _run_jdoodle(config, source, stdin):
     return Run("ok", stdout=_cut(output))
 
 
+def _run_onlinecompiler(config, source, stdin):
+    base = str(config.get("COMPILER_URL") or "https://api.onlinecompiler.io").rstrip("/")
+    payload = {
+        "compiler": str(config.get("COMPILER_LANGUAGE") or "gcc-15"),
+        "code": source,
+        "input": stdin,
+        "time_limit": 10,
+    }
+    data = _post(f"{base}/api/run-code-sync/", payload, {"Authorization": str(config.get("COMPILER_API_KEY"))},
+                 int(config.get("COMPILER_TIMEOUT") or 30))
+    if not isinstance(data, dict) or "exit_code" not in data:
+        raise CompilerError(f"onlinecompiler: {str(data)[:200]}")
+    stdout = str(data.get("output") or "")
+    stderr = str(data.get("error") or "")
+    try:
+        exit_code = int(data.get("exit_code") or 0)
+    except (TypeError, ValueError):
+        exit_code = -1
+    if exit_code == 0:
+        return Run("ok", _cut(stdout), _cut(stderr))
+    if exit_code == 124:
+        return Run("timeout", _cut(stdout), _cut(stderr), exit_code=exit_code)
+    # chyby prekladu prichádzajú v poli error, program sa vtedy nespustil
+    if not stdout and _GCC_ERROR.search(stderr):
+        return Run("compile_error", compile_output=_cut(stderr), exit_code=exit_code)
+    return Run("runtime_error", _cut(stdout), _cut(stderr), exit_code=exit_code)
+
+
 def _run_local(config, source, stdin):
     gcc = shutil.which("gcc")
     if not gcc:
@@ -190,7 +220,7 @@ def _run_local(config, source, stdin):
         return Run(status, _cut(proc.stdout), _cut(proc.stderr), _cut(comp.stderr), proc.returncode)
 
 
-_PROVIDERS = {"judge0": _run_judge0, "jdoodle": _run_jdoodle, "local": _run_local}
+_PROVIDERS = {"onlinecompiler": _run_onlinecompiler, "judge0": _run_judge0, "jdoodle": _run_jdoodle, "local": _run_local}
 
 
 def run(config, source, stdin=""):

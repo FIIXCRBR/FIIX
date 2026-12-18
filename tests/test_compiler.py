@@ -118,13 +118,39 @@ def test_harness_runs_all_tests_in_one_go(monkeypatch):
         calls.append(source)
         return compiler._run_local(config, source, stdin)
 
-    monkeypatch.setitem(compiler._PROVIDERS, "judge0", local)
+    monkeypatch.setitem(compiler._PROVIDERS, "onlinecompiler", local)
     cfg = {"COMPILER_API_KEY": "k"}
     tests = [{"input": "1 2\n", "output": "3"}, {"input": "5 5", "output": "11"}, {"input": "\"\\ é", "output": "0"}]
     res = compiler.check(cfg, GOOD, tests)
     assert [t.ok for t in res.tests] == [True, False, False] and len(calls) == 1
     err = compiler.check(cfg, "int main(void) { return x; }\n", tests)
     assert err.status == "compile_error" and "main.c:1:" in err.compile_output
+
+
+def test_onlinecompiler_request_and_statuses(monkeypatch):
+    sent = []
+    answers = iter([
+        {"output": "3\n", "error": "", "status": "success", "exit_code": 0},
+        {"output": "", "error": "main.c:1:22: error: 'x' undeclared", "status": "error", "exit_code": 1},
+        {"output": "1", "error": "", "status": "error", "exit_code": 124},
+        {"output": "", "error": "Segmentation fault", "status": "error", "exit_code": 139},
+    ])
+
+    def fake_post(url, payload, headers, timeout):
+        sent.append((url, payload, headers))
+        return next(answers)
+
+    monkeypatch.setattr(compiler, "_post", fake_post)
+    cfg = {"COMPILER_API_KEY": "k"}
+    assert compiler.provider(cfg) == "onlinecompiler"
+    run = compiler.run(cfg, GOOD, "1 2")
+    assert run.status == "ok" and run.stdout == "3\n"
+    url, payload, headers = sent[0]
+    assert url == "https://api.onlinecompiler.io/api/run-code-sync/" and headers == {"Authorization": "k"}
+    assert payload["compiler"] == "gcc-15" and payload["code"] == GOOD and payload["input"] == "1 2"
+    assert compiler.run(cfg, GOOD).status == "compile_error"
+    assert compiler.run(cfg, GOOD).status == "timeout"
+    assert compiler.run(cfg, GOOD).status == "runtime_error"
 
 
 @needs_gcc
