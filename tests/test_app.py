@@ -1,4 +1,9 @@
+import re
+from pathlib import Path
+
 from conftest import csrf, make_admin, register
+
+from fiix import THEMES
 
 CHECK = "/api/check/demo/t-text"
 
@@ -109,3 +114,19 @@ def test_admin_and_reset(app, client):
 def test_ui_strings_complete():
     from fiix.i18n import missing_keys
     assert missing_keys() == {"uk": []}
+
+
+def test_brand_assets(client):
+    """Логотип и иконки: файлы на месте, у каждой темы своя картинка логотипа в fiix.css."""
+    page = client.get("/").get_data(as_text=True)
+    assert 'class="brand-logo"' in page
+    static = Path(__file__).resolve().parent.parent / "fiix" / "static"
+    icons = re.findall(r'rel="(?:icon|apple-touch-icon)" href="/static/([^"?]+)', page)
+    assert len(icons) == 3
+    for name in icons:
+        assert (static / name).is_file(), name
+    css = (static / "css" / "fiix.css").read_text(encoding="utf-8")
+    for theme, _ in THEMES:
+        if theme != "auto":
+            assert (static / "img" / "logo" / f"fiix-{theme}.webp").is_file(), theme
+            assert f"fiix-{theme}.webp" in css, theme

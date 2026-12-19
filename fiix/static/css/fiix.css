@@ -9,6 +9,7 @@
   --shadow: 4px 4px 0 var(--rule);
   --g-edge: #3a3f52; --g-c1: #d7263d; --g-c2: #2e5cc8; --g-c3: #0f8f7a; --g-c4: #e0861a; --g-c5: #8a4fd1;
   --g-pen1: #e53935; --g-pen2: #1e88e5; --g-pen3: #2e9d4f; --g-pen4: #f08c00; --g-pen5: #8e24aa; --g-pen6: #795548; --g-pen7: #d81b60; --g-pen8: #00897b;
+  --logo: url("../img/logo/fiix-paper.webp");
   color-scheme: light;
 }
 [data-theme="ink"] {
@@ -19,6 +20,7 @@
   --shadow: 4px 4px 0 #000;
   --g-edge: #c9cbd6; --g-c1: #ff5c6c; --g-c2: #7aa2ff; --g-c3: #3fd0b2; --g-c4: #ffb347; --g-c5: #b98cff;
   --g-pen1: #ff6b6b; --g-pen2: #64b5f6; --g-pen3: #66d17a; --g-pen4: #ffb347; --g-pen5: #ce93d8; --g-pen6: #bcaaa4; --g-pen7: #f48fb1; --g-pen8: #4dd0c1;
+  --logo: url("../img/logo/fiix-ink.webp");
   color-scheme: dark;
 }
 [data-theme="chalk"] {
@@ -29,6 +31,7 @@
   --shadow: 4px 4px 0 #142019;
   --g-edge: #c9cbd6; --g-c1: #ff5c6c; --g-c2: #7aa2ff; --g-c3: #3fd0b2; --g-c4: #ffb347; --g-c5: #b98cff;
   --g-pen1: #ff6b6b; --g-pen2: #64b5f6; --g-pen3: #66d17a; --g-pen4: #ffb347; --g-pen5: #ce93d8; --g-pen6: #bcaaa4; --g-pen7: #f48fb1; --g-pen8: #4dd0c1;
+  --logo: url("../img/logo/fiix-chalk.webp");
   color-scheme: dark;
 }
 [data-theme="sepia"] {
@@ -39,6 +42,7 @@
   --shadow: 4px 4px 0 var(--rule);
   --g-edge: #3a3f52; --g-c1: #d7263d; --g-c2: #2e5cc8; --g-c3: #0f8f7a; --g-c4: #e0861a; --g-c5: #8a4fd1;
   --g-pen1: #e53935; --g-pen2: #1e88e5; --g-pen3: #2e9d4f; --g-pen4: #f08c00; --g-pen5: #8e24aa; --g-pen6: #795548; --g-pen7: #d81b60; --g-pen8: #00897b;
+  --logo: url("../img/logo/fiix-sepia.webp");
   color-scheme: light;
 }
 [data-theme="contrast"] {
@@ -49,6 +53,7 @@
   --shadow: 4px 4px 0 #ffd400;
   --g-edge: #ffffff; --g-c1: #ff6b6b; --g-c2: #6ab0ff; --g-c3: #00ff7f; --g-c4: #ffd400; --g-c5: #d59bff;
   --g-pen1: #ff6b6b; --g-pen2: #6ab0ff; --g-pen3: #00ff7f; --g-pen4: #ffd400; --g-pen5: #d59bff; --g-pen6: #ffb38a; --g-pen7: #ff8fc8; --g-pen8: #5ff2e0;
+  --logo: url("../img/logo/fiix-contrast.webp");
   color-scheme: dark;
 }
 @media (prefers-color-scheme: dark) {
@@ -60,6 +65,7 @@
     --shadow: 4px 4px 0 #000;
     --g-edge: #c9cbd6; --g-c1: #ff5c6c; --g-c2: #7aa2ff; --g-c3: #3fd0b2; --g-c4: #ffb347; --g-c5: #b98cff;
     --g-pen1: #ff6b6b; --g-pen2: #64b5f6; --g-pen3: #66d17a; --g-pen4: #ffb347; --g-pen5: #ce93d8; --g-pen6: #bcaaa4; --g-pen7: #f48fb1; --g-pen8: #4dd0c1;
+    --logo: url("../img/logo/fiix-ink.webp");
     color-scheme: dark;
   }
 }
@@ -99,10 +105,14 @@ h1, h2, h3 { line-height: 1.15; }
   padding: .75rem max(1rem, calc((100vw - var(--wrap)) / 2));
   background: var(--surface); border-bottom: 2px solid var(--rule);
 }
-.brand { display: flex; align-items: baseline; gap: .9rem; text-decoration: none; }
+.brand { display: flex; align-items: center; gap: .9rem; text-decoration: none; }
 .brand:hover { color: inherit; }
-.brand-mark { font: 800 1.7rem/1 var(--mono); letter-spacing: -.04em; }
-.brand-x { display: inline-block; color: var(--accent); transform: rotate(-8deg) translateY(-1px); }
+/* логотип: клавиши F I I X, картинка своя у каждой темы (--logo) */
+.brand-logo {
+  display: block; flex: none; height: 3rem; aspect-ratio: 437 / 144;
+  background: var(--logo) left center / contain no-repeat;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
 .brand-tag { font: .72rem/1.2 var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); max-width: 22ch; }
 .topbar-tools { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; }
 .tool { display: flex; align-items: center; gap: .4rem; font: .8rem var(--mono); margin: 0; }
@@ -352,6 +362,7 @@ details.solution[open] > summary { border-bottom: 2px solid var(--rule); backgro
   .index-row:not(:has(.index-icon)) { grid-template-columns: auto 1fr; }
   .index-row .meter { grid-column: 2; }
   .tool-label { display: none; }
+  .brand-logo { height: 2.5rem; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 
