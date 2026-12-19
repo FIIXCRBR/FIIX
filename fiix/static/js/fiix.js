@@ -144,12 +144,7 @@
     area.addEventListener("input", () => {
       try { localStorage.setItem(storeKey, area.value); } catch (e) { /* ничего */ }
     });
-    area.addEventListener("keydown", (ev) => {
-      if (ev.key !== "Tab" || ev.shiftKey || ev.ctrlKey || ev.altKey || ev.metaKey) return;
-      ev.preventDefault();
-      // vloženie cez execCommand zachová históriu Ctrl+Z
-      if (!document.execCommand("insertText", false, "    ")) area.setRangeText("    ", area.selectionStart, area.selectionEnd, "end");
-    });
+    window.FiixEditor?.attach(area); // автоотступ, скобки, Tab: js/editor.js
     fs.querySelector("[data-code-reset]").addEventListener("click", () => {
       if (!window.confirm(t("code.reset_confirm"))) return;
       area.value = area.defaultValue;

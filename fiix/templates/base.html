@@ -11,6 +11,7 @@
   </script>
   <script type="application/json" id="fiix-i18n">{{ js_strings()|tojson }}</script>
   <link rel="stylesheet" href="{{ url_for('static', filename='css/fiix.css') }}">
+  <script defer src="{{ url_for('static', filename='js/editor.js') }}"></script>
   <script defer src="{{ url_for('static', filename='js/fiix.js') }}"></script>
   {% block head %}{% endblock %}
 </head>
