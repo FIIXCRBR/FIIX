@@ -130,3 +130,24 @@ def test_brand_assets(client):
         if theme != "auto":
             assert (static / "img" / "logo" / f"fiix-{theme}.webp").is_file(), theme
             assert f"fiix-{theme}.webp" in css, theme
+
+
+def test_mascot(client):
+    """Маскот: у каждой темы свой лист спрайтов одного размера, позы из шаблонов описаны в fiix.css."""
+    root = Path(__file__).resolve().parent.parent / "fiix"
+    css = (root / "static" / "css" / "fiix.css").read_text(encoding="utf-8")
+    sizes = set()
+    for theme, _ in THEMES:
+        if theme != "auto":
+            data = (root / "static" / "img" / "mascot" / f"mascot-{theme}.webp").read_bytes()
+            assert data[12:16] == b"VP8L", theme  # без потерь
+            sizes.add(int.from_bytes(data[21:25], "little") & 0xFFFFFFF)  # ширина и высота по 14 бит
+            assert f"mascot-{theme}.webp" in css, theme
+    assert len(sizes) == 1
+    used = {m for f in (root / "templates").rglob("*.html")
+            for m in re.findall(r"mascot-(\w+)", f.read_text(encoding="utf-8"))}
+    assert used == {"wave", "shrug", "idle", "oops", "cheer", "face"}
+    for pose in used | {"think"}:
+        assert f".mascot-{pose} {{" in css, pose
+    for url, pose in (("/", "wave"), ("/login", "idle"), ("/register", "idle"), ("/nic/", "shrug")):
+        assert f"mascot-{pose}" in client.get(url).get_data(as_text=True), url

@@ -2,6 +2,7 @@
 {% block title %}{{ code }}{% endblock %}
 {% block content %}
 <section class="error-page">
+  <span class="mascot mascot-shrug" aria-hidden="true"></span>
   <p class="error-code">{{ code }}</p>
   <p class="lead">{{ t("error." ~ code) }}</p>
   <p><a class="btn" href="{{ url_for('main.index') }}">{{ t("error.home") }}</a></p>
