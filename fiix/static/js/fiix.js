@@ -264,6 +264,7 @@
           if (fs) showReport(fs, rep);
         }
         score.textContent = `${data.solved}/${data.total}`;
+        form.querySelector("[data-cheer]").hidden = data.solved !== data.total;
         status.textContent = data.solved === data.total ? t("task.all_done") : (data.saved ? t("task.saved") : "");
       } catch (e) {
         status.textContent = t("task.network_error");
@@ -428,6 +429,7 @@
 
     q("clear").addEventListener("click", () => {
       history = []; save(); log.innerHTML = greeting;
+      if (!busy) mood("face");
       if (!onTaskPage) { focus = null; showFocus(); }
       input.focus();
     });
@@ -435,8 +437,11 @@
       if (ev.key === "Enter" && !ev.shiftKey && !ev.isComposing) { ev.preventDefault(); form.requestSubmit(); }
     });
 
+    // маскот в шапке: обычный вид, думает над ответом, ошибка
+    const mood = (pose) => { q("mascot").className = `mascot mascot-${pose}`; };
     let busy = false;
     const fail = (wait, text, message) => {
+      mood("oops");
       history.pop();  // неотвеченный вопрос не храним: его можно задать снова
       wait.textContent = message || t("ai.error");
       wait.classList.replace("is-pending", "is-error");
@@ -452,6 +457,7 @@
       add("user", text);
       const wait = add("assistant", t("ai.thinking"));
       wait.classList.add("is-pending");
+      mood("think");
       try {
         const messages = history.filter((m) => m.role !== "note").slice(-12).map(({ role, content }) => ({ role, content }));
         const res = await fetch(box.dataset.aiUrl, {
@@ -465,6 +471,7 @@
         } else {
           history.push({ role: "assistant", content: data.reply, html: data.html });
           wait.classList.remove("is-pending");
+          mood("face");
           if (data.html) wait.innerHTML = data.html; else wait.textContent = data.reply;
         }
         save();

@@ -39,10 +39,10 @@ def test_button_hidden_without_key(client):
 def test_button_and_no_key_in_html(ai_app, calls):
     client = ai_app.test_client()
     page = client.get("/demo/u1/t-text/").data.decode()
-    assert "data-ai-icon" in page and 'data-ai-task="t-text"' in page
+    assert "data-ai-toggle" in page and 'data-ai-task="t-text"' in page
     assert "test-key" not in page
     assert "data-ai-form" not in page  # гостю предлагается войти
-    assert "data-ai-icon" in client.get("/demo/u1/").data.decode()
+    assert "data-ai-toggle" in client.get("/demo/u1/").data.decode()
 
 
 def test_guest_needs_login(ai_app, calls):
