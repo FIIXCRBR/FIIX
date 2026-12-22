@@ -33,7 +33,7 @@ def create_app(overrides=None):
 
     # глобальные функции доступны и в макросах, которые рендерятся без контекста (встроенные задачи)
     app.jinja_env.globals.update(t=t, loc=loc, current_lang=current_lang, js_strings=js_strings, csrf_token=auth.csrf_token, LANGS=LANGS,
-                                 LANG_NAMES=LANG_NAMES, THEMES=THEMES,
+                                 LANG_NAMES=LANG_NAMES, THEMES=THEMES, FONTS=FONTS,
                                  trainer_strings=trainer_strings, trainers_in=trainers_in,
                                  trainer_asset_list=trainer_asset_list,
                                  compiler_on=lambda: compiler_enabled(app.config))
@@ -71,4 +71,11 @@ THEMES = [
     ("chalk", "theme.chalk"),
     ("sepia", "theme.sepia"),
     ("contrast", "theme.contrast"),
+]
+
+# Шрифты для чтения: (id, ключ подписи). Стили в fiix.css ([data-font]), разметка «быстрого чтения» в fiix.js.
+FONTS = [
+    ("default", "font.default"),
+    ("dyslexic", "font.dyslexic"),
+    ("fast", "font.fast"),
 ]

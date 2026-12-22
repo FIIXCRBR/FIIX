@@ -116,6 +116,17 @@ def test_ui_strings_complete():
     assert missing_keys() == {"uk": []}
 
 
+def test_font_switch(client):
+    page = client.get("/demo/u1/").data.decode()
+    assert "data-font-select" in page and 'value="dyslexic"' in page and 'value="fast"' in page
+    assert "Rýchle čítanie" in page
+    client.get("/lang/uk?next=/")
+    assert "Швидке читання" in client.get("/demo/u1/").data.decode()
+    resp = client.get("/static/fonts/opendyslexic/OpenDyslexic-Regular.woff2")
+    assert resp.status_code == 200 and resp.data[:4] == b"wOF2"
+    resp.close()
+
+
 def test_brand_assets(client):
     """Логотип и иконки: файлы на месте, у каждой темы своя картинка логотипа в fiix.css."""
     page = client.get("/").get_data(as_text=True)

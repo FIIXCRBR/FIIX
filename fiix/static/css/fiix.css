@@ -83,6 +83,20 @@
   --wrap: 1120px;
 }
 
+/* --- шрифты для чтения: атрибут data-font на <html> (default | dyslexic | fast) ---
+   OpenDyslexic (SIL OFL 1.1, fonts/opendyslexic/OFL.txt) скачивается, только когда выбран. Код остаётся моноширинным. */
+@font-face { font-family: "OpenDyslexic"; font-style: normal; font-weight: 400; font-display: swap; src: url("../fonts/opendyslexic/OpenDyslexic-Regular.woff2") format("woff2"); }
+@font-face { font-family: "OpenDyslexic"; font-style: normal; font-weight: 700; font-display: swap; src: url("../fonts/opendyslexic/OpenDyslexic-Bold.woff2") format("woff2"); }
+@font-face { font-family: "OpenDyslexic"; font-style: italic; font-weight: 400; font-display: swap; src: url("../fonts/opendyslexic/OpenDyslexic-Italic.woff2") format("woff2"); }
+@font-face { font-family: "OpenDyslexic"; font-style: italic; font-weight: 700; font-display: swap; src: url("../fonts/opendyslexic/OpenDyslexic-BoldItalic.woff2") format("woff2"); }
+[data-font="dyslexic"] { --sans: "OpenDyslexic", sans-serif; --serif: "OpenDyslexic", sans-serif; }
+[data-font="dyslexic"] body { font-size: 15px; line-height: 1.7; word-spacing: .12em; }
+[data-font="dyslexic"] .prose { font-size: 1rem; line-height: 1.85; }
+/* быстрое чтение: начало слова жирное, остальное тоньше; разметку <span class="fread"><b>…</b>…</span> ставит fiix.js */
+[data-font="fast"] { --serif: var(--sans); }
+[data-font="fast"] .fread { font-weight: 300; }
+[data-font="fast"] .fread b { font-weight: 700; }
+
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body {

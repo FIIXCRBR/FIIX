@@ -14,6 +14,10 @@ theme.ink: Atrament
 theme.chalk: Tabuľa
 theme.sepia: Sépia
 theme.contrast: Vysoký kontrast
+font.label: Písmo
+font.default: Štandardné
+font.dyslexic: Pre dyslexiu
+font.fast: Rýchle čítanie
 
 i18n.missing: Tento text ešte nie je preložený, zobrazuje sa slovenský originál.
 i18n.stale: Originál sa zmenil po preklade, preklad môže byť neaktuálny.

@@ -1,13 +1,16 @@
 <!doctype html>
-<html lang="{{ lang }}" data-theme="auto">
+<html lang="{{ lang }}" data-theme="auto" data-font="default">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="csrf-token" content="{{ csrf_token() }}">
   <title>{% block title %}{% endblock %}{% if self.title() %} · {% endif %}FIIX</title>
   <script>
-    // тема до первой отрисовки, чтобы не мигало
-    try { document.documentElement.dataset.theme = localStorage.getItem("fiix-theme") || "auto"; } catch (e) {}
+    // тема и шрифт до первой отрисовки, чтобы не мигало
+    try {
+      document.documentElement.dataset.theme = localStorage.getItem("fiix-theme") || "auto";
+      document.documentElement.dataset.font = localStorage.getItem("fiix-font") || "default";
+    } catch (e) {}
   </script>
   <script type="application/json" id="fiix-i18n">{{ js_strings()|tojson }}</script>
   <link rel="icon" href="{{ url_for('static', filename='img/favicon.ico') }}" sizes="32x32">
@@ -31,6 +34,12 @@
       <span class="tool-label">{{ t("theme.label") }}</span>
       <select data-theme-select>
         {% for id, key in THEMES %}<option value="{{ id }}">{{ t(key) }}</option>{% endfor %}
+      </select>
+    </label>
+    <label class="tool">
+      <span class="tool-label">{{ t("font.label") }}</span>
+      <select data-font-select>
+        {% for id, key in FONTS %}<option value="{{ id }}">{{ t(key) }}</option>{% endfor %}
       </select>
     </label>
     <div class="tool lang-switch" role="group" aria-label="{{ t('lang.label') }}">

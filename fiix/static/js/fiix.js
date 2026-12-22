@@ -15,6 +15,16 @@
     });
   }
 
+  // --- шрифт: обычный, для дислексии, быстрое чтение (разметка слов в конце файла) ---
+  for (const select of document.querySelectorAll("[data-font-select]")) {
+    select.value = root.dataset.font || "default";
+    select.addEventListener("change", () => {
+      root.dataset.font = select.value;
+      try { localStorage.setItem("fiix-font", select.value); } catch (e) { /* приватный режим */ }
+      document.dispatchEvent(new CustomEvent("fiix:font"));
+    });
+  }
+
   // --- квиз: правильные ответы в разметке, проверка в браузере ---
   for (const quiz of document.querySelectorAll("[data-quiz]")) {
     const button = quiz.querySelector("[data-quiz-check]");
@@ -473,4 +483,66 @@
       }
     });
   }
+
+  // --- быстрое чтение: первые 1–3 буквы слова жирным, остальное тоньше ---
+  // Текстовый узел заменяется на <span class="fread">…<b>на</b>чало…</span>; при выключении span снова становится текстом.
+  // Код, поля ввода, кнопки, заголовки, формулы и тренажёры не трогаем.
+  const FR_SKIP = "code, pre, kbd, samp, script, style, textarea, input, select, option, svg, math, " +
+                  "h1, h2, h3, h4, h5, h6, b, strong, th, .btn, .linklike, .trainer, .quiz-label, .card-side, " +
+                  "[contenteditable], .fread, .fr";
+  const FR_WORD = /[\p{L}\p{M}]+/gu;
+  const frHead = (n) => (n <= 3 ? 1 : n <= 6 ? 2 : 3);
+  const frMain = document.getElementById("main");
+
+  const frText = (node) => {
+    const text = node.nodeValue;
+    if (!text.trim() || !node.parentElement || node.parentElement.closest(FR_SKIP)) return;
+    const span = document.createElement("span");
+    span.className = "fread";
+    let last = 0;
+    for (const m of text.matchAll(FR_WORD)) {
+      // считаем буквы, а не кодовые единицы, чтобы не разрезать диакритику
+      const letters = [...m[0]];
+      const head = letters.slice(0, frHead(letters.length)).join("");
+      span.append(text.slice(last, m.index));
+      const b = document.createElement("b");
+      b.textContent = head;
+      span.append(b, m[0].slice(head.length));
+      last = m.index + m[0].length;
+    }
+    if (last === 0) return;  // ни одного слова: только цифры и знаки
+    span.append(text.slice(last));
+    node.replaceWith(span);
+  };
+  const frApply = (scope) => {
+    if (scope.nodeType === Node.TEXT_NODE) { frText(scope); return; }
+    if (scope.nodeType !== Node.ELEMENT_NODE || scope.closest(FR_SKIP)) return;
+    const walker = document.createTreeWalker(scope, NodeFilter.SHOW_TEXT);
+    const nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(frText);
+  };
+  const frClear = () => {
+    for (const span of frMain.querySelectorAll(".fread")) {
+      const parent = span.parentNode;
+      span.replaceWith(span.textContent);
+      parent.normalize();
+    }
+  };
+  // текст, который появляется позже (результаты проверки, карточки, ответы помощника)
+  const frObserver = new MutationObserver((records) => {
+    frObserver.disconnect();
+    for (const r of records) r.addedNodes.forEach((n) => { if (n.isConnected) frApply(n); });
+    frObserver.observe(frMain, { childList: true, subtree: true });
+  });
+  const frSync = () => {
+    if (!frMain) return;
+    frObserver.disconnect();
+    frClear();
+    if (root.dataset.font !== "fast") return;
+    frApply(frMain);
+    frObserver.observe(frMain, { childList: true, subtree: true });
+  };
+  document.addEventListener("fiix:font", frSync);
+  frSync();
 })();
