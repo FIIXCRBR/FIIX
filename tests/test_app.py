@@ -146,8 +146,8 @@ def test_mascot(client):
     assert len(sizes) == 1
     used = {m for f in (root / "templates").rglob("*.html")
             for m in re.findall(r"mascot-(\w+)", f.read_text(encoding="utf-8"))}
-    assert used == {"wave", "shrug", "idle", "oops", "cheer", "face"}
+    assert used == {"mini", "sit", "hug", "wave", "oops", "cheer", "face"}
     for pose in used | {"think"}:
         assert f".mascot-{pose} {{" in css, pose
-    for url, pose in (("/", "wave"), ("/login", "idle"), ("/register", "idle"), ("/nic/", "shrug")):
+    for url, pose in (("/", "sit"), ("/login", "wave"), ("/register", "wave"), ("/login", "mini"), ("/nic/", "hug")):
         assert f"mascot-{pose}" in client.get(url).get_data(as_text=True), url

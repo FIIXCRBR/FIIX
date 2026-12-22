@@ -23,6 +23,7 @@
 <header class="topbar">
   <a class="brand" href="{{ url_for('main.index') }}" aria-label="FIIX">
     <span class="brand-logo" aria-hidden="true"></span>
+    {% block brand_mascot %}<span class="mascot mascot-mini" aria-hidden="true"></span>{% endblock %}
     <span class="brand-tag">{{ t("brand.tagline") }}</span>
   </a>
   <nav class="topbar-tools">

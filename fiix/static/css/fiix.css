@@ -119,6 +119,8 @@ h1, h2, h3 { line-height: 1.15; }
   background: var(--logo) left center / contain no-repeat;
   -webkit-print-color-adjust: exact; print-color-adjust: exact;
 }
+/* маскот сидит возле клавиш, на линии под шапкой */
+.brand > .mascot { --s: 1; align-self: flex-end; margin: -1rem 0 -.75rem -.7rem; }
 .brand-tag { font: .72rem/1.2 var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); max-width: 22ch; }
 .topbar-tools { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; }
 .tool { display: flex; align-items: center; gap: .4rem; font: .8rem var(--mono); margin: 0; }
@@ -158,28 +160,32 @@ h1, h2, h3 { line-height: 1.15; }
 .lead { font-size: 1.1rem; color: var(--muted); margin: .4rem 0 0; }
 .muted { color: var(--muted); } .small { font-size: .85rem; }
 
-/* --- маскот: спрайты поз, лист свой у каждой темы (--mascot, 489×116), --s = CSS-пикселей на пиксель арта --- */
+/* --- маскот: спрайты поз, лист свой у каждой темы (--mascot, 550×84), --s = CSS-пикселей на пиксель арта --- */
 .mascot {
   --s: 2; display: block; flex: none; pointer-events: none;
   width: calc(var(--w) * var(--s) * 1px); height: calc(var(--h) * var(--s) * 1px);
-  background: var(--mascot) calc(var(--x) * var(--s) * -1px) 0 / calc(489px * var(--s)) auto no-repeat;
+  background: var(--mascot) calc(var(--x) * var(--s) * -1px) 0 / calc(550px * var(--s)) auto no-repeat;
   image-rendering: pixelated;
 }
-.mascot-wave { --x: 0; --w: 96; --h: 116; }
-.mascot-shrug { --x: 98; --w: 119; --h: 102; }
-.mascot-idle { --x: 219; --w: 54; --h: 60; }
-.mascot-cheer { --x: 275; --w: 67; --h: 85; }
-.mascot-face { --x: 344; --w: 46; --h: 44; }
-.mascot-think { --x: 392; --w: 47; --h: 47; }
-.mascot-oops { --x: 441; --w: 48; --h: 44; }
+.mascot-sit { --x: 0; --w: 91; --h: 84; }
+.mascot-hug { --x: 93; --w: 81; --h: 62; }
+.mascot-mini { --x: 176; --w: 67; --h: 62; }
+.mascot-wave { --x: 245; --w: 79; --h: 75; }
+.mascot-cheer { --x: 326; --w: 67; --h: 79; }
+.mascot-face { --x: 395; --w: 50; --h: 45; }
+.mascot-think { --x: 447; --w: 50; --h: 46; }
+.mascot-oops { --x: 499; --w: 51; --h: 41; }
 @media print { .mascot { display: none; } }
+/* сценка: большие клавиши и маскот, который сидит рядом с ними */
+.keys-scene { display: flex; align-items: flex-end; justify-content: center; flex: none; }
+.keys-scene .brand-logo { height: 5.4rem; }
+.keys-scene .mascot { margin-left: -.8rem; }
 
 .empty { border: 2px dashed var(--soft-rule); padding: 2rem; text-align: center; color: var(--muted); background: var(--surface); }
 
 /* --- главная --- */
 .hero { display: flex; align-items: flex-end; justify-content: space-between; gap: 2rem; padding-top: 2rem; border-bottom: 2px solid var(--rule); }
 .hero-text { max-width: 760px; padding-bottom: 1rem; }
-.hero .mascot { margin-right: 2rem; }
 .hero + .section-label { margin-top: 1.3rem; }
 .hero + .section-label::after { display: none; }  /* линия уже есть под маскотом */
 .hero-title { font: 700 clamp(2rem, 5vw, 3.4rem)/1.05 var(--serif); margin: .6rem 0 1rem; letter-spacing: -.01em; }
@@ -379,11 +385,11 @@ details.solution[open] > summary { border-bottom: 2px solid var(--rule); backgro
 .field .input { text-transform: none; letter-spacing: 0; font-weight: 400; }
 
 .error-page { text-align: center; padding: 3rem 0; }
-.error-page .mascot { margin: 0 auto; }
-.error-code { font: 800 6rem/1 var(--mono); color: var(--accent); max-width: 26rem; margin: 0 auto; padding-top: 1.5rem; border-top: 2px solid var(--rule); }
+.error-code { font: 800 6rem/1 var(--mono); color: var(--accent); max-width: 30rem; margin: 0 auto; padding-top: 1.5rem; border-top: 2px solid var(--rule); }
 
 /* --- адаптив --- */
 @media (max-width: 860px) {
+  .hero { flex-direction: column; align-items: stretch; gap: 0; }
   .page-with-rail { grid-template-columns: 1fr; }
   .rail { position: static; border-right: 0; border-bottom: 2px solid var(--rule); padding: 0 0 1rem; }
   .brand-tag { display: none; }
@@ -395,8 +401,8 @@ details.solution[open] > summary { border-bottom: 2px solid var(--rule); backgro
   .index-row .meter { grid-column: 2; }
   .tool-label { display: none; }
   .brand-logo { height: 2.5rem; }
-  .hero { gap: .5rem; }
-  .hero .mascot { --s: 1; margin-right: 0; }
+  .brand > .mascot { margin-top: 0; margin-bottom: 0; }
+  .keys-scene .brand-logo { height: min(3.6rem, 33vw - 4.2rem); }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 
@@ -462,7 +468,7 @@ details.solution[open] > summary { border-bottom: 2px solid var(--rule); backgro
   border: 2px solid var(--rule); background: var(--surface); box-shadow: var(--shadow);
 }
 .ai-head { display: flex; align-items: center; gap: .6rem; min-height: 3.3rem; padding: 0 .7rem 0 .4rem; border-bottom: 2px solid var(--rule); background: var(--surface-2); }
-.ai-head .mascot { --s: 1; --w: 48; align-self: flex-end; }
+.ai-head .mascot { --s: 1; --w: 50; align-self: flex-end; }
 .ai-title { font: 600 .8rem var(--mono); text-transform: uppercase; letter-spacing: .08em; white-space: nowrap; }
 .ai-about { flex: 1; min-width: 0; font-size: .85rem; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ai-close { padding: 0 .5rem; font-size: 1rem; line-height: 1.4; }
