@@ -2,6 +2,7 @@
 {% block title %}{{ t("auth.title_" ~ mode) }}{% endblock %}
 {% block content %}
 <section class="card card-form">
+  <span class="mascot mascot-wave" aria-hidden="true"></span>
   <p class="kicker">{{ t("auth.kicker") }}</p>
   <h1>{{ t("auth.title_" ~ mode) }}</h1>
   {% if mode == 'reset' %}<p class="lead">{{ t("auth.reset_for", user=reset_user) }}</p>{% endif %}

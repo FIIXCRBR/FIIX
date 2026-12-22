@@ -1,4 +1,9 @@
+import re
+from pathlib import Path
+
 from conftest import csrf, make_admin, register
+
+from fiix import THEMES
 
 CHECK = "/api/check/demo/t-text"
 
@@ -109,3 +114,40 @@ def test_admin_and_reset(app, client):
 def test_ui_strings_complete():
     from fiix.i18n import missing_keys
     assert missing_keys() == {"uk": []}
+
+
+def test_brand_assets(client):
+    """Логотип и иконки: файлы на месте, у каждой темы своя картинка логотипа в fiix.css."""
+    page = client.get("/").get_data(as_text=True)
+    assert 'class="brand-logo"' in page
+    static = Path(__file__).resolve().parent.parent / "fiix" / "static"
+    icons = re.findall(r'rel="(?:icon|apple-touch-icon)" href="/static/([^"?]+)', page)
+    assert len(icons) == 3
+    for name in icons:
+        assert (static / name).is_file(), name
+    css = (static / "css" / "fiix.css").read_text(encoding="utf-8")
+    for theme, _ in THEMES:
+        if theme != "auto":
+            assert (static / "img" / "logo" / f"fiix-{theme}.webp").is_file(), theme
+            assert f"fiix-{theme}.webp" in css, theme
+
+
+def test_mascot(client):
+    """Маскот: у каждой темы свой лист спрайтов одного размера, позы из шаблонов описаны в fiix.css."""
+    root = Path(__file__).resolve().parent.parent / "fiix"
+    css = (root / "static" / "css" / "fiix.css").read_text(encoding="utf-8")
+    sizes = set()
+    for theme, _ in THEMES:
+        if theme != "auto":
+            data = (root / "static" / "img" / "mascot" / f"mascot-{theme}.webp").read_bytes()
+            assert data[12:16] == b"VP8L", theme  # без потерь
+            sizes.add(int.from_bytes(data[21:25], "little") & 0xFFFFFFF)  # ширина и высота по 14 бит
+            assert f"mascot-{theme}.webp" in css, theme
+    assert len(sizes) == 1
+    used = {m for f in (root / "templates").rglob("*.html")
+            for m in re.findall(r"mascot-(\w+)", f.read_text(encoding="utf-8"))}
+    assert used == {"mini", "sit", "hug", "wave", "oops", "cheer", "face"}
+    for pose in used | {"think"}:
+        assert f".mascot-{pose} {{" in css, pose
+    for url, pose in (("/", "sit"), ("/login", "wave"), ("/register", "wave"), ("/login", "mini"), ("/nic/", "hug")):
+        assert f"mascot-{pose}" in client.get(url).get_data(as_text=True), url
